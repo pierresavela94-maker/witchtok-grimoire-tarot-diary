@@ -1339,4 +1339,102 @@ function renderDeities() {
                         <ol class="list-decimal list-inside space-y-1 leading-relaxed">${startArr.map(st => `<li>${escapeHtml(st)}</li>`).join('')}</ol>
                     </div>
                     ${d.altarAndOfferings ? `
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 p-3.5 rounded-xl bg-mystic-950 border border-mystic-800 text-
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 p-3.5 rounded-xl bg-mystic-950 border border-mystic-800 text-xs">
+                        <div><strong class="text-mystic-gold">${escapeHtml(t('deity_candles_label'))}:</strong> ${escapeHtml(getLocalizedField(d.altarAndOfferings.candles))}</div>
+                        <div><strong class="text-mystic-gold">${escapeHtml(t('deity_crystals_label'))}:</strong> ${escapeHtml(getLocalizedField(d.altarAndOfferings.crystals))}</div>
+                        <div><strong class="text-mystic-gold">${escapeHtml(t('deity_herbs_label'))}:</strong> ${escapeHtml(getLocalizedField(d.altarAndOfferings.herbs))}</div>
+                        <div><strong class="text-mystic-gold">${escapeHtml(t('deity_offerings_label'))}:</strong> ${escapeHtml(getLocalizedField(d.altarAndOfferings.offerings))}</div>
+                    </div>` : ''}
+                    <div class="p-3.5 rounded-xl bg-mystic-950 border border-mystic-gold/40">
+                        <span class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold block mb-1">${escapeHtml(t('deity_prayer_label'))}</span>
+                        <p class="italic text-mystic-goldLight">"${escapeHtml(getLocalizedField(d.prayer))}"</p>
+                    </div>
+                </div>
+            </article>
+        `;
+    }).join('');
+}
+
+function renderSettingsSection() {
+    const container = document.getElementById('settings-content');
+    if (!container) return;
+    const isSv = currentLang === "sv";
+    container.innerHTML = `
+        <div class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl">
+            <div>
+                <h3 class="font-serif text-base font-semibold text-mystic-goldLight">${isSv ? "Lokal säkerhetskopia" : "Local Backup File"}</h3>
+                <p class="text-xs text-slate-400 mt-0.5">${isSv ? "All data sparas lokalt på din enhet." : "All data is stored locally on your device."}</p>
+            </div>
+            <div class="flex gap-2 w-full sm:w-auto">
+                <button type="button" onclick="exportJournal()" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-mystic-800 hover:bg-mystic-700 border border-mystic-600 text-xs font-medium text-slate-200">${isSv ? "Ladda ner" : "Download"}</button>
+                <label class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-mystic-800 hover:bg-mystic-700 border border-mystic-600 text-xs font-medium text-slate-200 text-center cursor-pointer">${isSv ? "Återställ" : "Restore"}<input type="file" accept=".json" onchange="importJournal(event)" class="hidden"></label>
+            </div>
+        </div>
+    `;
+}
+
+let entryToDelete = null;
+function openDeleteModal(id) {
+    entryToDelete = id;
+    const modal = document.getElementById('delete-modal');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    const confirmBtn = document.getElementById('confirm-delete-btn');
+    if (confirmBtn) confirmBtn.onclick = () => { deleteEntry(entryToDelete); closeDeleteModal(); };
+}
+function closeDeleteModal() {
+    entryToDelete = null;
+    const modal = document.getElementById('delete-modal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+}
+function deleteEntry(id) {
+    journalEntries = journalEntries.filter(e => e.id !== id);
+    persistEntriesToStorage();
+    renderHistory();
+    showToast(t('toast_deleted'));
+}
+
+function exportJournal() {
+    if (journalEntries.length === 0) { showToast(t('toast_no_backup')); return; }
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(journalEntries, null, 2));
+    const a = document.createElement('a');
+    a.href = dataStr;
+    a.download = `witchtok-grimoire-backup-${getLocalTodayString()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast(t('toast_backup_dl'));
+}
+
+function importJournal(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const imported = JSON.parse(e.target.result);
+            const list = Array.isArray(imported) ? imported : [];
+            list.forEach(item => {
+                const id = item.id || Date.now().toString() + Math.random().toString(36).slice(2, 6);
+                if (!journalEntries.some(ex => ex.id === id)) journalEntries.push({ ...item, id });
+            });
+            journalEntries.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+            persistEntriesToStorage();
+            renderHistory();
+            showToast(t('toast_backup_dl'));
+        } catch (err) {
+            showToast(t('toast_backup_err'));
+        }
+    };
+    reader.readAsText(file);
+    event.target.value = "";
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    setTodayDate();
+    loadEntriesFromStorage();
+    setLanguage(currentLang);
+});
