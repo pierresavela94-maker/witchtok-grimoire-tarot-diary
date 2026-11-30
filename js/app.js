@@ -96,21 +96,25 @@ function setLanguage(lang) {
         if (el) el.placeholder = t(key);
     });
 
-    updateHeaderLunarSubtitle();
-    updateStep1Heading();
-    renderSpreadSlots();
-    if (currentState.isUnlocked) renderUnlockedMeanings();
-    renderHistory();
-    renderMoonView();
-    renderMoonRituals();
-    initCosmicView();
-    renderCrystalCareAndFilters();
-    renderCrystals();
-    renderSpellsSectionUI();
-    renderSpells();
-    renderDeitiesSectionUI();
-    renderDeities();
-    renderSettingsSection();
+    const safeRun = (fn, label) => {
+        try { fn(); } catch (err) { console.error(`Grimoire render error in ${label}:`, err); }
+    };
+
+    safeRun(() => updateHeaderLunarSubtitle(), 'headerLunar');
+    safeRun(() => updateStep1Heading(), 'step1Heading');
+    safeRun(() => renderSpreadSlots(), 'spreadSlots');
+    if (currentState.isUnlocked) safeRun(() => renderUnlockedMeanings(), 'unlockedMeanings');
+    safeRun(() => renderHistory(), 'history');
+    safeRun(() => renderMoonView(), 'moonView');
+    safeRun(() => renderMoonRituals(), 'moonRituals');
+    safeRun(() => initCosmicView(), 'cosmicView');
+    safeRun(() => renderCrystalCareAndFilters(), 'crystalFilters');
+    safeRun(() => renderCrystals(), 'crystals');
+    safeRun(() => renderSpellsSectionUI(), 'spellsUI');
+    safeRun(() => renderSpells(), 'spells');
+    safeRun(() => renderDeitiesSectionUI(), 'deitiesUI');
+    safeRun(() => renderDeities(), 'deities');
+    safeRun(() => renderSettingsSection(), 'settings');
 
     const activeTab = ['today', 'history', 'moon', 'cosmic', 'crystals', 'spells', 'deities', 'settings']
         .find(v => !document.getElementById(`view-${v}`)?.classList.contains('hidden')) || 'today';
@@ -180,427 +184,16 @@ function switchTab(tab) {
     const activeView = document.getElementById(`view-${tab}`);
     if (activeView) activeView.classList.remove('hidden');
 
-    if (tab === 'history') renderHistory();
-    else if (tab === 'moon') { renderMoonView(); renderMoonRituals(); }
-    else if (tab === 'cosmic') initCosmicView();
-    else if (tab === 'crystals') { renderCrystalCareAndFilters(); renderCrystals(); }
-    else if (tab === 'spells') { renderSpellsSectionUI(); renderSpells(); }
-    else if (tab === 'deities') { renderDeitiesSectionUI(); renderDeities(); }
-    else if (tab === 'settings') renderSettingsSection();
-}
-
-// ==========================================
-// DATE & STORAGE HELPERS
-// ==========================================
-
-function getLocalTodayString() {
-    const now = new Date();
-    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-}
-
-function setTodayDate() {
-    const dateInput = document.getElementById('entry-date');
-    if (dateInput) dateInput.value = getLocalTodayString();
-}
-
-function loadEntriesFromStorage() {
     try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) journalEntries = parsed;
-        }
-    } catch (e) {}
-}
-
-function persistEntriesToStorage() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(journalEntries)); } catch (e) {}
-}
-
-// ==========================================
-// TAROT READING LOGIC
-// ==========================================
-
-function updateStep1Heading() {
-    const cfg = getLocalizedSpreadConfig(currentState.spreadType);
-    const headingEl = document.getElementById('step-1-heading');
-    if (headingEl) headingEl.textContent = cfg.heading;
-    const autoLabel = document.getElementById('auto-draw-all-label');
-    if (autoLabel) autoLabel.textContent = cfg.slots.length === 1 ? t('btn_shuffle_one') : t('btn_shuffle_three');
-}
-
-function setDrawMode(mode) {
-    currentState.drawMode = mode === 'auto' ? 'auto' : 'manual';
-    const btnManual = document.getElementById('mode-btn-manual');
-    const btnAuto = document.getElementById('mode-btn-auto');
-    const toolbar = document.getElementById('auto-draw-toolbar');
-
-    if (btnManual && btnAuto) {
-        btnManual.className = currentState.drawMode === 'manual'
-            ? "px-3 py-1.5 rounded-lg text-xs font-medium transition bg-mystic-700 text-mystic-goldLight shadow flex items-center justify-center gap-1.5"
-            : "px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200 flex items-center justify-center gap-1.5";
-        btnAuto.className = currentState.drawMode === 'auto'
-            ? "px-3 py-1.5 rounded-lg text-xs font-medium transition bg-mystic-700 text-mystic-goldLight shadow flex items-center justify-center gap-1.5"
-            : "px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200 flex items-center justify-center gap-1.5";
-    }
-    if (toolbar) toolbar.classList.toggle('hidden', currentState.drawMode !== 'auto');
-    updateStep1Heading();
-    renderSpreadSlots();
-}
-
-function getUsedCardIds(excludeSlotIdx = -1, excludeExtraIdx = -1) {
-    const cfg = getLocalizedSpreadConfig(currentState.spreadType);
-    const used = new Set();
-    cfg.slots.forEach((_, idx) => {
-        const s = currentState.slots[idx];
-        if (s.cardId && !(idx === excludeSlotIdx && excludeExtraIdx === -1)) used.add(s.cardId);
-        if (Array.isArray(s.extraCards)) {
-            s.extraCards.forEach((ex, exIdx) => {
-                if (ex.cardId && !(idx === excludeSlotIdx && exIdx === excludeExtraIdx)) used.add(ex.cardId);
-            });
-        }
-    });
-    return used;
-}
-
-function pickRandomCardFromDeck(usedSet) {
-    const available = TAROT_DECK.filter(c => !usedSet.has(c.id));
-    const pool = available.length > 0 ? available : TAROT_DECK;
-    const randomCard = pool[Math.floor(Math.random() * pool.length)];
-    return { cardId: randomCard.id, isReversed: Math.random() < 0.30 };
-}
-
-function autoDrawAllSlots() {
-    const cfg = getLocalizedSpreadConfig(currentState.spreadType);
-    const used = new Set();
-    cfg.slots.forEach((_, idx) => {
-        const drawn = pickRandomCardFromDeck(used);
-        used.add(drawn.cardId);
-        currentState.slots[idx].cardId = drawn.cardId;
-        currentState.slots[idx].isReversed = drawn.isReversed;
-        currentState.slots[idx].search = "";
-        if (cfg.slots.length > 1 && Array.isArray(currentState.slots[idx].extraCards)) {
-            currentState.slots[idx].extraCards.forEach(ex => {
-                const exDrawn = pickRandomCardFromDeck(used);
-                used.add(exDrawn.cardId);
-                ex.cardId = exDrawn.cardId;
-                ex.isReversed = exDrawn.isReversed;
-                ex.search = "";
-            });
-        }
-    });
-    currentState.isUnlocked = false;
-    renderSpreadSlots();
-    evaluateSpreadCompletion();
-    showToast(cfg.slots.length === 1 ? t('toast_card_drawn') : t('toast_cards_drawn'));
-}
-
-function autoDrawSingleSlot(slotIdx) {
-    const used = getUsedCardIds(slotIdx, -1);
-    const drawn = pickRandomCardFromDeck(used);
-    currentState.slots[slotIdx].cardId = drawn.cardId;
-    currentState.slots[slotIdx].isReversed = drawn.isReversed;
-    currentState.slots[slotIdx].search = "";
-    currentState.isUnlocked = false;
-    renderSpreadSlots();
-    evaluateSpreadCompletion();
-}
-
-function autoDrawExtraCard(slotIdx, extraIdx) {
-    const used = getUsedCardIds(slotIdx, extraIdx);
-    const drawn = pickRandomCardFromDeck(used);
-    const ex = currentState.slots[slotIdx].extraCards[extraIdx];
-    ex.cardId = drawn.cardId;
-    ex.isReversed = drawn.isReversed;
-    ex.search = "";
-    currentState.isUnlocked = false;
-    renderSpreadSlots();
-    evaluateSpreadCompletion();
-}
-
-function setSpreadType(type) {
-    currentState.spreadType = type;
-    currentState.isUnlocked = false;
-    ['single', 'timeline', 'crossroads'].forEach(sp => {
-        const btn = document.getElementById(`spread-btn-${sp}`);
-        if (!btn) return;
-        if (sp === type) {
-            btn.className = "p-3 rounded-xl bg-mystic-700 border border-mystic-gold/60 text-left transition shadow";
-            btn.querySelector('div').className = "flex items-center gap-2 text-mystic-goldLight font-serif font-semibold text-sm";
-            btn.querySelector('p').className = "text-[11px] text-slate-300 mt-1";
-        } else {
-            btn.className = "p-3 rounded-xl bg-mystic-950 border border-mystic-700 hover:border-mystic-600 text-left transition";
-            btn.querySelector('div').className = "flex items-center gap-2 text-slate-200 font-serif font-semibold text-sm";
-            btn.querySelector('p').className = "text-[11px] text-slate-400 mt-1";
-        }
-    });
-    updateStep1Heading();
-    renderSpreadSlots();
-    evaluateSpreadCompletion();
-}
-
-function filterDeckByQuery(query) {
-    const q = (query || "").toLowerCase().trim();
-    return TAROT_DECK.filter(card => {
-        const loc = getLocalizedCard(card);
-        return loc.displayName.toLowerCase().includes(q) ||
-               loc.name.toLowerCase().includes(q) ||
-               loc.displayArcana.toLowerCase().includes(q) ||
-               loc.displayKeywords.toLowerCase().includes(q);
-    });
-}
-
-function renderSpreadSlots() {
-    const container = document.getElementById('spread-slots-container');
-    if (!container) return;
-    const cfg = getLocalizedSpreadConfig(currentState.spreadType);
-    const isThreeCardSpread = cfg.slots.length > 1;
-    const isAutoMode = currentState.drawMode === 'auto';
-
-    container.innerHTML = cfg.slots.map((slotCfg, idx) => {
-        const slotState = currentState.slots[idx];
-        if (!Array.isArray(slotState.extraCards)) slotState.extraCards = [];
-        const filtered = filterDeckByQuery(slotState.search);
-
-        const optionsHtml = [`<option value="">-- ${escapeHtml(t('select_card_opt'))} (${filtered.length}) --</option>`]
-            .concat(filtered.map(c => {
-                const loc = getLocalizedCard(c);
-                return `<option value="${c.id}" ${c.id === slotState.cardId ? 'selected' : ''}>${escapeHtml(loc.displayName)}</option>`;
-            })).join('');
-
-        const rawCard = TAROT_DECK.find(c => c.id === slotState.cardId);
-        const selectedCard = getLocalizedCard(rawCard);
-
-        const selectorControlsHtml = isAutoMode ? `
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                <button type="button" onclick="autoDrawSingleSlot(${idx})" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-mystic-800 hover:bg-mystic-700 border border-mystic-gold/50 text-xs font-medium text-mystic-goldLight transition">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 text-mystic-gold"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
-                    <span>${selectedCard ? escapeHtml(t('btn_redraw_card')) : escapeHtml(t('btn_draw_random'))}</span>
-                </button>
-                ${!selectedCard ? `<span class="text-[11px] text-slate-500 italic">${escapeHtml(t('no_card_yet'))}</span>` : ''}
-            </div>
-        ` : `
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <input type="text" value="${escapeHtml(slotState.search)}" placeholder="${escapeHtml(t('search_card_ph'))}" oninput="filterSlotCards(${idx}, this.value)" class="w-full bg-mystic-950 border border-mystic-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-mystic-gold">
-                <select id="slot-select-${idx}" onchange="selectSlotCard(${idx}, this.value)" class="w-full bg-mystic-950 border border-mystic-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-mystic-gold">
-                    ${optionsHtml}
-                </select>
-            </div>
-        `;
-
-        const bannerHtml = selectedCard ? `
-            <div class="mt-3 p-3.5 rounded-xl bg-gradient-to-r from-mystic-800 to-mystic-950 border border-mystic-gold/40 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <div class="flex items-center gap-3.5">
-                    <div id="slot-card-icon-${idx}" class="w-11 h-14 rounded-lg bg-mystic-950 border border-mystic-gold flex items-center justify-center text-mystic-gold shadow-inner transition-transform duration-500 ease-out shrink-0" style="transform: ${slotState.isReversed ? 'rotate(180deg)' : 'rotate(0deg)'};">
-                        ${getCardSvg(selectedCard.id)}
-                    </div>
-                    <div>
-                        <span class="text-[11px] uppercase tracking-widest text-mystic-gold">${escapeHtml(selectedCard.displayArcana)}</span>
-                        <h4 class="font-serif text-base sm:text-lg font-bold text-white">${escapeHtml(selectedCard.displayName)}</h4>
-                    </div>
-                </div>
-                <div class="flex items-center gap-1.5 bg-mystic-950 p-1 rounded-xl border border-mystic-700">
-                    <button type="button" id="slot-btn-up-${idx}" onclick="setSlotOrientation(${idx}, false)" class="px-2.5 py-1 rounded-lg text-xs font-medium transition ${!slotState.isReversed ? 'bg-mystic-700 text-mystic-goldLight' : 'text-slate-400 hover:text-slate-200'}">
-                        ${escapeHtml(t('upright_label'))}
-                    </button>
-                    <button type="button" id="slot-btn-rev-${idx}" onclick="setSlotOrientation(${idx}, true)" class="px-2.5 py-1 rounded-lg text-xs font-medium transition ${slotState.isReversed ? 'bg-mystic-700 text-mystic-goldLight' : 'text-slate-400 hover:text-slate-200'}">
-                        ${escapeHtml(t('reversed_label'))}
-                    </button>
-                </div>
-            </div>
-        ` : '';
-
-        const extrasHtml = isThreeCardSpread ? slotState.extraCards.map((extra, extraIdx) => {
-            const exFiltered = filterDeckByQuery(extra.search);
-            const exOptions = [`<option value="">-- ${escapeHtml(t('select_card_opt'))} (${exFiltered.length}) --</option>`]
-                .concat(exFiltered.map(c => {
-                    const loc = getLocalizedCard(c);
-                    return `<option value="${c.id}" ${c.id === extra.cardId ? 'selected' : ''}>${escapeHtml(loc.displayName)}</option>`;
-                })).join('');
-            const exCard = getLocalizedCard(TAROT_DECK.find(c => c.id === extra.cardId));
-
-            const exControlsHtml = isAutoMode ? `
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="autoDrawExtraCard(${idx}, ${extraIdx})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-mystic-800 hover:bg-mystic-700 border border-mystic-gold/40 text-xs font-medium text-mystic-goldLight transition">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3 h-3 text-mystic-gold"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
-                        <span>${exCard ? escapeHtml(t('btn_redraw_card')) : escapeHtml(t('btn_draw_random'))}</span>
-                    </button>
-                </div>
-            ` : `
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <input type="text" value="${escapeHtml(extra.search)}" placeholder="${escapeHtml(t('search_card_ph'))}" oninput="filterExtraCard(${idx}, ${extraIdx}, this.value)" class="w-full bg-mystic-950 border border-mystic-700 rounded-xl px-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-mystic-gold">
-                    <select id="extra-select-${idx}-${extraIdx}" onchange="selectExtraCard(${idx}, ${extraIdx}, this.value)" class="w-full bg-mystic-950 border border-mystic-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-mystic-gold">
-                        ${exOptions}
-                    </select>
-                </div>
-            `;
-
-            const exBanner = exCard ? `
-                <div class="mt-2.5 p-3 rounded-xl bg-gradient-to-r from-mystic-800/80 to-mystic-950 border border-mystic-gold/30 flex flex-col sm:flex-row items-center justify-between gap-2.5">
-                    <div class="flex items-center gap-3">
-                        <div id="extra-card-icon-${idx}-${extraIdx}" class="w-9 h-12 rounded-lg bg-mystic-950 border border-mystic-gold/70 flex items-center justify-center text-mystic-gold shrink-0 transition-transform duration-500 ease-out" style="transform: ${extra.isReversed ? 'rotate(180deg)' : 'rotate(0deg)'};">
-                            ${getCardSvg(exCard.id, "w-6 h-6")}
-                        </div>
-                        <div>
-                            <span class="text-[10px] uppercase tracking-widest text-mystic-gold">${escapeHtml(exCard.displayArcana)}</span>
-                            <h5 class="font-serif text-sm font-bold text-white">${escapeHtml(exCard.displayName)}</h5>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-1.5 bg-mystic-950 p-1 rounded-xl border border-mystic-700">
-                        <button type="button" id="extra-btn-up-${idx}-${extraIdx}" onclick="setExtraCardOrientation(${idx}, ${extraIdx}, false)" class="px-2 py-0.5 rounded-lg text-[11px] font-medium transition ${!extra.isReversed ? 'bg-mystic-700 text-mystic-goldLight' : 'text-slate-400 hover:text-slate-200'}">
-                            ${escapeHtml(t('upright_label'))}
-                        </button>
-                        <button type="button" id="extra-btn-rev-${idx}-${extraIdx}" onclick="setExtraCardOrientation(${idx}, ${extraIdx}, true)" class="px-2 py-0.5 rounded-lg text-[11px] font-medium transition ${extra.isReversed ? 'bg-mystic-700 text-mystic-goldLight' : 'text-slate-400 hover:text-slate-200'}">
-                            ${escapeHtml(t('reversed_label'))}
-                        </button>
-                    </div>
-                </div>
-            ` : '';
-
-            return `
-                <div class="ml-3 pl-3 border-l-2 border-mystic-gold/40 pt-2 space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold">${escapeHtml(t('clarifier_word'))} ${extraIdx + 1} (${escapeHtml(slotCfg.label)})</span>
-                        <button type="button" onclick="removeExtraCard(${idx}, ${extraIdx})" class="text-[11px] text-slate-400 hover:text-rose-400 flex items-center gap-1 transition">
-                            <span>${escapeHtml(t('remove_word'))}</span>
-                        </button>
-                    </div>
-                    ${exControlsHtml}
-                    ${exBanner}
-                </div>
-            `;
-        }).join('') : '';
-
-        const addExtraBtnHtml = isThreeCardSpread ? `
-            <div class="pt-1 flex justify-start">
-                <button type="button" onclick="addExtraCard(${idx})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-mystic-900 hover:bg-mystic-800 border border-dashed border-mystic-600 hover:border-mystic-gold/60 text-xs font-medium text-mystic-goldLight transition">
-                    <span>+ ${escapeHtml(t('add_clarifier'))}</span>
-                </button>
-            </div>
-        ` : '';
-
-        return `
-            <div class="p-4 rounded-xl bg-mystic-950/70 border border-mystic-800 space-y-3">
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-                    <span class="font-serif text-sm font-semibold text-mystic-goldLight">${escapeHtml(slotCfg.label)}</span>
-                    <span class="text-[11px] text-slate-400">${escapeHtml(slotCfg.subtitle)}</span>
-                </div>
-                ${selectorControlsHtml}
-                ${bannerHtml}
-                ${extrasHtml}
-                ${addExtraBtnHtml}
-            </div>
-        `;
-    }).join('');
-}
-
-function filterSlotCards(slotIdx, searchText) {
-    currentState.slots[slotIdx].search = searchText;
-    const filtered = filterDeckByQuery(searchText);
-    const select = document.getElementById(`slot-select-${slotIdx}`);
-    if (!select) return;
-    const prev = currentState.slots[slotIdx].cardId;
-    select.innerHTML = `<option value="">-- ${escapeHtml(t('select_card_opt'))} (${filtered.length}) --</option>` +
-        filtered.map(c => `<option value="${c.id}">${escapeHtml(getLocalizedCard(c).displayName)}</option>`).join('');
-    if (filtered.some(c => c.id === prev)) select.value = prev;
-    else if (filtered.length === 1) { select.selectedIndex = 1; selectSlotCard(slotIdx, filtered[0].id); }
-}
-
-function selectSlotCard(slotIdx, cardId) {
-    currentState.slots[slotIdx].cardId = cardId;
-    currentState.isUnlocked = false;
-    renderSpreadSlots();
-    evaluateSpreadCompletion();
-}
-
-function setSlotOrientation(slotIdx, reversed) {
-    currentState.slots[slotIdx].isReversed = reversed;
-    const iconBox = document.getElementById(`slot-card-icon-${slotIdx}`);
-    const btnUp = document.getElementById(`slot-btn-up-${slotIdx}`);
-    const btnRev = document.getElementById(`slot-btn-rev-${slotIdx}`);
-    if (iconBox) iconBox.style.transform = reversed ? 'rotate(180deg)' : 'rotate(0deg)';
-    if (btnUp && btnRev) {
-        btnUp.className = `px-2.5 py-1 rounded-lg text-xs font-medium transition ${!reversed ? 'bg-mystic-700 text-mystic-goldLight' : 'text-slate-400 hover:text-slate-200'}`;
-        btnRev.className = `px-2.5 py-1 rounded-lg text-xs font-medium transition ${reversed ? 'bg-mystic-700 text-mystic-goldLight' : 'text-slate-400 hover:text-slate-200'}`;
-    }
-    if (currentState.isUnlocked) renderUnlockedMeanings();
-}
-
-function addExtraCard(slotIdx) {
-    if (!Array.isArray(currentState.slots[slotIdx].extraCards)) currentState.slots[slotIdx].extraCards = [];
-    if (currentState.drawMode === 'auto') {
-        const drawn = pickRandomCardFromDeck(getUsedCardIds(-1, -1));
-        currentState.slots[slotIdx].extraCards.push({ cardId: drawn.cardId, isReversed: drawn.isReversed, search: "" });
-    } else {
-        currentState.slots[slotIdx].extraCards.push({ cardId: "", isReversed: false, search: "" });
-    }
-    currentState.isUnlocked = false;
-    renderSpreadSlots();
-    evaluateSpreadCompletion();
-}
-
-function removeExtraCard(slotIdx, extraIdx) {
-    currentState.slots[slotIdx].extraCards.splice(extraIdx, 1);
-    currentState.isUnlocked = false;
-    renderSpreadSlots();
-    evaluateSpreadCompletion();
-}
-
-function filterExtraCard(slotIdx, extraIdx, searchText) {
-    const extra = currentState.slots[slotIdx].extraCards[extraIdx];
-    extra.search = searchText;
-    const filtered = filterDeckByQuery(searchText);
-    const select = document.getElementById(`extra-select-${slotIdx}-${extraIdx}`);
-    if (!select) return;
-    const prev = extra.cardId;
-    select.innerHTML = `<option value="">-- ${escapeHtml(t('select_card_opt'))} (${filtered.length}) --</option>` +
-        filtered.map(c => `<option value="${c.id}">${escapeHtml(getLocalizedCard(c).displayName)}</option>`).join('');
-    if (filtered.some(c => c.id === prev)) select.value = prev;
-    else if (filtered.length === 1) { select.selectedIndex = 1; selectExtraCard(slotIdx, extraIdx, filtered[0].id); }
-}
-
-function selectExtraCard(slotIdx, extraIdx, cardId) {
-    currentState.slots[slotIdx].extraCards[extraIdx].cardId = cardId;
-    currentState.isUnlocked = false;
-    renderSpreadSlots();
-    evaluateSpreadCompletion();
-}
-
-function setExtraCardOrientation(slotIdx, extraIdx, reversed) {
-    currentState.slots[slotIdx].extraCards[extraIdx].isReversed = reversed;
-    const iconBox = document.getElementById(`extra-card-icon-${slotIdx}-${extraIdx}`);
-    const btnUp = document.getElementById(`extra-btn-up-${slotIdx}-${extraIdx}`);
-    const btnRev = document.getElementById(`extra-btn-rev-${slotIdx}-${extraIdx}`);
-    if (iconBox) iconBox.style.transform = reversed ? 'rotate(180deg)' : 'rotate(0deg)';
-    if (btnUp && btnRev) {
-        btnUp.className = `px-2 py-0.5 rounded-lg text-[11px] font-medium transition ${!reversed ? 'bg-mystic-700 text-mystic-goldLight' : 'text-slate-400 hover:text-slate-200'}`;
-        btnRev.className = `px-2 py-0.5 rounded-lg text-[11px] font-medium transition ${reversed ? 'bg-mystic-700 text-mystic-goldLight' : 'text-slate-400 hover:text-slate-200'}`;
-    }
-    if (currentState.isUnlocked) renderUnlockedMeanings();
-}
-
-function evaluateSpreadCompletion() {
-    const cfg = getLocalizedSpreadConfig(currentState.spreadType);
-    const activeSlots = currentState.slots.slice(0, cfg.slots.length);
-    const allSelected = activeSlots.every(s => {
-        const mainOk = Boolean(s.cardId);
-        const extras = (cfg.slots.length > 1 && Array.isArray(s.extraCards)) ? s.extraCards : [];
-        return mainOk && extras.every(ex => Boolean(ex.cardId));
-    });
-
-    const step2 = document.getElementById('step-2-container');
-    const step3 = document.getElementById('step-3-container');
-    document.getElementById('meaning-locked').classList.remove('hidden');
-    document.getElementById('meaning-unlocked').classList.add('hidden');
-    document.getElementById('btn-save').disabled = true;
-
-    if (!allSelected) {
-        step2.classList.add('opacity-50', 'pointer-events-none');
-        step3.classList.add('opacity-50', 'pointer-events-none');
-    } else {
-        step2.classList.remove('opacity-50', 'pointer-events-none');
-        step3.classList.remove('opacity-50', 'pointer-events-none');
-        checkUnlockButton();
+        if (tab === 'history') renderHistory();
+        else if (tab === 'moon') { renderMoonView(); renderMoonRituals(); }
+        else if (tab === 'cosmic') initCosmicView();
+        else if (tab === 'crystals') { renderCrystalCareAndFilters(); renderCrystals(); }
+        else if (tab === 'spells') { renderSpellsSectionUI(); renderSpells(); }
+        else if (tab === 'deities') { renderDeitiesSectionUI(); renderDeities(); }
+        else if (tab === 'settings') renderSettingsSection();
+    } catch (err) {
+        console.error(`Error opening tab ${tab}:`, err);
     }
 }
 
@@ -1158,9 +751,14 @@ function renderMoonView() {
 
 function renderMoonRituals() {
     const listEl = document.getElementById('moon-rituals-list');
-    if (!listEl || typeof MOON_RITUALS_DATA === "undefined") return;
+    if (!listEl) return;
+    if (typeof MOON_RITUALS_DATA === "undefined" || !Array.isArray(MOON_RITUALS_DATA)) {
+        listEl.innerHTML = `<p class="text-xs text-rose-300">Missing js/crystals-spells.js (MOON_RITUALS_DATA).</p>`;
+        return;
+    }
     listEl.innerHTML = MOON_RITUALS_DATA.map(r => {
-        const stepsArr = Array.isArray(r.steps[currentLang]) ? r.steps[currentLang] : (r.steps.en || []);
+        const rawSteps = r.steps || {};
+        const stepsArr = Array.isArray(rawSteps) ? rawSteps : (Array.isArray(rawSteps[currentLang]) ? rawSteps[currentLang] : (rawSteps.en || []));
         return `
             <article class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 shadow-lg space-y-3">
                 <div class="flex items-start justify-between gap-3 border-b border-mystic-800 pb-3">
@@ -1669,14 +1267,24 @@ function setSpellFilter(category) { activeSpellCategory = category; renderSpells
 
 function renderSpells() {
     const listEl = document.getElementById('spells-list');
-    if (!listEl || typeof SPELL_GUIDE === "undefined") return;
+    if (!listEl) return;
+    if (typeof SPELL_GUIDE === "undefined" || !Array.isArray(SPELL_GUIDE)) {
+        listEl.innerHTML = `<p class="text-xs text-rose-300">Missing js/crystals-spells.js (SPELL_GUIDE).</p>`;
+        return;
+    }
     const query = (document.getElementById('spell-search')?.value || "").toLowerCase().trim();
     const isSv = currentLang === "sv";
 
+    const getArr = (field) => {
+        if (!field) return [];
+        if (Array.isArray(field)) return field;
+        return Array.isArray(field[currentLang]) ? field[currentLang] : (Array.isArray(field.en) ? field.en : []);
+    };
+
     const filtered = SPELL_GUIDE.filter(sp => {
         const matchesCat = activeSpellCategory === "All" || sp.category === activeSpellCategory;
-        const ingArr = Array.isArray(sp.ingredients[currentLang]) ? sp.ingredients[currentLang] : (sp.ingredients.en || []);
-        const stepArr = Array.isArray(sp.steps[currentLang]) ? sp.steps[currentLang] : (sp.steps.en || []);
+        const ingArr = getArr(sp.ingredients);
+        const stepArr = getArr(sp.steps);
         const matchesQuery = !query || [sp.title, sp.titleSv, sp.category, getLocalizedField(sp.summary), ...ingArr, ...stepArr].filter(Boolean).some(s => String(s).toLowerCase().includes(query));
         return matchesCat && matchesQuery;
     });
@@ -1688,8 +1296,8 @@ function renderSpells() {
 
     listEl.innerHTML = filtered.map(sp => {
         const displayTitle = isSv && sp.titleSv ? sp.titleSv : sp.title;
-        const ingArr = Array.isArray(sp.ingredients[currentLang]) ? sp.ingredients[currentLang] : (sp.ingredients.en || []);
-        const stepArr = Array.isArray(sp.steps[currentLang]) ? sp.steps[currentLang] : (sp.steps.en || []);
+        const ingArr = getArr(sp.ingredients);
+        const stepArr = getArr(sp.steps);
 
         return `
             <article class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 sm:p-6 shadow-lg space-y-4">
@@ -1793,13 +1401,18 @@ function toggleDeityDetails(deityId) {
 
 function renderDeities() {
     const listEl = document.getElementById('deities-list');
-    if (!listEl || typeof DEITIES_GUIDE === "undefined") return;
+    if (!listEl) return;
+    if (typeof DEITIES_GUIDE === "undefined" || !Array.isArray(DEITIES_GUIDE)) {
+        listEl.innerHTML = `<p class="text-xs text-rose-300">Missing js/deities-cosmic.js (DEITIES_GUIDE).</p>`;
+        return;
+    }
     const query = (document.getElementById('deity-search')?.value || "").toLowerCase().trim();
     const isSv = currentLang === "sv";
 
     const filtered = DEITIES_GUIDE.filter(d => {
         const matchesPan = activeDeityPantheon === "All" || d.pantheon === activeDeityPantheon;
-        const matchesQuery = !query || [d.name, d.pantheon, getLocalizedField(d.title), getLocalizedField(d.domains), getLocalizedField(d.history), getLocalizedField(d.altarAndOfferings.offerings)].some(s => String(s).toLowerCase().includes(query));
+        const altar = d.altarAndOfferings || {};
+        const matchesQuery = !query || [d.name, d.pantheon, getLocalizedField(d.title), getLocalizedField(d.domains), getLocalizedField(d.history), getLocalizedField(altar.offerings)].filter(Boolean).some(s => String(s).toLowerCase().includes(query));
         return matchesPan && matchesQuery;
     });
 
@@ -1809,13 +1422,16 @@ function renderDeities() {
     }
 
     listEl.innerHTML = filtered.map(d => {
-        const epithetsHtml = d.epithets.map(ep => `
+        const altar = d.altarAndOfferings || {};
+        const epithets = Array.isArray(d.epithets) ? d.epithets : [];
+        const epithetsHtml = epithets.map(ep => `
             <div class="p-3 rounded-xl bg-mystic-950/90 border border-mystic-800">
                 <span class="font-serif text-xs sm:text-sm font-semibold text-mystic-goldLight block">${escapeHtml(ep.name)}</span>
                 <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">${escapeHtml(getLocalizedField(ep.desc))}</p>
             </div>
         `).join('');
-        const startArr = Array.isArray(d.howToStart[currentLang]) ? d.howToStart[currentLang] : (d.howToStart.en || []);
+        const rawStart = d.howToStart || {};
+        const startArr = Array.isArray(rawStart) ? rawStart : (Array.isArray(rawStart[currentLang]) ? rawStart[currentLang] : (rawStart.en || []));
         const panLabel = isSv ? `${d.pantheon} (${t('nav_deities')})` : `${d.pantheon} Pantheon`;
 
         return `
@@ -1839,10 +1455,10 @@ function renderDeities() {
                     <div class="space-y-2"><span class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold block">${escapeHtml(t('deity_epithets_label'))}</span><div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${epithetsHtml}</div></div>
                     <div class="p-4 rounded-xl bg-mystic-950/80 border border-mystic-800 space-y-2"><span class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold block">${escapeHtml(t('deity_start_label'))} ${escapeHtml(d.name)}</span><ol class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-decimal list-inside leading-relaxed">${startArr.map(st => `<li>${escapeHtml(st)}</li>`).join('')}</ol></div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                        <div class="p-3.5 rounded-xl bg-mystic-950 border border-mystic-800 space-y-1"><span class="uppercase tracking-wider text-mystic-gold font-semibold block">${escapeHtml(t('deity_candles_label'))}</span><p class="text-slate-300 leading-relaxed">${escapeHtml(getLocalizedField(d.altarAndOfferings.candles))}</p></div>
-                        <div class="p-3.5 rounded-xl bg-mystic-950 border border-mystic-800 space-y-1"><span class="uppercase tracking-wider text-mystic-gold font-semibold block">${escapeHtml(t('deity_crystals_label'))}</span><p class="text-slate-300 leading-relaxed">${escapeHtml(getLocalizedField(d.altarAndOfferings.crystals))}</p></div>
-                        <div class="p-3.5 rounded-xl bg-mystic-950 border border-mystic-800 space-y-1"><span class="uppercase tracking-wider text-mystic-gold font-semibold block">${escapeHtml(t('deity_herbs_label'))}</span><p class="text-slate-300 leading-relaxed">${escapeHtml(getLocalizedField(d.altarAndOfferings.herbs))}</p></div>
-                        <div class="p-3.5 rounded-xl bg-mystic-950 border border-mystic-800 space-y-1"><span class="uppercase tracking-wider text-mystic-gold font-semibold block">${escapeHtml(t('deity_offerings_label'))}</span><p class="text-slate-300 leading-relaxed">${escapeHtml(getLocalizedField(d.altarAndOfferings.offerings))}</p></div>
+                        <div class="p-3.5 rounded-xl bg-mystic-950 border border-mystic-800 space-y-1"><span class="uppercase tracking-wider text-mystic-gold font-semibold block">${escapeHtml(t('deity_candles_label'))}</span><p class="text-slate-300 leading-relaxed">${escapeHtml(getLocalizedField(altar.candles))}</p></div>
+                        <div class="p-3.5 rounded-xl bg-mystic-950 border border-mystic-800 space-y-1"><span class="uppercase tracking-wider text-mystic-gold font-semibold block">${escapeHtml(t('deity_crystals_label'))}</span><p class="text-slate-300 leading-relaxed">${escapeHtml(getLocalizedField(altar.crystals))}</p></div>
+                        <div class="p-3.5 rounded-xl bg-mystic-950 border border-mystic-800 space-y-1"><span class="uppercase tracking-wider text-mystic-gold font-semibold block">${escapeHtml(t('deity_herbs_label'))}</span><p class="text-slate-300 leading-relaxed">${escapeHtml(getLocalizedField(altar.herbs))}</p></div>
+                        <div class="p-3.5 rounded-xl bg-mystic-950 border border-mystic-800 space-y-1"><span class="uppercase tracking-wider text-mystic-gold font-semibold block">${escapeHtml(t('deity_offerings_label'))}</span><p class="text-slate-300 leading-relaxed">${escapeHtml(getLocalizedField(altar.offerings))}</p></div>
                     </div>
                     <div class="p-4 rounded-xl bg-mystic-950 border border-mystic-gold/30 space-y-1"><span class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold block">${escapeHtml(t('deity_prayer_label'))}</span><p class="text-xs sm:text-sm text-slate-300 italic leading-relaxed">"${escapeHtml(getLocalizedField(d.prayer))}"</p></div>
                 </div>
