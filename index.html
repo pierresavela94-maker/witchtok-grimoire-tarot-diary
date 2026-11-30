@@ -65,8 +65,8 @@
                     <div class="min-w-0">
                         <h1 class="font-serif text-lg sm:text-2xl font-bold text-mystic-goldLight tracking-wide truncate">WitchTok Grimoire</h1>
                         <p id="sync-status" class="text-xs text-slate-400 flex items-center gap-1.5 truncate">
-                            <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-                            <span id="sync-text" class="truncate" data-i18n="subtitle">Tarot, Moon, Crystals, Spells, Cosmic & Deities</span>
+                            <span id="sync-dot" class="text-mystic-gold shrink-0">✦</span>
+                            <span id="sync-text" class="truncate">Loading lunar cycle...</span>
                         </p>
                     </div>
                 </div>
@@ -2365,11 +2365,25 @@
             const label = document.getElementById('sync-text');
             if (!dot || !label) return;
             label.textContent = text;
-            dot.className = "w-2 h-2 rounded-full shrink-0 " + (
-                state === 'syncing' ? "bg-amber-400 animate-pulse" :
-                state === 'error' ? "bg-rose-500" :
-                "bg-emerald-400"
-            );
+            if (state === 'syncing') {
+                dot.textContent = "";
+                dot.className = "w-2 h-2 rounded-full shrink-0 bg-amber-400 animate-pulse";
+            } else if (state === 'error') {
+                dot.textContent = "";
+                dot.className = "w-2 h-2 rounded-full shrink-0 bg-rose-500";
+            } else if (state === 'cloud-ok') {
+                dot.textContent = "";
+                dot.className = "w-2 h-2 rounded-full shrink-0 bg-emerald-400";
+            } else {
+                dot.textContent = "✦";
+                dot.className = "text-mystic-gold text-xs shrink-0";
+            }
+        }
+
+        function updateHeaderLunarSubtitle() {
+            if (getSheetsUrl()) return;
+            const info = getMoonPhaseInfo(new Date());
+            setSyncStatus('ambient', `${info.phaseName} (${info.illumination}%) • Sacred Companion`);
         }
 
         function toggleMobileMenu(forceState) {
@@ -2518,7 +2532,7 @@
         async function syncFromSheets() {
             const url = getSheetsUrl();
             if (!url) {
-                setSyncStatus('ok', 'Tarot, Moon, Crystals, Spells & Deities');
+                updateHeaderLunarSubtitle();
                 return;
             }
             setSyncStatus('syncing', 'Syncing with Google Sheets...');
@@ -2538,7 +2552,7 @@
                     journalEntries.sort((a, b) => String(b.date).localeCompare(String(a.date)));
                     persistEntriesToStorage();
                     renderHistory();
-                    setSyncStatus('ok', 'Synced with Google Sheets');
+                    setSyncStatus('cloud-ok', 'Synced with Google Sheets');
                 } else {
                     throw new Error("Invalid response from Google Sheets");
                 }
@@ -2559,7 +2573,7 @@
                     body: JSON.stringify(payload)
                 });
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                setSyncStatus('ok', 'Saved to Google Sheets');
+                setSyncStatus('cloud-ok', 'Saved to Google Sheets');
             } catch (err) {
                 console.error("Error saving to Sheets:", err);
                 setSyncStatus('error', 'Could not reach Google Sheets');
@@ -3151,6 +3165,8 @@
                 const key = el.getAttribute('data-i18n');
                 if (key) el.textContent = t(key);
             });
+
+            updateHeaderLunarSubtitle();
 
             // Update mobile active tab label
             const activeTab = ['today', 'history', 'moon', 'cosmic', 'crystals', 'spells', 'deities', 'settings']
@@ -4596,6 +4612,43 @@
         // DEITIES & PANTHEONS (WITCHTOK GUIDES)
         // ==========================================
 
+        function getDeitySvg(deityId) {
+            const wrap = (inner) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-mystic-gold">${inner}</svg>`;
+            const icons = {
+                // Hekate: Skeleton Key & Torch Flame
+                hekate: `<circle cx="15" cy="7" r="3.5"/><path d="M12.5 9.5L5 17v3h3v-2h2v-2h2"/><path d="M6 4c1.2 1.5 1.2 3 0 4.5C4.8 7 4.8 5.5 6 4z"/>`,
+                // Persephone: Pomegranate & Crown
+                persephone: `<circle cx="12" cy="14" r="6"/><path d="M9.5 8.5L10.5 6l1.5 2 1.5-2 1 2.5"/><circle cx="10.5" cy="13.5" r="0.8" fill="currentColor"/><circle cx="13.5" cy="13.5" r="0.8" fill="currentColor"/><circle cx="12" cy="16" r="0.8" fill="currentColor"/>`,
+                // Freyja: Falcon Feather & Brísingamen Pendant
+                freyja: `<path d="M18 4c-5 1-10 6-12 14"/><path d="M6 18l-2 2"/><path d="M10 11c2 0 4 1 5 2"/><path d="M8 14c2 0 4 1 5 2"/><circle cx="16.5" cy="16.5" r="2.5"/>`,
+                // The Morrígan: Crow / Raven in Flight
+                morrigan: `<path d="M2 12c3-4 6-4 10 0 4-4 7-4 10 0"/><path d="M12 12l-2 5h4l-2-5z"/><circle cx="12" cy="9.5" r="1.2" fill="currentColor"/>`,
+                // Brigid: Perpetual Sacred Hearth Flame & Solar Cross
+                brigid: `<path d="M12 3c3.5 4 5.5 7 5.5 10.5a5.5 5.5 0 0 1-11 0C6.5 10 8.5 7 12 3z"/><path d="M12 11v5M9.5 13.5h5"/>`,
+                // Aphrodite: Scallop Shell & Venus Mirror
+                aphrodite: `<path d="M4 15c0-5 3.5-9 8-9s8 4 8 9"/><path d="M4 15l4 4h8l4-4"/><path d="M12 6v13M8.5 7.5l2.5 11.5M15.5 7.5l-2.5 11.5"/>`,
+                // Apollo: Delphic Lyre & Sunburst
+                apollo: `<path d="M7 5c-1.5 3-1 9 2 12h6c3-3 3.5-9 2-12"/><path d="M6 17h12"/><path d="M10 6v11M12 5v12M14 6v11"/><circle cx="12" cy="3" r="1" fill="currentColor"/>`,
+                // Artemis: Crescent Moon & Bow/Arrow
+                artemis: `<path d="M14 4a8 8 0 1 0 0 16 6.2 6.2 0 0 1 0-16z"/><path d="M9 12h11"/><polyline points="17 9 20 12 17 15"/>`,
+                // Dionysus: Grape Cluster & Vine Leaf
+                dionysus: `<path d="M12 3c2 0 3.5 1.5 3.5 3"/><circle cx="10" cy="10" r="2"/><circle cx="14" cy="10" r="2"/><circle cx="8.5" cy="13.5" r="2"/><circle cx="12" cy="13.5" r="2"/><circle cx="15.5" cy="13.5" r="2"/><circle cx="10.5" cy="17" r="2"/><circle cx="13.5" cy="17" r="2"/><circle cx="12" cy="20" r="1.5"/>`,
+                // Odin: Valknut (Three Interlocking Triangles)
+                odin: `<polygon points="12,3 6,13 18,13"/><polygon points="9,8 3,18 15,18"/><polygon points="15,8 9,18 21,18"/>`,
+                // Loki: Twin Intertwined Serpents / Catalyst Flame
+                loki: `<path d="M8 19c-2-2-2-5 1-7s4-4 2-7"/><path d="M16 19c2-2 2-5-1-7s-4-4-2-7"/><circle cx="10.5" cy="4.5" r="1" fill="currentColor"/><circle cx="13.5" cy="4.5" r="1" fill="currentColor"/>`,
+                // Bastet: Sacred Cat Silhouette & Solar Disc
+                bastet: `<path d="M8 9L7 4l3.5 2.5h3L17 4l-1 5"/><path d="M7.5 9c-1 2-1 5 .5 7.5L9 20h6l1-3.5c1.5-2.5 1.5-5.5.5-7.5"/><circle cx="10.2" cy="11.5" r="0.8" fill="currentColor"/><circle cx="13.8" cy="11.5" r="0.8" fill="currentColor"/>`,
+                // Anubis: Scales of Ma'at & Ankh
+                anubis: `<path d="M12 4v16"/><path d="M6 8h12"/><path d="M6 8l-2 4h4l-2-4z"/><path d="M18 8l-2 4h4l-2-4z"/><path d="M9 20h6"/>`,
+                // Isis: Tyet (Knot of Isis) & Solar Horns
+                isis: `<path d="M8 4c0 3 2 4.5 4 4.5S16 7 16 4"/><circle cx="12" cy="5.5" r="1.8"/><path d="M12 8.5v12"/><path d="M8.5 12h7"/><path d="M9.5 12l-1.5 6M14.5 12l1.5 6"/>`,
+                // Lilith: Black Moon Lilith (Crescent over Cross)
+                lilith: `<path d="M14.5 4a5.5 5.5 0 1 0 0 10 4.3 4.3 0 0 1 0-10z"/><path d="M12 14v7"/><path d="M9 17.5h6"/>`
+            };
+            return wrap(icons[deityId] || `<polygon points="12,3 14.5,9 21,9.5 16,14 17.5,20.5 12,17 6.5,20.5 8,14 3,9.5 9.5,9"/>`);
+        }
+
         function setDeityFilter(pantheon) {
             activeDeityPantheon = pantheon;
             document.querySelectorAll('.deity-filter-btn').forEach(btn => {
@@ -4664,13 +4717,18 @@
                     <article class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
                         <!-- Top Row -->
                         <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                            <div class="space-y-1">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold">${escapeHtml(d.pantheon)} Pantheon</span>
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-mystic-950 border border-mystic-gold/40 flex items-center justify-center shrink-0 mt-0.5 shadow-inner">
+                                    ${getDeitySvg(d.id)}
                                 </div>
-                                <h3 class="font-serif text-xl font-bold text-white">${escapeHtml(d.name)}</h3>
-                                <p class="text-xs sm:text-sm font-medium text-mystic-goldLight">${escapeHtml(d.title)}</p>
-                                <p class="text-xs text-slate-400 pt-0.5"><strong class="text-slate-300">Domains:</strong> ${escapeHtml(d.domains)}</p>
+                                <div class="space-y-1">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold">${escapeHtml(d.pantheon)} Pantheon</span>
+                                    </div>
+                                    <h3 class="font-serif text-xl font-bold text-white">${escapeHtml(d.name)}</h3>
+                                    <p class="text-xs sm:text-sm font-medium text-mystic-goldLight">${escapeHtml(d.title)}</p>
+                                    <p class="text-xs text-slate-400 pt-0.5"><strong class="text-slate-300">Domains:</strong> ${escapeHtml(d.domains)}</p>
+                                </div>
                             </div>
                             <button type="button" id="deity-toggle-btn-${d.id}" onclick="toggleDeityDetails('${d.id}')" class="self-start shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-mystic-800 hover:bg-mystic-700 border border-mystic-600 text-xs font-medium text-mystic-goldLight transition">
                                 <span>Open full guide</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><polyline points="6 9 12 15 18 9"/></svg>
@@ -4869,6 +4927,7 @@
             renderHistory();
             initCosmicView();
             setLanguage(currentLang);
+            updateHeaderLunarSubtitle();
 
             const activeUrl = getSheetsUrl();
             const urlInput = document.getElementById('sheets-url-input');
