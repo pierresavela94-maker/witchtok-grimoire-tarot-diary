@@ -66,61 +66,79 @@
                         <h1 class="font-serif text-lg sm:text-2xl font-bold text-mystic-goldLight tracking-wide truncate">WitchTok Grimoire</h1>
                         <p id="sync-status" class="text-xs text-slate-400 flex items-center gap-1.5 truncate">
                             <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-                            <span id="sync-text" class="truncate">Tarot, Moon, Crystals, Spells & Deities</span>
+                            <span id="sync-text" class="truncate" data-i18n="subtitle">Tarot, Moon, Crystals, Spells, Cosmic & Deities</span>
                         </p>
                     </div>
                 </div>
 
-                <!-- Hamburger Menu Button (Mobile) -->
-                <button type="button" onclick="toggleMobileMenu()" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" class="md:hidden inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-mystic-950 border border-mystic-700/80 text-mystic-goldLight hover:border-mystic-gold/60 transition shrink-0">
-                    <span id="mobile-current-tab-label" class="text-xs font-medium text-slate-200">Reading</span>
-                    <svg id="icon-menu-open" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-mystic-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="4" y1="6" x2="20" y2="6"></line>
-                        <line x1="4" y1="12" x2="20" y2="12"></line>
-                        <line x1="4" y1="18" x2="20" y2="18"></line>
-                    </svg>
-                    <svg id="icon-menu-close" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-mystic-gold hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
+                <div class="flex items-center gap-2 shrink-0">
+                    <!-- Language Selector -->
+                    <div class="relative">
+                        <select id="language-select" onchange="setLanguage(this.value)" aria-label="Select language" class="bg-mystic-950 border border-mystic-700/80 hover:border-mystic-gold/60 rounded-xl px-2.5 py-2 text-xs font-medium text-mystic-goldLight focus:outline-none focus:border-mystic-gold cursor-pointer">
+                            <option value="en">EN • English</option>
+                            <option value="sv">SV • Svenska</option>
+                            <option value="es">ES • Español</option>
+                            <option value="fr">FR • Français</option>
+                            <option value="de">DE • Deutsch</option>
+                            <option value="pt">PT • Português</option>
+                        </select>
+                    </div>
+
+                    <!-- Hamburger Menu Button (Mobile) -->
+                    <button type="button" onclick="toggleMobileMenu()" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" class="md:hidden inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-mystic-950 border border-mystic-700/80 text-mystic-goldLight hover:border-mystic-gold/60 transition shrink-0">
+                        <span id="mobile-current-tab-label" class="text-xs font-medium text-slate-200">Reading</span>
+                        <svg id="icon-menu-open" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-mystic-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="4" y1="6" x2="20" y2="6"></line>
+                            <line x1="4" y1="12" x2="20" y2="12"></line>
+                            <line x1="4" y1="18" x2="20" y2="18"></line>
+                        </svg>
+                        <svg id="icon-menu-close" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-mystic-gold hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
             </div>
 
             <!-- Collapsible Mobile Menu / Horizontal Desktop Nav -->
-            <nav id="main-nav" class="hidden md:grid md:grid-cols-7 w-full bg-mystic-950 p-1.5 rounded-xl border border-mystic-700/60 gap-1 mt-3 shadow-xl md:shadow-none">
-                <button onclick="switchTab('today')" id="tab-today" class="px-3 py-2.5 md:px-2 md:py-1.5 rounded-lg text-sm font-medium transition-all bg-mystic-700 text-mystic-goldLight shadow flex items-center justify-start md:justify-center gap-2.5 md:gap-1.5">
+            <nav id="main-nav" class="hidden md:grid md:grid-cols-8 w-full bg-mystic-950 p-1.5 rounded-xl border border-mystic-700/60 gap-1 mt-3 shadow-xl md:shadow-none">
+                <button onclick="switchTab('today')" id="tab-today" class="px-3 py-2.5 md:px-1.5 md:py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-mystic-700 text-mystic-goldLight shadow flex items-center justify-start md:justify-center gap-2 md:gap-1">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 8l1.2 2.5L16 11l-2 2 .5 2.7L12 14.4l-2.5 1.3.5-2.7-2-2 2.8-.5L12 8z"/></svg>
-                    <span>Reading</span>
+                    <span data-i18n="nav_today">Reading</span>
                 </button>
-                <button onclick="switchTab('history')" id="tab-history" class="px-3 py-2.5 md:px-2 md:py-1.5 rounded-lg text-sm font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center justify-start md:justify-center gap-2.5 md:gap-1.5">
+                <button onclick="switchTab('history')" id="tab-history" class="px-3 py-2.5 md:px-1.5 md:py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center justify-start md:justify-center gap-2 md:gap-1">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                    <span class="flex items-center gap-1.5">
-                        <span>Journal</span>
-                        <span id="entry-count" class="bg-mystic-800 text-mystic-gold text-[11px] px-1.5 rounded-full">0</span>
+                    <span class="flex items-center gap-1">
+                        <span data-i18n="nav_history">Journal</span>
+                        <span id="entry-count" class="bg-mystic-800 text-mystic-gold text-[10px] px-1.5 rounded-full">0</span>
                     </span>
                 </button>
-                <button onclick="switchTab('moon')" id="tab-moon" class="px-3 py-2.5 md:px-2 md:py-1.5 rounded-lg text-sm font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center justify-start md:justify-center gap-2.5 md:gap-1.5">
+                <button onclick="switchTab('moon')" id="tab-moon" class="px-3 py-2.5 md:px-1.5 md:py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center justify-start md:justify-center gap-2 md:gap-1">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-                    <span>Moon</span>
+                    <span data-i18n="nav_moon">Moon</span>
                 </button>
-                <button onclick="switchTab('crystals')" id="tab-crystals" class="px-3 py-2.5 md:px-2 md:py-1.5 rounded-lg text-sm font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center justify-start md:justify-center gap-2.5 md:gap-1.5">
+                <button onclick="switchTab('cosmic')" id="tab-cosmic" class="px-3 py-2.5 md:px-1.5 md:py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center justify-start md:justify-center gap-2 md:gap-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="4"/></svg>
+                    <span data-i18n="nav_cosmic">Cosmic</span>
+                </button>
+                <button onclick="switchTab('crystals')" id="tab-crystals" class="px-3 py-2.5 md:px-1.5 md:py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center justify-start md:justify-center gap-2 md:gap-1">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 19 8 16 21 8 21 5 8 12 2"/><line x1="5" y1="8" x2="19" y2="8"/></svg>
-                    <span>Crystals</span>
+                    <span data-i18n="nav_crystals">Crystals</span>
                 </button>
-                <button onclick="switchTab('spells')" id="tab-spells" class="px-3 py-2.5 md:px-2 md:py-1.5 rounded-lg text-sm font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center justify-start md:justify-center gap-2.5 md:gap-1.5">
+                <button onclick="switchTab('spells')" id="tab-spells" class="px-3 py-2.5 md:px-1.5 md:py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center justify-start md:justify-center gap-2 md:gap-1">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/><path d="M5 3v4M3 5h4"/></svg>
-                    <span>Spells</span>
+                    <span data-i18n="nav_spells">Spells</span>
                 </button>
-                <button onclick="switchTab('deities')" id="tab-deities" class="px-3 py-2.5 md:px-2 md:py-1.5 rounded-lg text-sm font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center justify-start md:justify-center gap-2.5 md:gap-1.5">
+                <button onclick="switchTab('deities')" id="tab-deities" class="px-3 py-2.5 md:px-1.5 md:py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center justify-start md:justify-center gap-2 md:gap-1">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18"/><path d="M6 10v9"/><path d="M10 10v9"/><path d="M14 10v9"/><path d="M18 10v9"/><path d="M2 19h20"/><polygon points="12 3 2 10 22 10"/></svg>
-                    <span>Deities</span>
+                    <span data-i18n="nav_deities">Deities</span>
                 </button>
-                <button onclick="switchTab('settings')" id="tab-settings" title="Sync & Backup" aria-label="Sync and Backup" class="px-3 py-2.5 md:px-2 md:py-1.5 rounded-lg text-sm font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center justify-start md:justify-center gap-2.5 md:gap-1.5">
+                <button onclick="switchTab('settings')" id="tab-settings" title="Sync & Backup" aria-label="Sync and Backup" class="px-3 py-2.5 md:px-1.5 md:py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center justify-start md:justify-center gap-2 md:gap-1">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="3"></circle>
                         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                     </svg>
-                    <span>Sync</span>
+                    <span data-i18n="nav_sync">Sync</span>
                 </button>
             </nav>
         </div>
@@ -144,9 +162,145 @@
             <div class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                        <span class="text-xs uppercase tracking-wider text-mystic-gold font-semibold">Date</span>
+                        <span data-i18n="date_label" class="text-xs uppercase tracking-wider text-mystic-gold font-semibold">Date</span>
                         <input type="date" id="entry-date" class="mt-1 block bg-mystic-950 border border-mystic-700 rounded-xl px-3 py-2 text-slate-200 text-sm focus:outline-none focus:border-mystic-gold">
                     </div>
+                    <p data-i18n="reading_intro" class="text-xs sm:text-sm text-slate-300 max-w-md leading-relaxed">
+                        Choose a spread, log cards pulled from your physical tarot deck or let the digital deck shuffle and draw for you, and record your intuition first.
+                    </p>
+                </div>
+
+                <!-- Choose Spread Type -->
+                <div class="pt-3 border-t border-mystic-800/80">
+                    <span data-i18n="choose_spread" class="block text-xs uppercase tracking-wider text-mystic-gold font-semibold mb-2">Choose Spread</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <button type="button" id="spread-btn-single" onclick="setSpreadType('single')" class="p-3 rounded-xl bg-mystic-700 border border-mystic-gold/60 text-left transition shadow">
+                            <div class="flex items-center gap-2 text-mystic-goldLight font-serif font-semibold text-sm">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-mystic-gold shrink-0"><rect x="6" y="3" width="12" height="18" rx="2"/></svg>
+                                <span data-i18n="spread_single_title">Card of the Day</span>
+                            </div>
+                            <p data-i18n="spread_single_sub" class="text-[11px] text-slate-300 mt-1">1 card • Daily energy & focus</p>
+                        </button>
+
+                        <button type="button" id="spread-btn-timeline" onclick="setSpreadType('timeline')" class="p-3 rounded-xl bg-mystic-950 border border-mystic-700 hover:border-mystic-600 text-left transition">
+                            <div class="flex items-center gap-2 text-slate-200 font-serif font-semibold text-sm">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-mystic-gold shrink-0"><rect x="2" y="5" width="5" height="14" rx="1"/><rect x="9.5" y="5" width="5" height="14" rx="1"/><rect x="17" y="5" width="5" height="14" rx="1"/></svg>
+                                <span data-i18n="spread_timeline_title">Past • Present • Future</span>
+                            </div>
+                            <p data-i18n="spread_timeline_sub" class="text-[11px] text-slate-400 mt-1">3 cards • Timeline & trajectory</p>
+                        </button>
+
+                        <button type="button" id="spread-btn-crossroads" onclick="setSpreadType('crossroads')" class="p-3 rounded-xl bg-mystic-950 border border-mystic-700 hover:border-mystic-600 text-left transition">
+                            <div class="flex items-center gap-2 text-slate-200 font-serif font-semibold text-sm">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-mystic-gold shrink-0"><circle cx="14.5" cy="7.5" r="4"/><path d="M11.5 10.5L5 17v3h3v-2h2v-2h1.5"/></svg>
+                                <span data-i18n="spread_crossroads_title">The Crossroads</span>
+                            </div>
+                            <p data-i18n="spread_crossroads_sub" class="text-[11px] text-slate-400 mt-1">3 cards • Choices & key forward</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 1: SELECT OR AUTO-DRAW CARDS -->
+            <div class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-mystic-gold/20 text-mystic-gold border border-mystic-gold/40 flex items-center justify-center text-sm font-bold shrink-0">1</span>
+                        <h2 id="step-1-heading" class="font-serif text-lg font-semibold text-mystic-goldLight">Which card did you pull today?</h2>
+                    </div>
+
+                    <!-- Toggle Manual vs Auto Draw -->
+                    <div class="grid grid-cols-2 bg-mystic-950 p-1 rounded-xl border border-mystic-700 shrink-0">
+                        <button type="button" id="mode-btn-manual" onclick="setDrawMode('manual')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition bg-mystic-700 text-mystic-goldLight shadow flex items-center justify-center gap-1.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                            <span data-i18n="mode_manual">Pick Manually</span>
+                        </button>
+                        <button type="button" id="mode-btn-auto" onclick="setDrawMode('auto')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200 flex items-center justify-center gap-1.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 text-mystic-gold"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+                            <span data-i18n="mode_auto">Auto Draw</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Auto-Draw Toolbar -->
+                <div id="auto-draw-toolbar" class="hidden p-4 rounded-xl bg-gradient-to-r from-mystic-800/80 to-mystic-950 border border-mystic-gold/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-0.5">
+                        <span data-i18n="digital_deck_title" class="text-xs font-semibold text-mystic-goldLight block">Digital Tarot Deck (78 Cards)</span>
+                        <p data-i18n="digital_deck_sub" class="text-[11px] text-slate-300">Focus on your question or today's energy, then tap to shuffle and pull.</p>
+                    </div>
+                    <button type="button" onclick="autoDrawAllSlots()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-mystic-goldDark to-mystic-gold text-mystic-950 font-semibold text-xs shadow-lg hover:brightness-110 transition shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                        <span id="auto-draw-all-label">Shuffle & Draw Card</span>
+                    </button>
+                </div>
+
+                <!-- Card Slots Container -->
+                <div id="spread-slots-container" class="space-y-4">
+                </div>
+            </div>
+
+            <!-- STEP 2: INTUITIVE INTERPRETATION -->
+            <div id="step-2-container" class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4 opacity-50 pointer-events-none transition-opacity duration-300">
+                <div class="flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-full bg-mystic-gold/20 text-mystic-gold border border-mystic-gold/40 flex items-center justify-center text-sm font-bold">2</span>
+                    <h2 data-i18n="step2_title" class="font-serif text-lg font-semibold text-mystic-goldLight">Your Intuitive Reading & Impressions</h2>
+                </div>
+                
+                <p id="step-2-hint" data-i18n="step2_hint" class="text-xs text-slate-400">
+                    What stands out in the imagery and energy of the cards? Write down your gut feeling before unlocking the guidebook meanings.
+                </p>
+
+                <textarea id="user-notes" rows="4" oninput="checkUnlockButton()" placeholder="Write your thoughts, symbols noticed, and intuition here..." class="w-full bg-mystic-950 border border-mystic-700 rounded-xl p-4 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-mystic-gold leading-relaxed"></textarea>
+            </div>
+
+            <!-- STEP 3: UNLOCK CARD MEANINGS & SAVE -->
+            <div id="step-3-container" class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4 opacity-50 pointer-events-none transition-opacity duration-300">
+                <div class="flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-full bg-mystic-gold/20 text-mystic-gold border border-mystic-gold/40 flex items-center justify-center text-sm font-bold">3</span>
+                    <h2 data-i18n="step3_title" class="font-serif text-lg font-semibold text-mystic-goldLight">Traditional Card Meanings</h2>
+                </div>
+
+                <!-- Locked State -->
+                <div id="meaning-locked" class="p-6 rounded-xl bg-mystic-950/80 border border-dashed border-mystic-700 text-center space-y-3">
+                    <p data-i18n="step3_locked_hint" class="text-sm text-slate-400">
+                        Write your own interpretation in Step 2 first to strengthen your intuition, then unlock the traditional meanings below.
+                    </p>
+                    <button type="button" id="btn-reveal" onclick="revealMeaning()" disabled class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-mystic-goldDark to-mystic-gold text-mystic-950 font-semibold text-sm shadow-lg disabled:opacity-40 disabled:cursor-not-allowed hover:brightness-110 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+                        <span data-i18n="btn_reveal">Reveal Card Meanings</span>
+                    </button>
+                </div>
+
+                <!-- Unlocked State -->
+                <div id="meaning-unlocked" class="hidden space-y-4">
+                    <div id="unlocked-cards-meanings" class="space-y-3">
+                    </div>
+                    
+                    <div class="p-4 rounded-xl bg-mystic-950 border border-mystic-gold/40">
+                        <label data-i18n="reflection_label" class="block text-xs uppercase tracking-wider text-mystic-gold font-semibold mb-2">
+                            Reflection / Takeaway (Optional)
+                        </label>
+                        <textarea id="after-notes" rows="2" placeholder="Did your intuition align with the traditional meaning? What message are you taking forward?" class="w-full bg-mystic-900 border border-mystic-700 rounded-xl p-3 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-mystic-gold"></textarea>
+                    </div>
+                </div>
+
+                <!-- Save Button -->
+                <div class="pt-2 flex justify-end">
+                    <button type="button" id="btn-save" onclick="saveEntry()" disabled class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                        <span data-i18n="btn_save">Save to Journal</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: JOURNAL HISTORY -->
+        <section id="view-history" class="hidden space-y-6">
+            <div class="px-1 space-y-3">
+                <div>
+                    <h2 data-i18n="history_title" class="font-serif text-xl font-semibold text-mystic-goldLight">Your Saved Readings</h2>
+                    <p data-i18n="history_sub" class="text-xs text-slate-400 mt-0.5">Browse your past pulls, spreads, intuitive notes, and takeaways.</p>
+                </div>
                     <p class="text-xs sm:text-sm text-slate-300 max-w-md leading-relaxed">
                         Choose a spread, log cards pulled from your physical tarot deck or let the digital deck shuffle and draw for you, and record your intuition first.
                     </p>
@@ -423,6 +577,154 @@
                             <li>Afterward, write down three things from the past lunar cycle you feel deeply grateful for.</li>
                         </ol>
                     </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3B: COSMIC (ZODIAC, PLANETARY PLACEMENTS & NUMEROLOGY) -->
+        <section id="view-cosmic" class="hidden space-y-6">
+            <div class="px-1">
+                <h2 data-i18n="cosmic_title" class="font-serif text-xl font-semibold text-mystic-goldLight">Zodiac, Placements & Numerology</h2>
+                <p data-i18n="cosmic_sub" class="text-xs text-slate-400 mt-0.5">Explore your Big 6 placements (Sun, Moon, Rising, Mercury, Venus, Mars), decode "Planet in Sign" combos like Venus in Scorpio, and calculate your Life Path & Angel Numbers.</p>
+            </div>
+
+            <!-- Sub-navigation for Cosmic -->
+            <div class="grid grid-cols-3 bg-mystic-900 p-1.5 rounded-2xl border border-mystic-700/60 gap-1.5 shadow-xl">
+                <button type="button" id="cosmic-sub-btn-chart" onclick="setCosmicSubTab('chart')" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition bg-mystic-700 text-mystic-goldLight shadow text-center">
+                    <span data-i18n="cosmic_tab_chart">My Big 6 & Placements</span>
+                </button>
+                <button type="button" id="cosmic-sub-btn-signs" onclick="setCosmicSubTab('signs')" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition text-slate-400 hover:text-slate-200 text-center">
+                    <span data-i18n="cosmic_tab_signs">12 Signs & Planets</span>
+                </button>
+                <button type="button" id="cosmic-sub-btn-numerology" onclick="setCosmicSubTab('numerology')" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition text-slate-400 hover:text-slate-200 text-center">
+                    <span data-i18n="cosmic_tab_num">Numerology & Angels</span>
+                </button>
+            </div>
+
+            <!-- SUB-VIEW A: PERSONAL BIRTH PLACEMENTS & PLANET-IN-SIGN DECODER -->
+            <div id="cosmic-panel-chart" class="space-y-6">
+                <!-- Interactive Birth Date / Time Calculator -->
+                <div class="bg-mystic-900 border border-mystic-gold/40 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+                    <div class="space-y-1">
+                        <span data-i18n="cosmic_calc_badge" class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold">Birth Chart Calculator</span>
+                        <h3 data-i18n="cosmic_calc_title" class="font-serif text-lg font-bold text-white">Calculate Your Sun, Moon, Rising & Inner Planets</h3>
+                        <p data-i18n="cosmic_calc_desc" class="text-xs text-slate-400 leading-relaxed">
+                            Enter your birth date (and birth time if you know it for your Rising sign) to reveal your Big 6 placements—such as <em>Venus in Scorpio</em> or <em>Moon in Taurus</em>—and what they mean.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                        <div>
+                            <label data-i18n="cosmic_birthdate" class="block text-xs text-slate-300 font-medium mb-1">Birth Date</label>
+                            <input type="date" id="cosmic-birthdate" class="w-full bg-mystic-950 border border-mystic-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-mystic-gold">
+                        </div>
+                        <div>
+                            <label data-i18n="cosmic_birthtime" class="block text-xs text-slate-300 font-medium mb-1">Birth Time (Optional for Rising)</label>
+                            <input type="time" id="cosmic-birthtime" value="12:00" class="w-full bg-mystic-950 border border-mystic-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-mystic-gold">
+                        </div>
+                        <button type="button" onclick="calculateCosmicProfile()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-mystic-goldDark to-mystic-gold text-mystic-950 font-semibold text-sm shadow-lg hover:brightness-110 transition">
+                            <span data-i18n="cosmic_btn_calc">Reveal My Placements</span>
+                        </button>
+                    </div>
+
+                    <!-- Calculated Big 6 Results -->
+                    <div id="cosmic-chart-results" class="hidden pt-4 border-t border-mystic-800 space-y-4">
+                    </div>
+                </div>
+
+                <!-- Interactive "Planet in Sign" Combo Explorer ("Venus in Scorpio", "Moon in Taurus", etc.) -->
+                <div class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+                    <div class="space-y-1">
+                        <span data-i18n="combo_badge" class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold">Astrology Decoder</span>
+                        <h3 data-i18n="combo_title" class="font-serif text-lg font-bold text-white">Explore Any "Planet in Sign" Placement</h3>
+                        <p data-i18n="combo_desc" class="text-xs text-slate-400 leading-relaxed">
+                            Ever heard people on WitchTok talk about <em>"Venus in Scorpio"</em>, <em>"Moon in Taurus"</em>, or <em>"Mars in Aries"</em>? Pick any planet and sign below to decode what that energy means in a chart or transit!
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label data-i18n="combo_planet_label" class="block text-xs text-mystic-gold font-semibold mb-1">1. Choose Planet / Point</label>
+                            <select id="combo-planet-select" onchange="renderPlanetInSignCombo()" class="w-full bg-mystic-950 border border-mystic-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-mystic-gold">
+                                <option value="sun">Sun (Core Identity & Ego)</option>
+                                <option value="moon">Moon (Emotions, Inner World & Intuition)</option>
+                                <option value="rising">Rising / Ascendant (Aura, First Impression & Life Path)</option>
+                                <option value="mercury">Mercury (Mind, Communication & Wit)</option>
+                                <option value="venus" selected>Venus (Love, Beauty, Attraction & Values)</option>
+                                <option value="mars">Mars (Passion, Drive, Desire & Conflict)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label data-i18n="combo_sign_label" class="block text-xs text-mystic-gold font-semibold mb-1">2. Choose Zodiac Sign</label>
+                            <select id="combo-sign-select" onchange="renderPlanetInSignCombo()" class="w-full bg-mystic-950 border border-mystic-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-mystic-gold">
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="combo-result-box" class="p-4 sm:p-5 rounded-xl bg-mystic-950 border border-mystic-gold/40 space-y-2.5">
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW B: ALL 12 ZODIAC SIGNS & PLANETARY RULERS -->
+            <div id="cosmic-panel-signs" class="hidden space-y-4">
+                <div class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-4 sm:p-5 space-y-3 shadow-xl">
+                    <div class="flex flex-wrap gap-1.5" id="zodiac-element-filters">
+                        <button type="button" onclick="setZodiacElementFilter('All')" class="zodiac-el-btn px-3 py-1 rounded-full text-xs font-medium bg-mystic-700 text-mystic-goldLight border border-mystic-gold/40">All Elements</button>
+                        <button type="button" onclick="setZodiacElementFilter('Fire')" class="zodiac-el-btn px-3 py-1 rounded-full text-xs font-medium bg-mystic-950 text-slate-400 border border-mystic-700 hover:text-slate-200">Fire (Aries, Leo, Sag)</button>
+                        <button type="button" onclick="setZodiacElementFilter('Earth')" class="zodiac-el-btn px-3 py-1 rounded-full text-xs font-medium bg-mystic-950 text-slate-400 border border-mystic-700 hover:text-slate-200">Earth (Taurus, Virgo, Cap)</button>
+                        <button type="button" onclick="setZodiacElementFilter('Air')" class="zodiac-el-btn px-3 py-1 rounded-full text-xs font-medium bg-mystic-950 text-slate-400 border border-mystic-700 hover:text-slate-200">Air (Gemini, Libra, Aqua)</button>
+                        <button type="button" onclick="setZodiacElementFilter('Water')" class="zodiac-el-btn px-3 py-1 rounded-full text-xs font-medium bg-mystic-950 text-slate-400 border border-mystic-700 hover:text-slate-200">Water (Cancer, Scorpio, Pisces)</button>
+                    </div>
+                </div>
+                <div id="zodiac-signs-list" class="grid grid-cols-1 gap-4">
+                </div>
+            </div>
+
+            <!-- SUB-VIEW C: NUMEROLOGY CALCULATOR, LIFE PATH & ANGEL NUMBERS -->
+            <div id="cosmic-panel-numerology" class="hidden space-y-6">
+                <!-- Personal Numerology Calculator -->
+                <div class="bg-mystic-900 border border-mystic-gold/40 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+                    <div class="space-y-1">
+                        <span data-i18n="num_badge" class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold">Pythagorean Numerology</span>
+                        <h3 data-i18n="num_title" class="font-serif text-lg font-bold text-white">Your Life Path, Birthday & Personal Year Numbers</h3>
+                        <p data-i18n="num_desc" class="text-xs text-slate-400 leading-relaxed">
+                            In numerology, your birth date reduces to a single core digit (or a Master Number: <strong>11, 22, or 33</strong>) revealing your soul's primary blueprint and current yearly cycle.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 items-end">
+                        <div class="flex-1 w-full">
+                            <label data-i18n="cosmic_birthdate" class="block text-xs text-slate-300 font-medium mb-1">Birth Date</label>
+                            <input type="date" id="num-birthdate" class="w-full bg-mystic-950 border border-mystic-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-mystic-gold">
+                        </div>
+                        <button type="button" onclick="calculateNumerology()" class="w-full sm:w-auto py-2.5 px-5 rounded-xl bg-gradient-to-r from-mystic-goldDark to-mystic-gold text-mystic-950 font-semibold text-sm shadow-lg hover:brightness-110 transition">
+                            <span data-i18n="num_btn_calc">Calculate My Numbers</span>
+                        </button>
+                    </div>
+
+                    <div id="num-results" class="hidden pt-4 border-t border-mystic-800 space-y-4">
+                    </div>
+                </div>
+
+                <!-- Life Path Numbers 1-9 & Master Numbers 11, 22, 33 -->
+                <div class="space-y-3">
+                    <div class="px-1">
+                        <h3 data-i18n="num_guide_title" class="font-serif text-lg font-semibold text-mystic-goldLight">Life Path Numbers (1–9 & Master Numbers 11, 22, 33)</h3>
+                        <p data-i18n="num_guide_sub" class="text-xs text-slate-400">The core archetypes of Pythagorean numerology.</p>
+                    </div>
+                    <div id="numerology-numbers-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    </div>
+                </div>
+
+                <!-- Angel Numbers Encyclopedia -->
+                <div class="space-y-3">
+                    <div class="px-1">
+                        <h3 data-i18n="angel_title" class="font-serif text-lg font-semibold text-mystic-goldLight">Angel Numbers & Synchronicities</h3>
+                        <p data-i18n="angel_sub" class="text-xs text-slate-400">Repeating number sequences you spot on clocks, receipts, and license plates.</p>
+                    </div>
+                    <div id="angel-numbers-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    </div>
                 </div>
             </div>
         </section>
@@ -2265,44 +2567,921 @@
         }
 
         // ==========================================
-        // TAROT SPREADS (MANUAL OR AUTO DRAW)
+        // COSMIC: ZODIAC, PLANETS & NUMEROLOGY DATA
         // ==========================================
 
-        function setDrawMode(mode) {
-            currentState.drawMode = mode;
-            const manualBtn = document.getElementById('mode-btn-manual');
-            const autoBtn = document.getElementById('mode-btn-auto');
-            const toolbar = document.getElementById('auto-draw-toolbar');
-
-            if (mode === 'auto') {
-                if (autoBtn) autoBtn.className = "px-3 py-1.5 rounded-lg text-xs font-medium transition bg-mystic-700 text-mystic-goldLight shadow flex items-center justify-center gap-1.5";
-                if (manualBtn) manualBtn.className = "px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200 flex items-center justify-center gap-1.5";
-                if (toolbar) toolbar.classList.remove('hidden');
-            } else {
-                if (manualBtn) manualBtn.className = "px-3 py-1.5 rounded-lg text-xs font-medium transition bg-mystic-700 text-mystic-goldLight shadow flex items-center justify-center gap-1.5";
-                if (autoBtn) autoBtn.className = "px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200 flex items-center justify-center gap-1.5";
-                if (toolbar) toolbar.classList.add('hidden');
+        const ZODIAC_SIGNS = [
+            {
+                id: "aries", name: "Aries", symbol: "♈", dates: "Mar 21 – Apr 19", element: "Fire", modality: "Cardinal", ruler: "Mars",
+                keywords: "Boldness, initiative, courage, raw spark, independence",
+                overview: "The first sign of the zodiac—fearless pioneer energy ruled by Mars. Aries acts first, leads from the front, and ignites new beginnings with infectious passion.",
+                shadow: "Impatience, impulsiveness, quick temper, burning out fast.",
+                planets: {
+                    sun: "Your core identity thrives on independence, action, and blazing new trails. You feel most alive when pursuing a bold challenge.",
+                    moon: "Emotions hit fast, hot, and honestly—you don't hold grudges long, but you need physical outlets and space to process feelings immediately.",
+                    rising: "You project confidence, directness, and fiery vitality. People immediately sense your momentum and unfiltered authenticity.",
+                    mercury: "Quick-witted, decisive, and blunt communicator. You think on your feet and prefer straight truth over sugarcoating.",
+                    venus: "In love, you adore the thrill of the chase, passionate honesty, and fierce loyalty. You fall fast and want a partner who matches your fire.",
+                    mars: "Mars is at home in Aries! Boundless drive, competitive spirit, and unstoppable courage when fighting for what you want."
+                }
+            },
+            {
+                id: "taurus", name: "Taurus", symbol: "♉", dates: "Apr 20 – May 20", element: "Earth", modality: "Fixed", ruler: "Venus",
+                keywords: "Sensuality, stability, devotion, grounded luxury, endurance",
+                overview: "Fixed Earth ruled by Venus—the sensual builder of the zodiac. Taurus values beauty, physical comfort, loyalty, and steady, lasting growth.",
+                shadow: "Stubbornness, resistance to change, possessiveness, overindulgence.",
+                planets: {
+                    sun: "Grounded, reliable, and deeply attuned to the physical world. You build lasting security and appreciate art, nature, and sensory pleasures.",
+                    moon: "The Moon is exalted in Taurus! Your emotional core craves peace, cozy sanctuary, good food, and steady, trustworthy affection.",
+                    rising: "Calm, magnetic, and composed aura. Others perceive you as dependable, graceful, and effortlessly grounded.",
+                    mercury: "Deliberate, practical, and thoughtful thinker. You take your time forming opinions, and once your mind is made up, it stands firm.",
+                    venus: "Venus is at home in Taurus! Deeply romantic, tactile, and devoted. You express love through touch, gifts, loyalty, and creating beauty.",
+                    mars: "Slow to anger, impossible to stop once committed. You channel energy into steady, persistent effort rather than sudden sprints."
+                }
+            },
+            {
+                id: "gemini", name: "Gemini", symbol: "♊", dates: "May 21 – Jun 20", element: "Air", modality: "Mutable", ruler: "Mercury",
+                keywords: "Curiosity, duality, communication, adaptability, wit",
+                overview: "Mutable Air ruled by Mercury—the cosmic messenger and storyteller. Gemini connects ideas, people, and perspectives with sparkling curiosity.",
+                shadow: "Scattered focus, overthinking, restlessness, inconsistency.",
+                planets: {
+                    sun: "Curious, expressive, and mentally agile. You thrive on learning, conversation, variety, and exploring every angle of life.",
+                    moon: "You process emotions by talking, writing, and analyzing them. Mental stimulation and humor help soothe your heart.",
+                    rising: "Youthful, chatty, and observant presence. You enter rooms with curiosity and effortlessly adapt to different social circles.",
+                    mercury: "Mercury is at home in Gemini! Razor-sharp wit, fast learning, and natural talent for writing, teaching, and storytelling.",
+                    venus: "Flirtatious, playful, and intellectually driven in love. Mental chemistry and witty banter are your ultimate love languages.",
+                    mars: "Your sharpest weapon is your mind and words. You pursue multiple passions at once and thrive on dynamic variety."
+                }
+            },
+            {
+                id: "cancer", name: "Cancer", symbol: "♋", dates: "Jun 21 – Jul 22", element: "Water", modality: "Cardinal", ruler: "Moon",
+                keywords: "Intuition, nurturing, emotional depth, ancestral memory, sanctuary",
+                overview: "Cardinal Water ruled by the Moon—the fierce protector and intuitive nurturer of the zodiac. Cancer feels the tides deeply and guards those they love.",
+                shadow: "Moodiness, retreating into your shell, indirect communication, clinging to the past.",
+                planets: {
+                    sun: "Deeply intuitive, protective, and heart-led. Home, chosen family, and emotional authenticity are the pillars of your identity.",
+                    moon: "The Moon is at home in Cancer! Psychic sensitivity, rich emotional memory, and profound empathy for others.",
+                    rising: "Gentle, approachable, and nurturing aura. People naturally feel safe opening up to you.",
+                    mercury: "Intuitive, empathetic communicator who remembers how words felt rather than just literal facts.",
+                    venus: "Devoted, tender, and protective in love. You seek soul-deep emotional safety and love caring for your partner.",
+                    mars: "You fight fiercely to protect loved ones and boundaries, though your energy rises and falls with lunar tides."
+                }
+            },
+            {
+                id: "leo", name: "Leo", symbol: "♌", dates: "Jul 23 – Aug 22", element: "Fire", modality: "Fixed", ruler: "Sun",
+                keywords: "Radiance, creativity, heart-centered leadership, generosity, pride",
+                overview: "Fixed Fire ruled by the Sun—the radiant heart of the zodiac. Leo brings warmth, creative courage, loyalty, and theatrical joy wherever they go.",
+                shadow: "Pride, seeking external validation, drama when feeling unseen.",
+                planets: {
+                    sun: "The Sun is at home in Leo! Warm, generous, creative, and naturally magnetic—you shine brightest when expressing your authentic heart.",
+                    moon: "Warm-hearted, proud, and deeply loyal. You need appreciation, creative expression, and romance to feel emotionally nourished.",
+                    rising: "Commanding, sunlit, and charismatic presence. You naturally draw eyes when you walk into a room.",
+                    mercury: "Expressive, passionate, and inspiring speaker who tells stories with warmth and conviction.",
+                    venus: "Grand romantic gestures, fierce loyalty, and playfulness! You love boldly and want a partner proud to stand beside you.",
+                    mars: "Creative, passionate, and driven by pride and heart. You pour dramatic dedication into your goals."
+                }
+            },
+            {
+                id: "virgo", name: "Virgo", symbol: "♍", dates: "Aug 23 – Sep 22", element: "Earth", modality: "Mutable", ruler: "Mercury",
+                keywords: "Discernment, sacred craft, healing, devotion, clarity",
+                overview: "Mutable Earth ruled by Mercury—the sacred alchemist and healer of daily life. Virgo refines chaos into harmony through mindfulness and devotion.",
+                shadow: "Perfectionism, over-criticism (especially of self), anxiety over small details.",
+                planets: {
+                    sun: "Observant, helpful, and deeply dedicated to mastery. You show love through practical care and thoughtful attention to detail.",
+                    moon: "Emotional peace comes from order, rituals, wellness, and feeling useful. You soothe anxiety by organizing your environment.",
+                    rising: "Polished, attentive, and perceptive demeanor. You notice details everyone else misses.",
+                    mercury: "Mercury is at home & exalted in Virgo! Analytical brilliance, precision, and gift for research, healing, and organization.",
+                    venus: "Thoughtful, devoted, and understated in love. You show affection through acts of service and remembering the little things.",
+                    mars: "Methodical, disciplined, and tireless worker. You channel energy into perfecting your craft."
+                }
+            },
+            {
+                id: "libra", name: "Libra", symbol: "♎", dates: "Sep 23 – Oct 22", element: "Air", modality: "Cardinal", ruler: "Venus",
+                keywords: "Harmony, justice, partnership, aesthetics, diplomacy",
+                overview: "Cardinal Air ruled by Venus—the artist and peacemaker of the zodiac. Libra seeks beauty, fairness, reciprocity, and intellectual harmony.",
+                shadow: "Indecision, people-pleasing, avoiding necessary conflict.",
+                planets: {
+                    sun: "Charming, fair-minded, and relationship-oriented. You thrive when creating beauty, balance, and meaningful partnerships.",
+                    moon: "Emotional equilibrium depends on harmonious surroundings and peaceful connections. Conflict feels deeply unsettling to your heart.",
+                    rising: "Graceful, magnetic, and diplomatic aura. Others experience you as refined, welcoming, and easy to talk to.",
+                    mercury: "Balanced, diplomatic, and persuasive communicator who naturally sees both sides of every story.",
+                    venus: "Venus is at home in Libra! Romantic, charming, and devoted to true partnership, beauty, and mutual devotion.",
+                    mars: "You fight for fairness and justice, though you prefer strategic diplomacy over brute force."
+                }
+            },
+            {
+                id: "scorpio", name: "Scorpio", symbol: "♏", dates: "Oct 23 – Nov 21", element: "Water", modality: "Fixed", ruler: "Pluto & Mars",
+                keywords: "Transformation, depth, psychic intuition, intensity, rebirth",
+                overview: "Fixed Water ruled by Mars and Pluto—the alchemist of shadow and rebirth. Scorpio sees beneath every surface and loves with fearless intensity.",
+                shadow: "Secrecy, jealousy, power struggles, holding onto resentment.",
+                planets: {
+                    sun: "Intense, perceptive, and resilient. You are unafraid of life's mysteries and constantly evolve through deep transformation.",
+                    moon: "Profound emotional depth and piercing intuition. You feel everything at 100% intensity and guard your vulnerability carefully.",
+                    rising: "Mysterious, magnetic, and penetrating presence. People feel your depth before you even speak a word.",
+                    mercury: "Investigative, psychological, and perceptive mind. You read between every line and uncover hidden truths.",
+                    venus: "One of the most iconic placements! All-or-nothing devotion, magnetic passion, soul-deep intimacy, and fierce loyalty—no superficial romance.",
+                    mars: "Mars is at home in Scorpio! Unstoppable willpower, strategic focus, and magnetic intensity when pursuing a desire."
+                }
+            },
+            {
+                id: "sagittarius", name: "Sagittarius", symbol: "♐", dates: "Nov 22 – Dec 21", element: "Fire", modality: "Mutable", ruler: "Jupiter",
+                keywords: "Wisdom, adventure, freedom, philosophy, optimism",
+                overview: "Mutable Fire ruled by Jupiter—the cosmic archer and truth-seeker. Sagittarius expands horizons through travel, philosophy, and untamed optimism.",
+                shadow: "Bluntness, restlessness, overpromising, fear of feeling caged.",
+                planets: {
+                    sun: "Adventurous, philosophical, and freedom-loving. You thrive when exploring new cultures, spiritual truths, and bold horizons.",
+                    moon: "Emotional freedom and optimism fuel your spirit. Space, humor, and big-picture perspective lift you out of heavy moods.",
+                    rising: "Open, enthusiastic, and adventurous aura. You radiate warmth, humor, and a love for life.",
+                    mercury: "Big-picture thinker, storyteller, and truth-speaker who loves philosophy, humor, and inspiring ideas.",
+                    venus: "Playful, adventurous, and generous in love. You crave a partner who is also your best friend and fellow explorer.",
+                    mars: "Driven by ideals, adventure, and freedom. You leap boldly toward whatever inspires your spirit."
+                }
+            },
+            {
+                id: "capricorn", name: "Capricorn", symbol: "♑", dates: "Dec 22 – Jan 19", element: "Earth", modality: "Cardinal", ruler: "Saturn",
+                keywords: "Mastery, ambition, resilience, wisdom, legacy",
+                overview: "Cardinal Earth ruled by Saturn—the mountain-climber and master architect. Capricorn builds enduring legacy through discipline, integrity, and quiet grit.",
+                shadow: "Workaholism, emotional guardedness, harsh self-judgment.",
+                planets: {
+                    sun: "Ambitious, grounded, and wise beyond your years. You respect earned mastery and steadily climb every peak you set your sights on.",
+                    moon: "Self-reliant and composed emotionally. You show care through dependability and feel safest when your life is structured.",
+                    rising: "Dignified, capable, and composed presence. Others naturally respect your maturity and calm authority.",
+                    mercury: "Strategic, pragmatic, and concise mind. You value facts, long-term planning, and dry wit.",
+                    venus: "Loyal, timeless, and selective in love. You don't waste time on flings—you invest in relationships built to last a lifetime.",
+                    mars: "Mars is exalted in Capricorn! Unmatched discipline, strategic ambition, and relentless endurance."
+                }
+            },
+            {
+                id: "aquarius", name: "Aquarius", symbol: "♒", dates: "Jan 20 – Feb 18", element: "Air", modality: "Fixed", ruler: "Uranus & Saturn",
+                keywords: "Innovation, individuality, vision, humanitarian spirit, rebellion",
+                overview: "Fixed Air ruled by Saturn and Uranus—the visionary rebel and star-seed of the zodiac. Aquarius champions authenticity, future vision, and collective freedom.",
+                shadow: "Emotional detachment, stubborn idealism, feeling like an outsider.",
+                planets: {
+                    sun: "Original, visionary, and fiercely independent. You march to the beat of your own cosmic drum and value authenticity above conformity.",
+                    moon: "You observe emotions objectively and need intellectual freedom and space to recharge your spirit.",
+                    rising: "Unique, intriguing, and forward-thinking presence. People immediately recognize your originality.",
+                    mercury: "Innovative, unconventional, and sharp thinker who sees patterns and future possibilities ahead of the crowd.",
+                    venus: "Unconventional, loyal, and friendship-based in love. You cherish mental connection, mutual freedom, and celebrating each other's quirks.",
+                    mars: "Driven by ideals, originality, and breaking outdated rules. You act unpredictably and independently."
+                }
+            },
+            {
+                id: "pisces", name: "Pisces", symbol: "♓", dates: "Feb 19 – Mar 20", element: "Water", modality: "Mutable", ruler: "Neptune & Jupiter",
+                keywords: "Mysticism, empathy, dreams, creativity, spiritual union",
+                overview: "Mutable Water ruled by Jupiter and Neptune—the mystic dreamer and poet of the zodiac. Pisces dissolves boundaries between earth and spirit.",
+                shadow: "Escapism, porous boundaries, absorbing others' moods.",
+                planets: {
+                    sun: "Compassionate, artistic, and deeply mystical. You navigate life through intuition, dreams, and boundless empathy.",
+                    moon: "Psychic sponge with a vast, poetic inner ocean. Music, water, and solitude restore your sensitive spirit.",
+                    rising: "Dreamy, gentle, and enchanting aura. Others sense your artistic soul and compassionate gaze.",
+                    mercury: "Poetic, visual, and intuitive communicator who thinks in symbols, metaphors, and feelings.",
+                    venus: "Venus is exalted in Pisces! Unconditional, dreamy, soul-mate romance filled with poetry, tenderness, and devotion.",
+                    mars: "Guided by intuition, creativity, and compassion rather than aggression. You flow around obstacles like water."
+                }
             }
+        ];
 
-            updateStep1Heading();
-            renderSpreadSlots();
+        const LIFE_PATH_NUMBERS = [
+            { num: "1", title: "The Pioneer & Leader", keywords: "Independence, originality, willpower, initiation", desc: "A natural trailblazer meant to lead, innovate, and trust your own vision without waiting for permission." },
+            { num: "2", title: "The Peacemaker & Intuitive", keywords: "Harmony, empathy, partnership, diplomacy", desc: "Deeply attuned to subtle energies and relationships—a natural mediator, healer, and intuitive listener." },
+            { num: "3", title: "The Creator & Communicator", keywords: "Self-expression, joy, artistry, magnetism", desc: "Here to uplift, create, and express truth through words, art, humor, and radiant social energy." },
+            { num: "4", title: "The Builder & Guardian", keywords: "Stability, devotion, structure, earthly mastery", desc: "The sacred architect who turns dreams into tangible reality through patience, loyalty, and grounded craft." },
+            { num: "5", title: "The Free Spirit & Catalyst", keywords: "Freedom, adventure, adaptability, transformation", desc: "A dynamic explorer who thrives on change, curiosity, travel, and liberating others from stagnation." },
+            { num: "6", title: "The Nurturer & Alchemist", keywords: "Love, sanctuary, responsibility, healing", desc: "The heart-centered caretaker drawn to beauty, domestic harmony, community healing, and devotion." },
+            { num: "7", title: "The Mystic & Seeker", keywords: "Wisdom, intuition, introspection, spiritual truth", desc: "The classic witch and philosopher number—drawn to tarot, occult study, solitude, and uncovering hidden truths." },
+            { num: "8", title: "The Manifestor & Sovereign", keywords: "Abundance, personal power, karma, mastery", desc: "Here to master the material and spiritual balance—stepping into leadership, prosperity, and integrity." },
+            { num: "9", title: "The Humanitarian & Old Soul", keywords: "Compassion, completion, wisdom, universal love", desc: "Carries the wisdom of all numbers before it—generous, artistic, and devoted to collective healing." },
+            { num: "11", title: "Master Number 11 • The Spiritual Illuminator", keywords: "Heightened intuition, psychic vision, inspiration", desc: "A Master Number carrying amplified 2 energy—channeling spiritual insight, prophetic dreams, and inspiration." },
+            { num: "22", title: "Master Number 22 • The Master Builder", keywords: "Grand manifestation, legacy, visionary architecture", desc: "Unites the spiritual vision of 11 with the practical power of 4 to build lasting positive impact in the world." },
+            { num: "33", title: "Master Number 33 • The Master Teacher", keywords: "Unconditional love, creative healing, devotion", desc: "Rare Master Number blending 3 and 6—radiating compassionate wisdom, artistic healing, and selfless upliftment." }
+        ];
+
+        const ANGEL_NUMBERS = [
+            { num: "111", meaning: "New beginnings, manifestation portal & alignment—watch your thoughts, as your intentions are taking root quickly." },
+            { num: "222", meaning: "Divine timing, harmony & trust—everything is aligning behind the scenes; stay patient and balanced." },
+            { num: "333", meaning: "Creative expansion & spirit guide support—your guides, deities, or ancestors are standing beside you." },
+            { num: "444", meaning: "Fierce protection & grounded stability—you are safe, supported, and building on solid foundations." },
+            { num: "555", meaning: "Major transformation & breakthroughs—release the old, because a positive shift is already underway." },
+            { num: "666", meaning: "Sacred pause & self-care check-in—rebalance your energy between earthly worries and spiritual peace." },
+            { num: "777", meaning: "Spiritual awakening, luck & synchronicity—your intuition is spot-on and blessings are flowing toward you." },
+            { num: "888", meaning: "Infinite abundance & karmic harvest—financial, creative, and energetic prosperity is circulating back to you." },
+            { num: "999", meaning: "Sacred completion—a chapter is closing gracefully so you can step into a higher cycle." },
+            { num: "1111", meaning: "Awakening gateway—a powerful confirmation from the universe to make a wish and trust your spiritual path." }
+        ];
+
+        // ==========================================
+        // MULTI-LANGUAGE TRANSLATIONS (EN, SV, ES, FR, DE, PT)
+        // ==========================================
+        const LANGUAGE_KEY = "witchtok_grimoire_lang_v1";
+        let currentLang = "en";
+        try {
+            const savedLang = localStorage.getItem(LANGUAGE_KEY);
+            if (savedLang && ["en", "sv", "es", "fr", "de", "pt"].includes(savedLang)) {
+                currentLang = savedLang;
+            }
+        } catch (e) {}
+
+        const I18N = {
+            en: {
+                subtitle: "Tarot, Moon, Crystals, Spells, Cosmic & Deities",
+                nav_today: "Reading",
+                nav_history: "Journal",
+                nav_moon: "Moon",
+                nav_cosmic: "Cosmic",
+                nav_crystals: "Crystals",
+                nav_spells: "Spells",
+                nav_deities: "Deities",
+                nav_sync: "Sync",
+                date_label: "Date",
+                reading_intro: "Choose a spread, log cards pulled from your physical tarot deck or let the digital deck shuffle and draw for you, and record your intuition first.",
+                choose_spread: "Choose Spread",
+                spread_single_title: "Card of the Day",
+                spread_single_sub: "1 card • Daily energy & focus",
+                spread_timeline_title: "Past • Present • Future",
+                spread_timeline_sub: "3 cards • Timeline & trajectory",
+                spread_crossroads_title: "The Crossroads",
+                spread_crossroads_sub: "3 cards • Choices & key forward",
+                mode_manual: "Pick Manually",
+                mode_auto: "Auto Draw",
+                digital_deck_title: "Digital Tarot Deck (78 Cards)",
+                digital_deck_sub: "Focus on your question or today's energy, then tap to shuffle and pull.",
+                step2_title: "Your Intuitive Reading & Impressions",
+                step2_hint: "What stands out in the imagery and energy of the cards? Write down your gut feeling before unlocking the guidebook meanings.",
+                step3_title: "Traditional Card Meanings",
+                step3_locked_hint: "Write your own interpretation in Step 2 first to strengthen your intuition, then unlock the traditional meanings below.",
+                btn_reveal: "Reveal Card Meanings",
+                reflection_label: "Reflection / Takeaway (Optional)",
+                btn_save: "Save to Journal",
+                history_title: "Your Saved Readings",
+                history_sub: "Browse your past pulls, spreads, intuitive notes, and takeaways.",
+                cosmic_title: "Zodiac, Placements & Numerology",
+                cosmic_sub: "Explore your Big 6 placements (Sun, Moon, Rising, Mercury, Venus, Mars), decode 'Planet in Sign' combos like Venus in Scorpio, and calculate your Life Path & Angel Numbers.",
+                cosmic_tab_chart: "My Big 6 & Placements",
+                cosmic_tab_signs: "12 Signs & Planets",
+                cosmic_tab_num: "Numerology & Angels",
+                cosmic_calc_badge: "Birth Chart Calculator",
+                cosmic_calc_title: "Calculate Your Sun, Moon, Rising & Inner Planets",
+                cosmic_calc_desc: "Enter your birth date (and birth time if you know it for your Rising sign) to reveal your Big 6 placements—such as Venus in Scorpio or Moon in Taurus—and what they mean.",
+                cosmic_birthdate: "Birth Date",
+                cosmic_birthtime: "Birth Time (Optional for Rising)",
+                cosmic_btn_calc: "Reveal My Placements",
+                combo_badge: "Astrology Decoder",
+                combo_title: "Explore Any 'Planet in Sign' Placement",
+                combo_desc: "Ever heard people on WitchTok talk about 'Venus in Scorpio', 'Moon in Taurus', or 'Mars in Aries'? Pick any planet and sign below to decode what that energy means!",
+                combo_planet_label: "1. Choose Planet / Point",
+                combo_sign_label: "2. Choose Zodiac Sign",
+                num_badge: "Pythagorean Numerology",
+                num_title: "Your Life Path, Birthday & Personal Year Numbers",
+                num_desc: "In numerology, your birth date reduces to a single core digit (or a Master Number: 11, 22, or 33) revealing your soul's primary blueprint and current yearly cycle.",
+                num_btn_calc: "Calculate My Numbers",
+                num_guide_title: "Life Path Numbers (1–9 & Master Numbers 11, 22, 33)",
+                num_guide_sub: "The core archetypes of Pythagorean numerology.",
+                angel_title: "Angel Numbers & Synchronicities",
+                angel_sub: "Repeating number sequences you spot on clocks, receipts, and license plates.",
+                planet_in_label: "in"
+            },
+            sv: {
+                subtitle: "Tarot, Måne, Kristaller, Spells, Zodiak & Gudomar",
+                nav_today: "Läggning",
+                nav_history: "Dagbok",
+                nav_moon: "Måne",
+                nav_cosmic: "Zodiak & Tal",
+                nav_crystals: "Kristaller",
+                nav_spells: "Spells",
+                nav_deities: "Gudomar",
+                nav_sync: "Synk",
+                date_label: "Datum",
+                reading_intro: "Välj läggning, logga kort du dragit ur din fysiska lek eller låt appen blanda och dra digitalt, och skriv ner din intuition först.",
+                choose_spread: "Välj läggning",
+                spread_single_title: "Dagens kort",
+                spread_single_sub: "1 kort • Dagens energi & fokus",
+                spread_timeline_title: "Dåtid • Nutid • Framtid",
+                spread_timeline_sub: "3 kort • Tidslinje & riktning",
+                spread_crossroads_title: "Vägskälet",
+                spread_crossroads_sub: "3 kort • Val & nyckeln framåt",
+                mode_manual: "Välj kort själv",
+                mode_auto: "Autodragning",
+                digital_deck_title: "Digital Tarotlek (78 kort)",
+                digital_deck_sub: "Fokusera på din fråga eller dagens energi och tryck för att blanda och dra.",
+                step2_title: "Din intuitiva tolkning & magkänsla",
+                step2_hint: "Vad fångar din blick i kortens symboler och energi? Skriv ner din första känsla innan du låser upp betydelserna.",
+                step3_title: "Traditionell kortbetydelse",
+                step3_locked_hint: "Skriv ner din egen tolkning i steg 2 först för att träna din intuition – sedan kan du låsa upp kortens betydelser.",
+                btn_reveal: "Visa kortens betydelse",
+                reflection_label: "Reflektion / Insikt (Valfritt)",
+                btn_save: "Spara i dagboken",
+                history_title: "Dina sparade läggningar",
+                history_sub: "Bläddra bland dina tidigare dragningar, läggningar och intuitiva tolkningar.",
+                cosmic_title: "Zodiak, Placeringar & Numerologi",
+                cosmic_sub: "Räkna ut dina Big 6-placeringar (Sol, Måne, Ascendent, Merkurius, Venus, Mars), utforska 'Venus i Skorpionen' / 'Månen i Oxen' och räkna ut ditt Livsvägstal & Änglanummer.",
+                cosmic_tab_chart: "Mina Big 6 & Placeringar",
+                cosmic_tab_signs: "12 Tecken & Planeter",
+                cosmic_tab_num: "Numerologi & Änglatal",
+                cosmic_calc_badge: "Födelsekarta & Placeringar",
+                cosmic_calc_title: "Räkna ut Sol, Måne, Ascendent & Inre Planeter",
+                cosmic_calc_desc: "Fyll i ditt födelsedatum (och födelsetid om du vet den för Ascendenten) för att se dina Big 6-placeringar – som Venus i Skorpionen eller Månen i Oxen.",
+                cosmic_birthdate: "Födelsedatum",
+                cosmic_birthtime: "Födelsetid (Valfritt för Ascendent)",
+                cosmic_btn_calc: "Visa mina placeringar",
+                combo_badge: "Astrologi-avkodare",
+                combo_title: "Utforska valfri 'Planet i Tecken'-placering",
+                combo_desc: "Har du hört folk på WitchTok prata om 'Venus i Skorpionen', 'Månen i Oxen' eller 'Mars i Väduren'? Välj valfri planet och stjärntecken nedan för att se vad energin betyder!",
+                combo_planet_label: "1. Välj Planet / Punkt",
+                combo_sign_label: "2. Välj Stjärntecken",
+                num_badge: "Pythagoreisk Numerologi",
+                num_title: "Ditt Livsvägstal, Födelsedagstal & Personliga År",
+                num_desc: "Inom numerologi reduceras ditt födelsedatum till ett kärntal (eller Mästartal: 11, 22, 33) som visar din själs livstema och nuvarande årscykel.",
+                num_btn_calc: "Räkna ut mina tal",
+                num_guide_title: "Livsvägstal (1–9 & Mästartal 11, 22, 33)",
+                num_guide_sub: "Grundarketypena inom numerologi.",
+                angel_title: "Änglanummer & Synkroniciteter",
+                angel_sub: "Upprepande sifferkombinationer du ser på klockan, kvitton och registreringsskyltar.",
+                planet_in_label: "i"
+            },
+            es: {
+                subtitle: "Tarot, Luna, Cristales, Hechizos, Zodiaco y Deidades",
+                nav_today: "Tirada",
+                nav_history: "Diario",
+                nav_moon: "Luna",
+                nav_cosmic: "Zodiaco",
+                nav_crystals: "Cristales",
+                nav_spells: "Hechizos",
+                nav_deities: "Deidades",
+                nav_sync: "Sinc.",
+                date_label: "Fecha",
+                reading_intro: "Elige una tirada, registra cartas de tu mazo físico o deja que el mazo digital baraje por ti, y anota primero tu intuición.",
+                choose_spread: "Elegir Tirada",
+                spread_single_title: "Carta del Día",
+                spread_single_sub: "1 carta • Energía y enfoque diario",
+                spread_timeline_title: "Pasado • Presente • Futuro",
+                spread_timeline_sub: "3 cartas • Línea de tiempo",
+                spread_crossroads_title: "La Encrucijada",
+                spread_crossroads_sub: "3 cartas • Decisiones y clave",
+                mode_manual: "Elegir Manual",
+                mode_auto: "Tirada Auto",
+                digital_deck_title: "Mazo Digital de Tarot (78 Cartas)",
+                digital_deck_sub: "Concéntrate en tu pregunta y toca para barajar y sacar cartas.",
+                step2_title: "Tu Lectura Intuitiva e Impresiones",
+                step2_hint: "¿Qué destaca en los símbolos y la energía? Escribe tu intuición antes de desbloquear el significado.",
+                step3_title: "Significado Tradicional",
+                step3_locked_hint: "Escribe tu propia interpretación en el Paso 2 primero para fortalecer tu intuición.",
+                btn_reveal: "Revelar Significados",
+                reflection_label: "Reflexión / Aprendizaje (Opcional)",
+                btn_save: "Guardar en Diario",
+                history_title: "Tus Lecturas Guardadas",
+                history_sub: "Explora tus tiradas anteriores y notas intuitivas.",
+                cosmic_title: "Zodiaco, Posiciones y Numerología",
+                cosmic_sub: "Calcula tus 6 grandes posiciones (Sol, Luna, Ascendente, Mercurio, Venus, Marte), explora 'Venus en Escorpio' y calcula tu Camino de Vida y Números Angelicales.",
+                cosmic_tab_chart: "Mis 6 Posiciones",
+                cosmic_tab_signs: "12 Signos y Planetas",
+                cosmic_tab_num: "Numerología y Ángeles",
+                cosmic_calc_badge: "Calculadora Astral",
+                cosmic_calc_title: "Calcula tu Sol, Luna, Ascendente y Planetas",
+                cosmic_calc_desc: "Ingresa tu fecha de nacimiento (y hora opcional para el Ascendente) para descubrir tus posiciones planetarias.",
+                cosmic_birthdate: "Fecha de Nacimiento",
+                cosmic_birthtime: "Hora de Nacimiento (Opcional)",
+                cosmic_btn_calc: "Revelar Posiciones",
+                combo_badge: "Decodificador Astrológico",
+                combo_title: "Explora cualquier 'Planeta en Signo'",
+                combo_desc: "Elige un planeta y un signo zodiacal (por ejemplo, Venus en Escorpio o Luna en Tauro) para descubrir su energía.",
+                combo_planet_label: "1. Elige Planeta",
+                combo_sign_label: "2. Elige Signo Zodiacal",
+                num_badge: "Numerología Pitagórica",
+                num_title: "Tu Camino de Vida, Cumpleaños y Año Personal",
+                num_desc: "Tu fecha de nacimiento se reduce a un número esencial (o Número Maestro: 11, 22, 33).",
+                num_btn_calc: "Calcular Mis Números",
+                num_guide_title: "Números de Camino de Vida (1–9 y 11, 22, 33)",
+                num_guide_sub: "Los arquetipos centrales de la numerología.",
+                angel_title: "Números Angelicales y Sincronicidades",
+                angel_sub: "Secuencias repetitivas que ves en relojes y señales diarias.",
+                planet_in_label: "en"
+            },
+            fr: {
+                subtitle: "Tarot, Lune, Cristaux, Sorts, Zodiaque & Divinités",
+                nav_today: "Tirage",
+                nav_history: "Journal",
+                nav_moon: "Lune",
+                nav_cosmic: "Zodiaque",
+                nav_crystals: "Cristaux",
+                nav_spells: "Sorts",
+                nav_deities: "Divinités",
+                nav_sync: "Synchro",
+                date_label: "Date",
+                reading_intro: "Choisissez un tirage, notez vos cartes ou laissez le jeu numérique tirer pour vous, et écrivez d'abord votre intuition.",
+                choose_spread: "Choisir un Tirage",
+                spread_single_title: "Carte du Jour",
+                spread_single_sub: "1 carte • Énergie du jour",
+                spread_timeline_title: "Passé • Présent • Futur",
+                spread_timeline_sub: "3 cartes • Ligne du temps",
+                spread_crossroads_title: "La Croisée des Chemins",
+                spread_crossroads_sub: "3 cartes • Choix et clé",
+                mode_manual: "Choix Manuel",
+                mode_auto: "Tirage Auto",
+                digital_deck_title: "Jeu de Tarot Numérique (78 Cartes)",
+                digital_deck_sub: "Concentrez-vous sur votre question et touchez pour mélanger.",
+                step2_title: "Votre Lecture Intuitive",
+                step2_hint: "Qu'est-ce qui ressort des symboles ? Notez votre ressenti avant de révéler la signification.",
+                step3_title: "Signification Traditionnelle",
+                step3_locked_hint: "Écrivez d'abord votre interprétation à l'étape 2 pour développer votre intuition.",
+                btn_reveal: "Révéler les Significations",
+                reflection_label: "Réflexion (Optionnel)",
+                btn_save: "Enregistrer dans le Journal",
+                history_title: "Vos Tirages Enregistrés",
+                history_sub: "Parcourez vos tirages passés et vos notes intuitives.",
+                cosmic_title: "Zodiaque, Placements & Numérologie",
+                cosmic_sub: "Calculez vos 6 placements (Soleil, Lune, Ascendant, Mercure, Vénus, Mars), explorez 'Vénus en Scorpion' et vos Nombres Angéliques.",
+                cosmic_tab_chart: "Mes 6 Placements",
+                cosmic_tab_signs: "12 Signes & Planètes",
+                cosmic_tab_num: "Numérologie & Anges",
+                cosmic_calc_badge: "Calculateur Astral",
+                cosmic_calc_title: "Calculez Soleil, Lune, Ascendant & Planètes",
+                cosmic_calc_desc: "Entrez votre date de naissance (et l'heure en option pour l'Ascendant).",
+                cosmic_birthdate: "Date de Naissance",
+                cosmic_birthtime: "Heure de Naissance (Optionnel)",
+                cosmic_btn_calc: "Révéler Mes Placements",
+                combo_badge: "Décodeur Astrologique",
+                combo_title: "Explorer 'Planète en Signe'",
+                combo_desc: "Choisissez une planète et un signe (ex. Vénus en Scorpion ou Lune en Taureau).",
+                combo_planet_label: "1. Choisir une Planète",
+                combo_sign_label: "2. Choisir un Signe",
+                num_badge: "Numérologie Pythagoricienne",
+                num_title: "Chemin de Vie, Anniversaire & Année Personnelle",
+                num_desc: "Votre date de naissance se réduit à un chiffre clé (ou Nombre Maître : 11, 22, 33).",
+                num_btn_calc: "Calculer Mes Nombres",
+                num_guide_title: "Chemins de Vie (1–9 & Nombres Maîtres 11, 22, 33)",
+                num_guide_sub: "Les archétypes fondamentaux de la numérologie.",
+                angel_title: "Nombres Angéliques & Synchronicités",
+                angel_sub: "Séquences répétitives sur les horloges et signes quotidiens.",
+                planet_in_label: "en"
+            },
+            de: {
+                subtitle: "Tarot, Mond, Kristalle, Zauber, Sternzeichen & Gottheiten",
+                nav_today: "Legung",
+                nav_history: "Tagebuch",
+                nav_moon: "Mond",
+                nav_cosmic: "Astro & Zahlen",
+                nav_crystals: "Kristalle",
+                nav_spells: "Zauber",
+                nav_deities: "Gottheiten",
+                nav_sync: "Sync",
+                date_label: "Datum",
+                reading_intro: "Wähle eine Legung, trage deine Karten ein oder ziehe digital und notiere zuerst deine Intuition.",
+                choose_spread: "Legung wählen",
+                spread_single_title: "Tageskarte",
+                spread_single_sub: "1 Karte • Tagesenergie & Fokus",
+                spread_timeline_title: "Vergangenheit • Gegenwart • Zukunft",
+                spread_timeline_sub: "3 Karten • Zeitlinie",
+                spread_crossroads_title: "Die Kreuzung",
+                spread_crossroads_sub: "3 Karten • Entscheidungen & Weg",
+                mode_manual: "Manuell wählen",
+                mode_auto: "Auto-Ziehung",
+                digital_deck_title: "Digitales Tarotdeck (78 Karten)",
+                digital_deck_sub: "Konzentriere dich auf deine Frage und tippe zum Mischen.",
+                step2_title: "Deine intuitive Deutung",
+                step2_hint: "Was fällt dir in den Symbolen auf? Schreibe dein Bauchgefühl auf, bevor du die Bedeutung freischaltest.",
+                step3_title: "Traditionelle Bedeutung",
+                step3_locked_hint: "Schreibe zuerst deine eigene Deutung in Schritt 2 auf.",
+                btn_reveal: "Bedeutung enthüllen",
+                reflection_label: "Reflexion (Optional)",
+                btn_save: "Im Tagebuch speichern",
+                history_title: "Gespeicherte Legungen",
+                history_sub: "Durchstöbere deine bisherigen Ziehungen und Notizen.",
+                cosmic_title: "Sternzeichen, Platzierungen & Numerologie",
+                cosmic_sub: "Berechne deine Big 6 (Sonne, Mond, Aszendent, Merkur, Venus, Mars), entdecke 'Venus in Skorpion' sowie Lebenszahlen & Engelszahlen.",
+                cosmic_tab_chart: "Meine Big 6",
+                cosmic_tab_signs: "12 Zeichen & Planeten",
+                cosmic_tab_num: "Numerologie & Engel",
+                cosmic_calc_badge: "Geburtshoroskop-Rechner",
+                cosmic_calc_title: "Sonne, Mond, Aszendent & Planeten berechnen",
+                cosmic_calc_desc: "Gib dein Geburtsdatum (und optional die Geburtszeit für den Aszendenten) ein.",
+                cosmic_birthdate: "Geburtsdatum",
+                cosmic_birthtime: "Geburtszeit (Optional)",
+                cosmic_btn_calc: "Platzierungen anzeigen",
+                combo_badge: "Astrologie-Decoder",
+                combo_title: "Beliebige 'Planet im Zeichen'-Platzierung erkunden",
+                combo_desc: "Wähle einen Planeten und ein Sternzeichen (z. B. Venus in Skorpion oder Mond in Stier).",
+                combo_planet_label: "1. Planet wählen",
+                combo_sign_label: "2. Sternzeichen wählen",
+                num_badge: "Pythagoreische Numerologie",
+                num_title: "Lebenszahl, Geburtstagszahl & Persönliches Jahr",
+                num_desc: "Dein Geburtsdatum reduziert sich auf eine Kernzahl (oder Meisterzahl: 11, 22, 33).",
+                num_btn_calc: "Meine Zahlen berechnen",
+                num_guide_title: "Lebenszahlen (1–9 & Meisterzahlen 11, 22, 33)",
+                num_guide_sub: "Die Archetypen der Numerologie.",
+                angel_title: "Engelszahlen & Synchronizitäten",
+                angel_sub: "Wiederkehrende Zahlenfolgen im Alltag.",
+                planet_in_label: "in"
+            },
+            pt: {
+                subtitle: "Tarô, Lua, Cristais, Feitiços, Zodíaco e Divindades",
+                nav_today: "Tiragem",
+                nav_history: "Diário",
+                nav_moon: "Lua",
+                nav_cosmic: "Zodíaco",
+                nav_crystals: "Cristais",
+                nav_spells: "Feitiços",
+                nav_deities: "Divindades",
+                nav_sync: "Sinc.",
+                date_label: "Data",
+                reading_intro: "Escolha uma tiragem, registre suas cartas físicas ou tire digitalmente e anote sua intuição primeiro.",
+                choose_spread: "Escolher Tiragem",
+                spread_single_title: "Carta do Dia",
+                spread_single_sub: "1 carta • Energia diária",
+                spread_timeline_title: "Passado • Presente • Futuro",
+                spread_timeline_sub: "3 cartas • Linha do tempo",
+                spread_crossroads_title: "A Encruzilhada",
+                spread_crossroads_sub: "3 cartas • Escolhas e chave",
+                mode_manual: "Escolher Manual",
+                mode_auto: "Tiragem Auto",
+                digital_deck_title: "Baralho Digital de Tarô (78 Cartas)",
+                digital_deck_sub: "Concentre-se na sua pergunta e toque para embaralhar.",
+                step2_title: "Sua Leitura Intuitiva",
+                step2_hint: "O que chama atenção nos símbolos? Escreva sua intuição antes de revelar os significados.",
+                step3_title: "Significado Tradicional",
+                step3_locked_hint: "Escreva sua própria interpretação no Passo 2 primeiro.",
+                btn_reveal: "Revelar Significados",
+                reflection_label: "Reflexão (Opcional)",
+                btn_save: "Salvar no Diário",
+                history_title: "Suas Leituras Salvas",
+                history_sub: "Navegue pelas suas tiradas anteriores e notas.",
+                cosmic_title: "Zodíaco, Posições e Numerologia",
+                cosmic_sub: "Calcule suas 6 posições (Sol, Lua, Ascendente, Mercúrio, Vênus, Marte), explore 'Vênus em Escorpião' e Números dos Anjos.",
+                cosmic_tab_chart: "Minhas 6 Posições",
+                cosmic_tab_signs: "12 Signos e Planetas",
+                cosmic_tab_num: "Numerologia e Anjos",
+                cosmic_calc_badge: "Calculadora Astral",
+                cosmic_calc_title: "Calcule Sol, Lua, Ascendente e Planetas",
+                cosmic_calc_desc: "Insira sua data de nascimento (e hora opcional para o Ascendente).",
+                cosmic_birthdate: "Data de Nascimento",
+                cosmic_birthtime: "Hora de Nascimento (Opcional)",
+                cosmic_btn_calc: "Revelar Posições",
+                combo_badge: "Decodificador Astrológico",
+                combo_title: "Explorar 'Planeta em Signo'",
+                combo_desc: "Escolha um planeta e um signo (ex. Vênus em Escorpião ou Lua em Touro).",
+                combo_planet_label: "1. Escolha o Planeta",
+                combo_sign_label: "2. Escolha o Signo",
+                num_badge: "Numerologia Pitagórica",
+                num_title: "Caminho de Vida, Aniversário e Ano Pessoal",
+                num_desc: "Sua data de nascimento reduz-se a um número central (ou Número Mestre: 11, 22, 33).",
+                num_btn_calc: "Calcular Meus Números",
+                num_guide_title: "Caminhos de Vida (1–9 e Mestres 11, 22, 33)",
+                num_guide_sub: "Os arquétipos centrais da numerologia.",
+                angel_title: "Números dos Anjos e Sincronicidades",
+                angel_sub: "Sequências repetidas vistas no relógio e no dia a dia.",
+                planet_in_label: "em"
+            }
+        };
+
+        function t(key) {
+            const dict = I18N[currentLang] || I18N.en;
+            return dict[key] || I18N.en[key] || key;
         }
 
-        function updateStep1Heading() {
-            const cfg = SPREAD_CONFIGS[currentState.spreadType];
-            const headingEl = document.getElementById('step-1-heading');
-            const autoAllLabel = document.getElementById('auto-draw-all-label');
-            if (!headingEl) return;
+        function setLanguage(lang) {
+            if (!I18N[lang]) return;
+            currentLang = lang;
+            try {
+                localStorage.setItem(LANGUAGE_KEY, lang);
+            } catch (e) {}
 
-            if (currentState.drawMode === 'auto') {
-                headingEl.textContent = cfg.slots.length === 1
-                    ? "Draw today's digital tarot card"
-                    : `Draw your three cards (${cfg.title})`;
-                if (autoAllLabel) {
-                    autoAllLabel.textContent = cfg.slots.length === 1 ? "Shuffle & Draw Card" : "Shuffle & Draw All 3 Cards";
+            const select = document.getElementById('language-select');
+            if (select) select.value = lang;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (key) el.textContent = t(key);
+            });
+
+            // Update mobile active tab label
+            const activeTab = ['today', 'history', 'moon', 'cosmic', 'crystals', 'spells', 'deities', 'settings']
+                .find(v => !document.getElementById(`view-${v}`)?.classList.contains('hidden')) || 'today';
+            const mobileLabel = document.getElementById('mobile-current-tab-label');
+            if (mobileLabel) mobileLabel.textContent = t(`nav_${activeTab}`);
+
+            renderPlanetInSignCombo();
+            renderZodiacSigns();
+            renderNumerologyGuides();
+        }
+
+        // ==========================================
+        // COSMIC CALCULATOR & RENDERING
+        // ==========================================
+
+        let activeCosmicSubTab = "chart";
+        let activeZodiacElement = "All";
+
+        function setCosmicSubTab(sub) {
+            activeCosmicSubTab = sub;
+            ['chart', 'signs', 'numerology'].forEach(id => {
+                const panel = document.getElementById(`cosmic-panel-${id}`);
+                const btn = document.getElementById(`cosmic-sub-btn-${id}`);
+                if (panel) panel.classList.toggle('hidden', id !== sub);
+                if (btn) {
+                    btn.className = id === sub
+                        ? "py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition bg-mystic-700 text-mystic-goldLight shadow text-center"
+                        : "py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition text-slate-400 hover:text-slate-200 text-center";
                 }
-            } else {
-                headingEl.textContent = cfg.heading;
+            });
+        }
+
+        function setZodiacElementFilter(el) {
+            activeZodiacElement = el;
+            document.querySelectorAll('.zodiac-el-btn').forEach(btn => {
+                const txt = btn.textContent.trim();
+                const isMatch = (el === 'All' && txt.startsWith('All')) || txt.startsWith(el);
+                btn.className = isMatch
+                    ? "zodiac-el-btn px-3 py-1 rounded-full text-xs font-medium bg-mystic-700 text-mystic-goldLight border border-mystic-gold/40"
+                    : "zodiac-el-btn px-3 py-1 rounded-full text-xs font-medium bg-mystic-950 text-slate-400 border border-mystic-700 hover:text-slate-200";
+            });
+            renderZodiacSigns();
+        }
+
+        function initCosmicView() {
+            const signSelect = document.getElementById('combo-sign-select');
+            if (signSelect && signSelect.options.length === 0) {
+                signSelect.innerHTML = ZODIAC_SIGNS.map(s =>
+                    `<option value="${s.id}" ${s.id === 'scorpio' ? 'selected' : ''}>${s.symbol} ${s.name} (${s.element})</option>`
+                ).join('');
+            }
+            renderPlanetInSignCombo();
+            renderZodiacSigns();
+            renderNumerologyGuides();
+        }
+
+        // Astronomical approximation for Sun, Moon, Rising, Mercury, Venus, Mars
+        function getSignFromLongitude(deg) {
+            const normalized = ((deg % 360) + 360) % 360;
+            const index = Math.floor(normalized / 30);
+            return ZODIAC_SIGNS[index];
+        }
+
+        function computeAstronomicalPlacements(dateStr, timeStr) {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const [hh, mm] = (timeStr || "12:00").split(':').map(Number);
+            const utcDate = new Date(Date.UTC(y, m - 1, d, hh || 12, mm || 0, 0));
+            const jd = utcDate.getTime() / 86400000 + 2440587.5;
+            const n = jd - 2451545.0; // Days since J2000.0
+
+            // Sun mean longitude & anomaly
+            const L_sun = (280.460 + 0.9856474 * n) % 360;
+            const g_sun = ((357.528 + 0.9856003 * n) % 360) * Math.PI / 180;
+            const sunLon = L_sun + 1.915 * Math.sin(g_sun) + 0.020 * Math.sin(2 * g_sun);
+
+            // Moon geocentric ecliptic longitude
+            const L_moon = (218.316 + 13.176396 * n) % 360;
+            const M_moon = ((134.963 + 13.064993 * n) % 360) * Math.PI / 180;
+            const F_moon = ((93.272 + 13.229350 * n) % 360) * Math.PI / 180;
+            const moonLon = L_moon + 6.289 * Math.sin(M_moon) - 1.274 * Math.sin(M_moon - 2 * g_sun) + 0.658 * Math.sin(2 * g_sun);
+
+            // Mercury geocentric longitude
+            const L_merc = ((252.251 + 4.09233445 * n) % 360) * Math.PI / 180;
+            const r_merc = 0.3871;
+            const x_m = r_merc * Math.cos(L_merc) - Math.cos(sunLon * Math.PI / 180);
+            const y_m = r_merc * Math.sin(L_merc) - Math.sin(sunLon * Math.PI / 180);
+            const mercLon = Math.atan2(y_m, x_m) * 180 / Math.PI;
+
+            // Venus geocentric longitude
+            const L_ven = ((181.979 + 1.60213034 * n) % 360) * Math.PI / 180;
+            const r_ven = 0.7233;
+            const x_v = r_ven * Math.cos(L_ven) - Math.cos(sunLon * Math.PI / 180);
+            const y_v = r_ven * Math.sin(L_ven) - Math.sin(sunLon * Math.PI / 180);
+            const venLon = Math.atan2(y_v, x_v) * 180 / Math.PI;
+
+            // Mars geocentric longitude
+            const L_mar = ((355.433 + 0.52402068 * n) % 360) * Math.PI / 180;
+            const r_mar = 1.5237;
+            const x_ma = r_mar * Math.cos(L_mar) - Math.cos(sunLon * Math.PI / 180);
+            const y_ma = r_mar * Math.sin(L_mar) - Math.sin(sunLon * Math.PI / 180);
+            const marLon = Math.atan2(y_ma, x_ma) * 180 / Math.PI;
+
+            // Approximate Ascendant / Rising (mid-northern latitude 45°N)
+            const gmst = (18.697374558 + 24.06570982441908 * n) % 24;
+            const lstDeg = ((gmst * 15) + 360) % 360;
+            const eps = 23.439 * Math.PI / 180;
+            const lat = 45 * Math.PI / 180;
+            const ramc = lstDeg * Math.PI / 180;
+            const ascRad = Math.atan2(Math.cos(ramc), -Math.sin(ramc) * Math.cos(eps) - Math.tan(lat) * Math.sin(eps));
+            const risingLon = ascRad * 180 / Math.PI;
+
+            return {
+                sun: getSignFromLongitude(sunLon),
+                moon: getSignFromLongitude(moonLon),
+                rising: getSignFromLongitude(risingLon),
+                mercury: getSignFromLongitude(mercLon),
+                venus: getSignFromLongitude(venLon),
+                mars: getSignFromLongitude(marLon)
+            };
+        }
+
+        function calculateCosmicProfile() {
+            const dateVal = document.getElementById('cosmic-birthdate')?.value;
+            const timeVal = document.getElementById('cosmic-birthtime')?.value || "12:00";
+            const resultsEl = document.getElementById('cosmic-chart-results');
+            if (!dateVal || !resultsEl) {
+                showToast("Please select your birth date first.");
+                return;
+            }
+
+            const p = computeAstronomicalPlacements(dateVal, timeVal);
+            const inWord = t('planet_in_label');
+            const items = [
+                { role: "Sun", subtitle: "Core Identity", sign: p.sun, text: p.sun.planets.sun },
+                { role: "Moon", subtitle: "Emotions & Inner Self", sign: p.moon, text: p.moon.planets.moon },
+                { role: "Rising", subtitle: "Aura & First Impression", sign: p.rising, text: p.rising.planets.rising },
+                { role: "Mercury", subtitle: "Mind & Communication", sign: p.mercury, text: p.mercury.planets.mercury },
+                { role: "Venus", subtitle: "Love, Beauty & Attraction", sign: p.venus, text: p.venus.planets.venus },
+                { role: "Mars", subtitle: "Passion, Drive & Action", sign: p.mars, text: p.mars.planets.mars }
+            ];
+
+            resultsEl.classList.remove('hidden');
+            resultsEl.innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    ${items.map(it => `
+                        <div class="p-4 rounded-xl bg-mystic-950 border border-mystic-800 space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold">${it.role} • ${it.subtitle}</span>
+                                <span class="text-xs px-2 py-0.5 rounded-full bg-mystic-900 text-mystic-goldLight border border-mystic-gold/30">${it.sign.element}</span>
+                            </div>
+                            <h4 class="font-serif text-base font-bold text-white">${it.role} ${inWord} ${it.sign.name} ${it.sign.symbol}</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(it.text)}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderPlanetInSignCombo() {
+            const planetSelect = document.getElementById('combo-planet-select');
+            const signSelect = document.getElementById('combo-sign-select');
+            const resultBox = document.getElementById('combo-result-box');
+            if (!planetSelect || !signSelect || !resultBox) return;
+
+            const planetKey = planetSelect.value || 'venus';
+            const signId = signSelect.value || 'scorpio';
+            const sign = ZODIAC_SIGNS.find(s => s.id === signId) || ZODIAC_SIGNS[7];
+            const planetLabels = {
+                sun: "Sun",
+                moon: "Moon",
+                rising: "Rising (Ascendant)",
+                mercury: "Mercury",
+                venus: "Venus",
+                mars: "Mars"
+            };
+            const inWord = t('planet_in_label');
+
+            resultBox.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="font-serif text-lg font-bold text-mystic-goldLight">${planetLabels[planetKey]} ${inWord} ${sign.name} ${sign.symbol}</h4>
+                    <span class="text-xs px-2.5 py-0.5 rounded-full bg-mystic-900 text-slate-300 border border-mystic-700">${sign.element} • ${sign.modality} • Ruler: ${sign.ruler}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${escapeHtml(sign.planets[planetKey])}</p>
+                <p class="text-xs text-slate-400 pt-1"><strong class="text-mystic-gold">Sign Keywords:</strong> ${escapeHtml(sign.keywords)}</p>
+            `;
+        }
+
+        function renderZodiacSigns() {
+            const listEl = document.getElementById('zodiac-signs-list');
+            if (!listEl) return;
+
+            const filtered = ZODIAC_SIGNS.filter(s => activeZodiacElement === 'All' || s.element === activeZodiacElement);
+            listEl.innerHTML = filtered.map(s => `
+                <article class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 shadow-lg space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-mystic-800 pb-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-mystic-950 border border-mystic-gold/40 flex items-center justify-center text-xl text-mystic-gold font-serif">${s.symbol}</span>
+                            <div>
+                                <h3 class="font-serif text-lg font-bold text-white">${s.name}</h3>
+                                <p class="text-xs text-mystic-gold">${s.dates} • Ruler: ${s.ruler}</p>
+                            </div>
+                        </div>
+                        <span class="self-start sm:self-center text-xs px-2.5 py-0.5 rounded-full bg-mystic-950 text-mystic-goldLight border border-mystic-700">${s.element} • ${s.modality}</span>
+                    </div>
+                    <p class="text-xs font-medium text-mystic-goldLight">${escapeHtml(s.keywords)}</p>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(s.overview)}</p>
+                    <p class="text-xs text-slate-400"><strong class="text-rose-300">Shadow to watch:</strong> ${escapeHtml(s.shadow)}</p>
+                </article>
+            `).join('');
+        }
+
+        function reduceNumerologyNumber(num) {
+            let n = Math.abs(parseInt(num, 10));
+            while (n > 9 && n !== 11 && n !== 22 && n !== 33) {
+                n = String(n).split('').reduce((sum, digit) => sum + parseInt(digit, 10), 0);
+            }
+            return n;
+        }
+
+        function calculateNumerology() {
+            const dateVal = document.getElementById('num-birthdate')?.value;
+            const resultsEl = document.getElementById('num-results');
+            if (!dateVal || !resultsEl) {
+                showToast("Please select your birth date first.");
+                return;
+            }
+
+            const [y, m, d] = dateVal.split('-').map(Number);
+            const allDigitsSum = `${y}${String(m).padStart(2, '0')}${String(d).padStart(2, '0')}`
+                .split('').reduce((acc, ch) => acc + parseInt(ch, 10), 0);
+            const lifePath = reduceNumerologyNumber(allDigitsSum);
+            const birthdayNum = reduceNumerologyNumber(d);
+
+            const currentYear = new Date().getFullYear();
+            const yearSum = `${currentYear}${String(m).padStart(2, '0')}${String(d).padStart(2, '0')}`
+                .split('').reduce((acc, ch) => acc + parseInt(ch, 10), 0);
+            const personalYear = reduceNumerologyNumber(yearSum);
+
+            const lpInfo = LIFE_PATH_NUMBERS.find(item => Number(item.num) === lifePath) || LIFE_PATH_NUMBERS[0];
+            const bdInfo = LIFE_PATH_NUMBERS.find(item => Number(item.num) === birthdayNum) || LIFE_PATH_NUMBERS[0];
+            const pyInfo = LIFE_PATH_NUMBERS.find(item => Number(item.num) === personalYear) || LIFE_PATH_NUMBERS[0];
+
+            resultsEl.classList.remove('hidden');
+            resultsEl.innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="p-4 rounded-xl bg-mystic-950 border border-mystic-gold/50 space-y-1">
+                        <span class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold block">Life Path Number</span>
+                        <div class="font-serif text-3xl font-bold text-white">${lifePath}</div>
+                        <p class="text-xs font-semibold text-mystic-goldLight">${escapeHtml(lpInfo.title)}</p>
+                        <p class="text-xs text-slate-300 leading-relaxed pt-1">${escapeHtml(lpInfo.desc)}</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-mystic-950 border border-mystic-800 space-y-1">
+                        <span class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold block">Birthday Number</span>
+                        <div class="font-serif text-3xl font-bold text-white">${birthdayNum}</div>
+                        <p class="text-xs font-semibold text-mystic-goldLight">${escapeHtml(bdInfo.title)}</p>
+                        <p class="text-xs text-slate-300 leading-relaxed pt-1">Your natural gift & talent: ${escapeHtml(bdInfo.keywords)}.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-mystic-950 border border-mystic-800 space-y-1">
+                        <span class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold block">Personal Year (${currentYear})</span>
+                        <div class="font-serif text-3xl font-bold text-white">${personalYear}</div>
+                        <p class="text-xs font-semibold text-mystic-goldLight">${escapeHtml(pyInfo.title)}</p>
+                        <p class="text-xs text-slate-300 leading-relaxed pt-1">Current yearly theme: ${escapeHtml(pyInfo.keywords)}.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderNumerologyGuides() {
+            const lpList = document.getElementById('numerology-numbers-list');
+            const angelList = document.getElementById('angel-numbers-list');
+            if (lpList) {
+                lpList.innerHTML = LIFE_PATH_NUMBERS.map(item => `
+                    <div class="p-4 rounded-2xl bg-mystic-900 border border-mystic-700/60 space-y-1.5 shadow">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-mystic-950 border border-mystic-gold/50 flex items-center justify-center font-serif font-bold text-mystic-gold text-sm shrink-0">${item.num}</span>
+                            <h4 class="font-serif text-sm font-bold text-white">${escapeHtml(item.title)}</h4>
+                        </div>
+                        <p class="text-[11px] text-mystic-goldLight font-medium">${escapeHtml(item.keywords)}</p>
+                        <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(item.desc)}</p>
+                    </div>
+                `).join('');
+            }
+            if (angelList) {
+                angelList.innerHTML = ANGEL_NUMBERS.map(item => `
+                    <div class="p-4 rounded-2xl bg-mystic-900 border border-mystic-700/60 flex items-start gap-3 shadow">
+                        <span class="px-2.5 py-1 rounded-lg bg-mystic-950 border border-mystic-gold/50 font-serif font-bold text-mystic-gold text-sm shrink-0">${item.num}</span>
+                        <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(item.meaning)}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function switchTab(tab) {
+            const views = ['today', 'history', 'moon', 'cosmic', 'crystals', 'spells', 'deities', 'settings'];
+
+            views.forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (el) el.classList.add('hidden');
+            });
+
+            const baseClass = "px-3 py-2.5 md:px-1.5 md:py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center justify-start md:justify-center gap-2 md:gap-1";
+            const activeClass = "px-3 py-2.5 md:px-1.5 md:py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-mystic-700 text-mystic-goldLight shadow flex items-center justify-start md:justify-center gap-2 md:gap-1";
+
+            views.forEach(v => {
+                const btn = document.getElementById(`tab-${v}`);
+                if (btn) btn.className = v === tab ? activeClass : baseClass;
+            });
+
+            const mobileLabel = document.getElementById('mobile-current-tab-label');
+            if (mobileLabel) {
+                mobileLabel.textContent = t(`nav_${tab}`);
+            }
+
+            toggleMobileMenu(false);
+
+            const activeView = document.getElementById(`view-${tab}`);
+            if (activeView) activeView.classList.remove('hidden');
+
+            if (tab === 'history') {
+                renderHistory();
+            } else if (tab === 'moon') {
+                renderMoonView();
+            } else if (tab === 'cosmic') {
+                initCosmicView();
+            } else if (tab === 'crystals') {
+                renderCrystals();
+            } else if (tab === 'spells') {
+                renderSpells();
+            } else if (tab === 'deities') {
+                renderDeities();
             }
         }
 
@@ -3688,6 +4867,8 @@
             renderSpreadSlots();
             loadEntriesFromStorage();
             renderHistory();
+            initCosmicView();
+            setLanguage(currentLang);
 
             const activeUrl = getSheetsUrl();
             const urlInput = document.getElementById('sheets-url-input');
