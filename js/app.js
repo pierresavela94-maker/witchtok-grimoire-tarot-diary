@@ -1435,6 +1435,87 @@ function renderZodiacSigns() {
     }).join('');
 }
 
+function reduceNumerologyNumber(num) {
+    let n = Math.abs(parseInt(num, 10));
+    while (n > 9 && n !== 11 && n !== 22 && n !== 33) {
+        n = String(n).split('').reduce((sum, digit) => sum + parseInt(digit, 10), 0);
+    }
+    return n;
+}
+
+function calculateNumerology() {
+    const dateVal = document.getElementById('num-birthdate')?.value;
+    const resultsEl = document.getElementById('num-results');
+    if (!dateVal || !resultsEl || typeof LIFE_PATH_NUMBERS === "undefined") {
+        showToast(t('toast_select_birthdate'));
+        return;
+    }
+
+    const [y, m, d] = dateVal.split('-').map(Number);
+    const allDigitsSum = `${y}${String(m).padStart(2, '0')}${String(d).padStart(2, '0')}`
+        .split('').reduce((acc, ch) => acc + parseInt(ch, 10), 0);
+    const lifePath = reduceNumerologyNumber(allDigitsSum);
+    const birthdayNum = reduceNumerologyNumber(d);
+
+    const currentYear = new Date().getFullYear();
+    const yearSum = `${currentYear}${String(m).padStart(2, '0')}${String(d).padStart(2, '0')}`
+        .split('').reduce((acc, ch) => acc + parseInt(ch, 10), 0);
+    const personalYear = reduceNumerologyNumber(yearSum);
+
+    const lpInfo = LIFE_PATH_NUMBERS.find(item => Number(item.num) === lifePath) || LIFE_PATH_NUMBERS[0];
+    const bdInfo = LIFE_PATH_NUMBERS.find(item => Number(item.num) === birthdayNum) || LIFE_PATH_NUMBERS[0];
+    const pyInfo = LIFE_PATH_NUMBERS.find(item => Number(item.num) === personalYear) || LIFE_PATH_NUMBERS[0];
+
+    resultsEl.classList.remove('hidden');
+    resultsEl.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-4 rounded-xl bg-mystic-950 border border-mystic-gold/50 space-y-1">
+                <span class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold block">${escapeHtml(t('lifepath_label'))}</span>
+                <div class="font-serif text-3xl font-bold text-white">${lifePath}</div>
+                <p class="text-xs font-semibold text-mystic-goldLight">${escapeHtml(getLocalizedField(lpInfo.title))}</p>
+                <p class="text-xs text-slate-300 leading-relaxed pt-1">${escapeHtml(getLocalizedField(lpInfo.desc))}</p>
+            </div>
+            <div class="p-4 rounded-xl bg-mystic-950 border border-mystic-800 space-y-1">
+                <span class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold block">${escapeHtml(t('birthday_num_label'))}</span>
+                <div class="font-serif text-3xl font-bold text-white">${birthdayNum}</div>
+                <p class="text-xs font-semibold text-mystic-goldLight">${escapeHtml(getLocalizedField(bdInfo.title))}</p>
+                <p class="text-xs text-slate-300 leading-relaxed pt-1">${escapeHtml(t('natural_gift_prefix'))} ${escapeHtml(getLocalizedField(bdInfo.keywords))}.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-mystic-950 border border-mystic-800 space-y-1">
+                <span class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold block">${escapeHtml(t('personal_year_label'))} (${currentYear})</span>
+                <div class="font-serif text-3xl font-bold text-white">${personalYear}</div>
+                <p class="text-xs font-semibold text-mystic-goldLight">${escapeHtml(getLocalizedField(pyInfo.title))}</p>
+                <p class="text-xs text-slate-300 leading-relaxed pt-1">${escapeHtml(t('yearly_theme_prefix'))} ${escapeHtml(getLocalizedField(pyInfo.keywords))}.</p>
+            </div>
+        </div>
+    `;
+}
+
+function renderNumerologyGuides() {
+    const lpList = document.getElementById('numerology-numbers-list');
+    const angelList = document.getElementById('angel-numbers-list');
+    if (lpList && typeof LIFE_PATH_NUMBERS !== "undefined") {
+        lpList.innerHTML = LIFE_PATH_NUMBERS.map(item => `
+            <div class="p-4 rounded-2xl bg-mystic-900 border border-mystic-700/60 space-y-1.5 shadow">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-mystic-950 border border-mystic-gold/50 flex items-center justify-center font-serif font-bold text-mystic-gold text-sm shrink-0">${escapeHtml(item.num)}</span>
+                    <h4 class="font-serif text-sm font-bold text-white">${escapeHtml(getLocalizedField(item.title))}</h4>
+                </div>
+                <p class="text-[11px] text-mystic-goldLight font-medium">${escapeHtml(getLocalizedField(item.keywords))}</p>
+                <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(getLocalizedField(item.desc))}</p>
+            </div>
+        `).join('');
+    }
+    if (angelList && typeof ANGEL_NUMBERS !== "undefined") {
+        angelList.innerHTML = ANGEL_NUMBERS.map(item => `
+            <div class="p-4 rounded-2xl bg-mystic-900 border border-mystic-700/60 flex items-start gap-3 shadow">
+                <span class="px-2.5 py-1 rounded-lg bg-mystic-950 border border-mystic-gold/50 font-serif font-bold text-mystic-gold text-sm shrink-0">${escapeHtml(item.num)}</span>
+                <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(getLocalizedField(item.meaning))}</p>
+            </div>
+        `).join('');
+    }
+}
+
 // --- SPELLS ---
 function renderSpellsSectionUI() {
     const box = document.getElementById('spells-foundations-box');
