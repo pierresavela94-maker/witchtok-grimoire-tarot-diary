@@ -12,16 +12,13 @@
     <meta name="application-name" content="WitchTok Grimoire">
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23090714'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%23e2b963' stroke-width='10' opacity='0.5'/%3E%3Cpath d='M295 110a150 150 0 1 0 0 292 122 122 0 0 1 0-292z' fill='%23e2b963'/%3E%3Cpolygon points='335,175 347,208 382,211 355,233 364,267 335,248 306,267 315,233 288,211 323,208' fill='%23f5dca4'/%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="./icon-512.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
     <script>
-        // Tailwind custom theme colors & font families
         tailwind.config = {
             theme: {
                 extend: {
@@ -91,38 +88,30 @@
             <!-- Collapsible Mobile Menu / Horizontal Desktop Nav -->
             <nav id="main-nav" class="hidden md:grid md:grid-cols-9 w-full bg-mystic-950 p-1.5 rounded-xl border border-mystic-700/60 gap-1 mt-3 shadow-xl md:shadow-none">
                 <button type="button" onclick="switchTab('today')" id="tab-today" class="px-3 py-2.5 md:px-1.5 md:py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-mystic-700 text-mystic-goldLight shadow flex items-center justify-start md:justify-center gap-2 md:gap-1">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 8l1.2 2.5L16 11l-2 2 .5 2.7L12 14.4l-2.5 1.3.5-2.7-2-2 2.8-.5L12 8z"/></svg>
                     <span data-i18n="nav_today">Reading</span>
                 </button>
                 <button type="button" onclick="switchTab('history')" id="tab-history" class="px-3 py-2.5 md:px-1.5 md:py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center justify-start md:justify-center gap-2 md:gap-1">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                     <span class="flex items-center gap-1">
                         <span data-i18n="nav_history">Journal</span>
                         <span id="entry-count" class="bg-mystic-800 text-mystic-gold text-[10px] px-1.5 rounded-full">0</span>
                     </span>
                 </button>
                 <button type="button" onclick="switchTab('moon')" id="tab-moon" class="px-3 py-2.5 md:px-1.5 md:py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center justify-start md:justify-center gap-2 md:gap-1">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
                     <span data-i18n="nav_moon">Moon</span>
                 </button>
                 <button type="button" onclick="switchTab('cosmic')" id="tab-cosmic" class="px-3 py-2.5 md:px-1.5 md:py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center justify-start md:justify-center gap-2 md:gap-1">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="4"/></svg>
                     <span data-i18n="nav_cosmic">Cosmic</span>
                 </button>
                 <button type="button" onclick="switchTab('crystals')" id="tab-crystals" class="px-3 py-2.5 md:px-1.5 md:py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center justify-start md:justify-center gap-2 md:gap-1">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 19 8 16 21 8 21 5 8 12 2"/><line x1="5" y1="8" x2="19" y2="8"/></svg>
                     <span data-i18n="nav_crystals">Crystals</span>
                 </button>
                 <button type="button" onclick="switchTab('spells')" id="tab-spells" class="px-3 py-2.5 md:px-1.5 md:py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center justify-start md:justify-center gap-2 md:gap-1">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/><path d="M5 3v4M3 5h4"/></svg>
                     <span data-i18n="nav_spells">Spells</span>
                 </button>
                 <button type="button" onclick="switchTab('deities')" id="tab-deities" class="px-3 py-2.5 md:px-1.5 md:py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center justify-start md:justify-center gap-2 md:gap-1">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18"/><path d="M6 10v9"/><path d="M10 10v9"/><path d="M14 10v9"/><path d="M18 10v9"/><path d="M2 19h20"/><polygon points="12 3 2 10 22 10"/></svg>
                     <span data-i18n="nav_deities">Deities</span>
                 </button>
                 <button type="button" onclick="switchTab('settings')" id="tab-settings" class="px-3 py-2.5 md:px-1.5 md:py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center justify-start md:justify-center gap-2 md:gap-1">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
                     <span data-i18n="nav_sync">Backup</span>
                 </button>
 
@@ -147,7 +136,7 @@
         <!-- Toast Notification -->
         <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
             <div class="bg-mystic-800 border border-mystic-gold text-slate-100 px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-mystic-gold shrink-0"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+                <span class="text-mystic-gold">✦</span>
                 <p id="toast-msg" class="text-sm font-medium"></p>
             </div>
         </div>
@@ -168,23 +157,18 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                         <button type="button" id="spread-btn-single" onclick="setSpreadType('single')" class="p-3 rounded-xl bg-mystic-700 border border-mystic-gold/60 text-left transition shadow">
                             <div class="flex items-center gap-2 text-mystic-goldLight font-serif font-semibold text-sm">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-mystic-gold shrink-0"><rect x="6" y="3" width="12" height="18" rx="2"/></svg>
                                 <span data-i18n="spread_single_title"></span>
                             </div>
                             <p data-i18n="spread_single_sub" class="text-[11px] text-slate-300 mt-1"></p>
                         </button>
-
                         <button type="button" id="spread-btn-timeline" onclick="setSpreadType('timeline')" class="p-3 rounded-xl bg-mystic-950 border border-mystic-700 hover:border-mystic-600 text-left transition">
                             <div class="flex items-center gap-2 text-slate-200 font-serif font-semibold text-sm">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-mystic-gold shrink-0"><rect x="2" y="5" width="5" height="14" rx="1"/><rect x="9.5" y="5" width="5" height="14" rx="1"/><rect x="17" y="5" width="5" height="14" rx="1"/></svg>
                                 <span data-i18n="spread_timeline_title"></span>
                             </div>
                             <p data-i18n="spread_timeline_sub" class="text-[11px] text-slate-400 mt-1"></p>
                         </button>
-
                         <button type="button" id="spread-btn-crossroads" onclick="setSpreadType('crossroads')" class="p-3 rounded-xl bg-mystic-950 border border-mystic-700 hover:border-mystic-600 text-left transition">
                             <div class="flex items-center gap-2 text-slate-200 font-serif font-semibold text-sm">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-mystic-gold shrink-0"><circle cx="14.5" cy="7.5" r="4"/><path d="M11.5 10.5L5 17v3h3v-2h2v-2h1.5"/></svg>
                                 <span data-i18n="spread_crossroads_title"></span>
                             </div>
                             <p data-i18n="spread_crossroads_sub" class="text-[11px] text-slate-400 mt-1"></p>
@@ -202,12 +186,10 @@
                     </div>
 
                     <div class="grid grid-cols-2 bg-mystic-950 p-1 rounded-xl border border-mystic-700 shrink-0">
-                        <button type="button" id="mode-btn-manual" onclick="setDrawMode('manual')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition bg-mystic-700 text-mystic-goldLight shadow flex items-center justify-center gap-1.5">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                        <button type="button" id="mode-btn-manual" onclick="setDrawMode('manual')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition bg-mystic-700 text-mystic-goldLight shadow">
                             <span data-i18n="mode_manual"></span>
                         </button>
-                        <button type="button" id="mode-btn-auto" onclick="setDrawMode('auto')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200 flex items-center justify-center gap-1.5">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 text-mystic-gold"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+                        <button type="button" id="mode-btn-auto" onclick="setDrawMode('auto')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200">
                             <span data-i18n="mode_auto"></span>
                         </button>
                     </div>
@@ -219,7 +201,6 @@
                         <p data-i18n="digital_deck_sub" class="text-[11px] text-slate-300"></p>
                     </div>
                     <button type="button" onclick="autoDrawAllSlots()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-mystic-goldDark to-mystic-gold text-mystic-950 font-semibold text-xs shadow-lg hover:brightness-110 transition shrink-0">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
                         <span id="auto-draw-all-label"></span>
                     </button>
                 </div>
@@ -247,7 +228,6 @@
                 <div id="meaning-locked" class="p-6 rounded-xl bg-mystic-950/80 border border-dashed border-mystic-700 text-center space-y-3">
                     <p data-i18n="step3_locked_hint" class="text-sm text-slate-400"></p>
                     <button type="button" id="btn-reveal" onclick="revealMeaning()" disabled class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-mystic-goldDark to-mystic-gold text-mystic-950 font-semibold text-sm shadow-lg disabled:opacity-40 disabled:cursor-not-allowed hover:brightness-110 transition">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
                         <span data-i18n="btn_reveal"></span>
                     </button>
                 </div>
@@ -261,8 +241,7 @@
                 </div>
 
                 <div class="pt-2 flex justify-end">
-                    <button type="button" id="btn-save" onclick="saveEntry()" disabled class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center justify-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                    <button type="button" id="btn-save" onclick="saveEntry()" disabled class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg disabled:opacity-40 disabled:cursor-not-allowed transition">
                         <span data-i18n="btn_save"></span>
                     </button>
                 </div>
@@ -302,10 +281,7 @@
             <div id="current-moon-card" class="bg-mystic-900 border border-mystic-gold/50 rounded-2xl p-6 shadow-xl space-y-4"></div>
 
             <div class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
-                <h3 class="font-serif text-base font-semibold text-mystic-goldLight flex items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-mystic-gold"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                    <span data-i18n="moon_upcoming_title"></span>
-                </h3>
+                <h3 data-i18n="moon_upcoming_title" class="font-serif text-base font-semibold text-mystic-goldLight"></h3>
                 <div id="upcoming-moon-events" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
             </div>
 
@@ -337,7 +313,6 @@
                 </button>
             </div>
 
-            <!-- SUB-VIEW A -->
             <div id="cosmic-panel-chart" class="space-y-6">
                 <div class="bg-mystic-900 border border-mystic-gold/40 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
                     <div class="space-y-1">
@@ -392,7 +367,6 @@
                     <div id="cosmic-chart-results" class="hidden pt-4 border-t border-mystic-800 space-y-4"></div>
                 </div>
 
-                <!-- Planet in Sign Decoder -->
                 <div class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
                     <div class="space-y-1">
                         <span data-i18n="combo_badge" class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold"></span>
@@ -415,7 +389,6 @@
                 </div>
             </div>
 
-            <!-- SUB-VIEW B -->
             <div id="cosmic-panel-signs" class="hidden space-y-4">
                 <div class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-4 sm:p-5 space-y-3 shadow-xl">
                     <div class="flex flex-wrap gap-1.5" id="zodiac-element-filters"></div>
@@ -423,7 +396,6 @@
                 <div id="zodiac-signs-list" class="grid grid-cols-1 gap-4"></div>
             </div>
 
-            <!-- SUB-VIEW C -->
             <div id="cosmic-panel-numerology" class="hidden space-y-6">
                 <div class="bg-mystic-900 border border-mystic-gold/40 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
                     <div class="space-y-1">
@@ -481,7 +453,7 @@
             <div id="crystals-list" class="grid grid-cols-1 gap-4"></div>
         </section>
 
-        <!-- VIEW 6: SPELLS & WITCHCRAFT -->
+        <!-- VIEW 6: SPELLS -->
         <section id="view-spells" class="hidden space-y-6">
             <div class="px-1">
                 <h2 data-i18n="spells_title" class="font-serif text-xl font-semibold text-mystic-goldLight"></h2>
@@ -498,7 +470,7 @@
             <div id="spells-list" class="grid grid-cols-1 gap-4"></div>
         </section>
 
-        <!-- VIEW 7: DEITIES & PANTHEONS -->
+        <!-- VIEW 7: DEITIES -->
         <section id="view-deities" class="hidden space-y-5">
             <div class="px-1">
                 <h2 data-i18n="deities_title" class="font-serif text-xl font-semibold text-mystic-goldLight"></h2>
@@ -534,7 +506,7 @@
         </div>
     </div>
 
-    <!-- Modular Application Scripts -->
+    <!-- Modular Application Scripts (Load in exact dependency order) -->
     <script src="./js/translations.js"></script>
     <script src="./js/tarot-data.js"></script>
     <script src="./js/crystals-spells.js"></script>
