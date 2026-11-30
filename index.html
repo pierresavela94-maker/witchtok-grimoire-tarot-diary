@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>WitchTok Grimoire & Tarot</title>
-    <!-- PWA / Fullscreen & App Icon -->
     <meta name="theme-color" content="#090714">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,9 +11,7 @@
     <meta name="application-name" content="WitchTok Grimoire">
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23090714'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%23e2b963' stroke-width='10' opacity='0.5'/%3E%3Cpath d='M295 110a150 150 0 1 0 0 292 122 122 0 0 1 0-292z' fill='%23e2b963'/%3E%3Cpolygon points='335,175 347,208 382,211 355,233 364,267 335,248 306,267 315,233 288,211 323,208' fill='%23f5dca4'/%3E%3C/svg%3E">
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -506,11 +503,8 @@
         </div>
     </div>
 
-    <!-- Modular Application Scripts (Load in exact dependency order) -->
-    <script src="./js/translations.js"></script>
-    <script src="./js/tarot-data.js"></script>
-    <script src="./js/crystals-spells.js"></script>
-    <script src="./js/deities-cosmic.js"></script>
+    <!-- Clean 2-Script Modular Setup (All Data + Logic) -->
+    <script src="./js/data.js"></script>
     <script src="./js/app.js"></script>
 </body>
 </html>
