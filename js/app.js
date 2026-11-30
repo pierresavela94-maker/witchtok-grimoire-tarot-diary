@@ -1353,18 +1353,21 @@ function calculateCosmicProfile() {
         { role: "Mars", subtitle: isSv ? "Drivkraft & Vilja" : "Passion, Drive & Action", sign: p.mars, text: getLocalizedField(p.mars.planets.mars) }
     ];
 
+    const elementMapSv = { Fire: "Eld", Earth: "Jord", Air: "Luft", Water: "Vatten" };
+    const formatEl = (el) => isSv ? (elementMapSv[el] || el) : el;
+
     resultsEl.classList.remove('hidden');
     resultsEl.innerHTML = `
         <div class="text-xs text-slate-400 flex flex-wrap items-center justify-between gap-2 pb-1">
             <span>${isSv ? 'Plats' : 'Location'}: <strong class="text-mystic-goldLight">${escapeHtml(locationLabel)}</strong> • ${escapeHtml(timeVal)}</span>
-            <span class="text-[11px] text-slate-500">Tropical Zodiac</span>
+            <span class="text-[11px] text-slate-500">${isSv ? 'Tropisk zodiak' : 'Tropical Zodiac'}</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             ${items.map(it => `
                 <div class="p-4 rounded-xl bg-mystic-950 border border-mystic-800 space-y-1.5">
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold">${escapeHtml(it.role)} • ${escapeHtml(it.subtitle)}</span>
-                        <span class="text-xs px-2 py-0.5 rounded-full bg-mystic-900 text-mystic-goldLight border border-mystic-gold/30">${escapeHtml(it.sign.element)}</span>
+                        <span class="text-xs px-2 py-0.5 rounded-full bg-mystic-900 text-mystic-goldLight border border-mystic-gold/30">${escapeHtml(formatEl(it.sign.element))}</span>
                     </div>
                     <h4 class="font-serif text-base font-bold text-white">${escapeHtml(it.role)} ${escapeHtml(inWord)} ${escapeHtml(getLocalizedField(it.sign.name))} ${it.sign.symbol}</h4>
                     <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(it.text)}</p>
@@ -1383,6 +1386,8 @@ function renderPlanetInSignCombo() {
     const planetKey = planetSelect.value || 'venus';
     const sign = ZODIAC_SIGNS.find(s => s.id === (signSelect.value || 'scorpio')) || ZODIAC_SIGNS[7];
     const isSv = currentLang === "sv";
+    const elementMapSv = { Fire: "Eld", Earth: "Jord", Air: "Luft", Water: "Vatten" };
+    const elLabel = isSv ? (elementMapSv[sign.element] || sign.element) : sign.element;
     const planetLabels = {
         sun: isSv ? "Solen" : "Sun",
         moon: isSv ? "Månen" : "Moon",
@@ -1395,7 +1400,7 @@ function renderPlanetInSignCombo() {
     resultBox.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="font-serif text-lg font-bold text-mystic-goldLight">${escapeHtml(planetLabels[planetKey])} ${escapeHtml(t('planet_in_label'))} ${escapeHtml(getLocalizedField(sign.name))} ${sign.symbol}</h4>
-            <span class="text-xs px-2.5 py-0.5 rounded-full bg-mystic-900 text-slate-300 border border-mystic-700">${escapeHtml(sign.element)} • ${escapeHtml(getLocalizedField(sign.modality))} • ${escapeHtml(t('ruler_label'))}: ${escapeHtml(sign.ruler)}</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-mystic-900 text-slate-300 border border-mystic-700">${escapeHtml(elLabel)} • ${escapeHtml(getLocalizedField(sign.modality))} • ${escapeHtml(t('ruler_label'))}: ${escapeHtml(sign.ruler)}</span>
         </div>
         <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${escapeHtml(getLocalizedField(sign.planets[planetKey]))}</p>
         <p class="text-xs text-slate-400 pt-1"><strong class="text-mystic-gold">${escapeHtml(t('keywords_label'))}:</strong> ${escapeHtml(getLocalizedField(sign.keywords))}</p>
@@ -1405,8 +1410,12 @@ function renderPlanetInSignCombo() {
 function renderZodiacSigns() {
     const listEl = document.getElementById('zodiac-signs-list');
     if (!listEl || typeof ZODIAC_SIGNS === "undefined") return;
+    const isSv = currentLang === "sv";
+    const elementMapSv = { Fire: "Eld", Earth: "Jord", Air: "Luft", Water: "Vatten" };
     const filtered = ZODIAC_SIGNS.filter(s => activeZodiacElement === 'All' || s.element === activeZodiacElement);
-    listEl.innerHTML = filtered.map(s => `
+    listEl.innerHTML = filtered.map(s => {
+        const elLabel = isSv ? (elementMapSv[s.element] || s.element) : s.element;
+        return `
         <article class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 shadow-lg space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-mystic-800 pb-3">
                 <div class="flex items-center gap-3">
@@ -1416,222 +1425,13 @@ function renderZodiacSigns() {
                         <p class="text-xs text-mystic-gold">${escapeHtml(getLocalizedField(s.dates))} • ${escapeHtml(t('ruler_label'))}: ${escapeHtml(s.ruler)}</p>
                     </div>
                 </div>
-                <span class="self-start sm:self-center text-xs px-2.5 py-0.5 rounded-full bg-mystic-950 text-mystic-goldLight border border-mystic-700">${escapeHtml(s.element)} • ${escapeHtml(getLocalizedField(s.modality))}</span>
+                <span class="self-start sm:self-center text-xs px-2.5 py-0.5 rounded-full bg-mystic-950 text-mystic-goldLight border border-mystic-700">${escapeHtml(elLabel)} • ${escapeHtml(getLocalizedField(s.modality))}</span>
             </div>
             <p class="text-xs font-medium text-mystic-goldLight">${escapeHtml(getLocalizedField(s.keywords))}</p>
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(getLocalizedField(s.overview))}</p>
             <p class="text-xs text-slate-400"><strong class="text-rose-300">${escapeHtml(t('shadow_label'))}:</strong> ${escapeHtml(getLocalizedField(s.shadow))}</p>
         </article>
-    `).join('');
-}
-
-function reduceNumerologyNumber(num) {
-    let n = Math.abs(parseInt(num, 10));
-    while (n > 9 && n !== 11 && n !== 22 && n !== 33) {
-        n = String(n).split('').reduce((sum, digit) => sum + parseInt(digit, 10), 0);
-    }
-    return n;
-}
-
-function calculateNumerology() {
-    const dateVal = document.getElementById('num-birthdate')?.value;
-    const resultsEl = document.getElementById('num-results');
-    if (!dateVal || !resultsEl) { showToast(t('toast_select_birthdate')); return; }
-
-    const [y, m, d] = dateVal.split('-').map(Number);
-    const allDigitsSum = `${y}${String(m).padStart(2, '0')}${String(d).padStart(2, '0')}`.split('').reduce((acc, ch) => acc + parseInt(ch, 10), 0);
-    const lifePath = reduceNumerologyNumber(allDigitsSum);
-    const birthdayNum = reduceNumerologyNumber(d);
-    const currentYear = new Date().getFullYear();
-    const yearSum = `${currentYear}${String(m).padStart(2, '0')}${String(d).padStart(2, '0')}`.split('').reduce((acc, ch) => acc + parseInt(ch, 10), 0);
-    const personalYear = reduceNumerologyNumber(yearSum);
-
-    const lpInfo = LIFE_PATH_NUMBERS.find(item => Number(item.num) === lifePath) || LIFE_PATH_NUMBERS[0];
-    const bdInfo = LIFE_PATH_NUMBERS.find(item => Number(item.num) === birthdayNum) || LIFE_PATH_NUMBERS[0];
-    const pyInfo = LIFE_PATH_NUMBERS.find(item => Number(item.num) === personalYear) || LIFE_PATH_NUMBERS[0];
-
-    resultsEl.classList.remove('hidden');
-    resultsEl.innerHTML = `
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="p-4 rounded-xl bg-mystic-950 border border-mystic-gold/50 space-y-1">
-                <span class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold block">${escapeHtml(t('lifepath_label'))}</span>
-                <div class="font-serif text-3xl font-bold text-white">${lifePath}</div>
-                <p class="text-xs font-semibold text-mystic-goldLight">${escapeHtml(getLocalizedField(lpInfo.title))}</p>
-                <p class="text-xs text-slate-300 leading-relaxed pt-1">${escapeHtml(getLocalizedField(lpInfo.desc))}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-mystic-950 border border-mystic-800 space-y-1">
-                <span class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold block">${escapeHtml(t('birthday_num_label'))}</span>
-                <div class="font-serif text-3xl font-bold text-white">${birthdayNum}</div>
-                <p class="text-xs font-semibold text-mystic-goldLight">${escapeHtml(getLocalizedField(bdInfo.title))}</p>
-                <p class="text-xs text-slate-300 leading-relaxed pt-1">${escapeHtml(t('natural_gift_prefix'))} ${escapeHtml(getLocalizedField(bdInfo.keywords))}.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-mystic-950 border border-mystic-800 space-y-1">
-                <span class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold block">${escapeHtml(t('personal_year_label'))} (${currentYear})</span>
-                <div class="font-serif text-3xl font-bold text-white">${personalYear}</div>
-                <p class="text-xs font-semibold text-mystic-goldLight">${escapeHtml(getLocalizedField(pyInfo.title))}</p>
-                <p class="text-xs text-slate-300 leading-relaxed pt-1">${escapeHtml(t('yearly_theme_prefix'))} ${escapeHtml(getLocalizedField(pyInfo.keywords))}.</p>
-            </div>
-        </div>
     `;
-}
-
-function renderNumerologyGuides() {
-    const lpList = document.getElementById('numerology-numbers-list');
-    const angelList = document.getElementById('angel-numbers-list');
-    if (lpList && typeof LIFE_PATH_NUMBERS !== "undefined") {
-        lpList.innerHTML = LIFE_PATH_NUMBERS.map(item => `
-            <div class="p-4 rounded-2xl bg-mystic-900 border border-mystic-700/60 space-y-1.5 shadow">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-8 h-8 rounded-lg bg-mystic-950 border border-mystic-gold/50 flex items-center justify-center font-serif font-bold text-mystic-gold text-sm shrink-0">${item.num}</span>
-                    <h4 class="font-serif text-sm font-bold text-white">${escapeHtml(getLocalizedField(item.title))}</h4>
-                </div>
-                <p class="text-[11px] text-mystic-goldLight font-medium">${escapeHtml(getLocalizedField(item.keywords))}</p>
-                <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(getLocalizedField(item.desc))}</p>
-            </div>
-        `).join('');
-    }
-    if (angelList && typeof ANGEL_NUMBERS !== "undefined") {
-        angelList.innerHTML = ANGEL_NUMBERS.map(item => `
-            <div class="p-4 rounded-2xl bg-mystic-900 border border-mystic-700/60 flex items-start gap-3 shadow">
-                <span class="px-2.5 py-1 rounded-lg bg-mystic-950 border border-mystic-gold/50 font-serif font-bold text-mystic-gold text-sm shrink-0">${item.num}</span>
-                <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(getLocalizedField(item.meaning))}</p>
-            </div>
-        `).join('');
-    }
-}
-
-// --- CRYSTALS ---
-function renderCrystalCareAndFilters() {
-    const careCards = document.getElementById('crystal-care-cards');
-    const catBox = document.getElementById('crystal-filters');
-    const colorBox = document.getElementById('crystal-color-filters');
-    const isSv = currentLang === "sv";
-
-    if (careCards) {
-        careCards.innerHTML = isSv ? `
-            <div class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 space-y-2.5 shadow-xl">
-                <h3 class="font-serif text-base font-semibold text-mystic-goldLight">Så renar du kristaller</h3>
-                <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
-                    <li><strong class="text-mystic-gold">Rökelse (Rosmarin / Ceder / Palo Santo):</strong> För kristallen genom röken i ca 30 sekunder.</li>
-                    <li><strong class="text-mystic-gold">Selenit eller Bergkristall:</strong> Lägg stenarna på en seleniteplatta över natten.</li>
-                    <li><strong class="text-mystic-gold">Ljud (Klangskål / Klocka):</strong> Skonsamt för känsliga kristaller.</li>
-                    <li><strong class="text-rose-300">Vattenvarning:</strong> Många stenar (t.ex. Selenit, Malakit, Pyrit, Lepidolit, Angelit) tål INTE vatten!</li>
-                </ul>
-            </div>
-            <div class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 space-y-2.5 shadow-xl">
-                <h3 class="font-serif text-base font-semibold text-mystic-goldLight">Så laddar du kristaller</h3>
-                <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
-                    <li><strong class="text-mystic-gold">Månljus (Fullmåne):</strong> Lägg kristallerna i ett fönster över natten. Säkert för alla kristaller.</li>
-                    <li><strong class="text-mystic-gold">Solljus:</strong> Ger varm, aktiv energi – var försiktig med lila/rosa stenar som bleks i sol.</li>
-                    <li><strong class="text-mystic-gold">Jordkontakt:</strong> Lägg jordande stenar i en krukväxt eller utomhusjord.</li>
-                    <li><strong class="text-mystic-gold">Intention:</strong> Håll kristallen i händerna och fokusera på din intention.</li>
-                </ul>
-            </div>
-        ` : `
-            <div class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 space-y-2.5 shadow-xl">
-                <h3 class="font-serif text-base font-semibold text-mystic-goldLight">How to Cleanse Crystals</h3>
-                <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
-                    <li><strong class="text-mystic-gold">Smoke (Rosemary / Palo Santo / Cedar):</strong> Pass your crystal through cleansing smoke for ~30 seconds.</li>
-                    <li><strong class="text-mystic-gold">Selenite or Clear Quartz:</strong> Rest stones on a Selenite plate overnight.</li>
-                    <li><strong class="text-mystic-gold">Sound (Singing Bowl / Bell):</strong> Gentle on delicate crystals.</li>
-                    <li><strong class="text-rose-300">Water Warning:</strong> Many crystals (Selenite, Malachite, Pyrite, Lepidolite, Angelite) dissolve or rust in water!</li>
-                </ul>
-            </div>
-            <div class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 space-y-2.5 shadow-xl">
-                <h3 class="font-serif text-base font-semibold text-mystic-goldLight">How to Charge Crystals</h3>
-                <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
-                    <li><strong class="text-mystic-gold">Moonlight (Full Moon):</strong> Place crystals on a windowsill overnight. Safe for all crystals.</li>
-                    <li><strong class="text-mystic-gold">Sunlight:</strong> Offers active energy—keep brief for purple/pink stones that fade.</li>
-                    <li><strong class="text-mystic-gold">Earth Contact:</strong> Rest grounding stones in soil or a potted plant.</li>
-                    <li><strong class="text-mystic-gold">Intention:</strong> Hold the crystal and focus on your clear intention.</li>
-                </ul>
-            </div>
-        `;
-    }
-
-    if (catBox) {
-        const cats = [
-            { id: "All", label: isSv ? "Alla" : "All" },
-            { id: "Calm & Sleep", label: isSv ? "Lugn & Sömn" : "Calm & Sleep" },
-            { id: "Love & Heart", label: isSv ? "Kärlek & Hjärta" : "Love & Heart" },
-            { id: "Protection & Grounding", label: isSv ? "Skydd & Jordning" : "Protection & Grounding" },
-            { id: "Energy & Courage", label: isSv ? "Energi & Mod" : "Energy & Courage" },
-            { id: "Intuition & Clarity", label: isSv ? "Intuition & Klarhet" : "Intuition & Clarity" }
-        ];
-        catBox.innerHTML = cats.map(c => `<button type="button" onclick="setCrystalFilter('${c.id}')" class="px-3 py-1 rounded-full text-xs font-medium ${activeCrystalCategory === c.id ? 'bg-mystic-700 text-mystic-goldLight border border-mystic-gold/40' : 'bg-mystic-950 text-slate-400 border border-mystic-700 hover:text-slate-200'}">${escapeHtml(c.label)}</button>`).join('');
-    }
-
-    if (colorBox) {
-        const colors = [
-            { id: "All", label: isSv ? "Alla färger" : "All colors", dot: "" },
-            { id: "Purple", label: isSv ? "Lila" : "Purple", dot: "bg-purple-500" },
-            { id: "Pink", label: isSv ? "Rosa" : "Pink", dot: "bg-pink-400" },
-            { id: "Blue", label: isSv ? "Blå" : "Blue", dot: "bg-sky-400" },
-            { id: "Green", label: isSv ? "Grön" : "Green", dot: "bg-emerald-400" },
-            { id: "Yellow & Orange", label: isSv ? "Gul/Orange" : "Yellow/Orange", dot: "bg-amber-400" },
-            { id: "Red & Brown", label: isSv ? "Röd/Brun" : "Red/Brown", dot: "bg-red-600" },
-            { id: "Black & Grey", label: isSv ? "Svart/Grå" : "Black/Grey", dot: "bg-slate-500" },
-            { id: "White & Clear", label: isSv ? "Vit/Klar" : "White/Clear", dot: "bg-slate-100" }
-        ];
-        colorBox.innerHTML = `<span class="text-[11px] uppercase tracking-wider text-slate-400 mr-1">${isSv ? 'Färg:' : 'Color:'}</span>` + colors.map(col => `
-            <button type="button" onclick="setCrystalColorFilter('${col.id}')" class="px-2.5 py-1 rounded-full text-xs font-medium flex items-center gap-1.5 ${activeCrystalColor === col.id ? 'bg-mystic-700 text-mystic-goldLight border border-mystic-gold/40' : 'bg-mystic-950 text-slate-400 border border-mystic-700 hover:text-slate-200'}">
-                ${col.dot ? `<span class="w-2.5 h-2.5 rounded-full ${col.dot}"></span>` : ''}<span>${escapeHtml(col.label)}</span>
-            </button>
-        `).join('');
-    }
-}
-
-function setCrystalFilter(category) { activeCrystalCategory = category; renderCrystalCareAndFilters(); renderCrystals(); }
-function setCrystalColorFilter(color) { activeCrystalColor = color; renderCrystalCareAndFilters(); renderCrystals(); }
-
-function renderCrystals() {
-    const listEl = document.getElementById('crystals-list');
-    if (!listEl || typeof CRYSTAL_GUIDE === "undefined") return;
-    const query = (document.getElementById('crystal-search')?.value || "").toLowerCase().trim();
-    const isSv = currentLang === "sv";
-
-    const filtered = CRYSTAL_GUIDE.filter(cr => {
-        const matchesCat = activeCrystalCategory === "All" || cr.category === activeCrystalCategory;
-        const matchesColor = activeCrystalColor === "All" || (Array.isArray(cr.colors) && cr.colors.includes(activeCrystalColor));
-        const matchesQuery = !query || [cr.name, cr.nameSv, cr.category, cr.keywords, cr.keywordsSv, cr.purpose, cr.purposeSv, cr.chakra].filter(Boolean).some(s => s.toLowerCase().includes(query));
-        return matchesCat && matchesColor && matchesQuery;
-    });
-
-    if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="bg-mystic-900/60 border border-dashed border-mystic-700 rounded-2xl p-8 text-center space-y-2"><h3 class="font-serif text-base font-semibold text-mystic-goldLight">${escapeHtml(t('crystal_empty_title'))}</h3><p class="text-xs text-slate-400">${escapeHtml(t('crystal_empty_desc'))}</p></div>`;
-        return;
-    }
-
-    listEl.innerHTML = filtered.map(cr => {
-        const displayName = isSv && cr.nameSv ? cr.nameSv : cr.name;
-        const displayKw = isSv && cr.keywordsSv ? cr.keywordsSv : cr.keywords;
-        const displayPurpose = isSv && cr.purposeSv ? cr.purposeSv : cr.purpose;
-        const displayCleanse = isSv && cr.cleanseSv ? cr.cleanseSv : cr.cleanse;
-        const displayCharge = isSv && cr.chargeSv ? cr.chargeSv : cr.charge;
-        const waterBadge = cr.waterSafe
-            ? `<span class="inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/30">${escapeHtml(t('water_safe_yes'))}</span>`
-            : `<span class="inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/30">${escapeHtml(t('water_safe_no'))}</span>`;
-
-        return `
-            <article class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 shadow-lg space-y-3">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-mystic-800 pb-3">
-                    <div class="flex items-center gap-3">
-                        <span class="w-4 h-4 rounded-full shrink-0 border border-white/20 shadow" style="background-color: ${cr.colorHex};"></span>
-                        <div>
-                            <h3 class="font-serif text-lg font-bold text-white">${escapeHtml(displayName)}</h3>
-                            <p class="text-xs text-mystic-gold">${escapeHtml(cr.category)} • ${escapeHtml(cr.chakra)}</p>
-                        </div>
-                    </div>
-                    <div class="self-start sm:self-center">${waterBadge}</div>
-                </div>
-                <div><span class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold">${escapeHtml(t('keywords_label'))}</span><p class="text-xs font-medium text-mystic-goldLight mt-0.5">${escapeHtml(displayKw)}</p></div>
-                <div><span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">${escapeHtml(t('crystal_props_label'))}</span><p class="text-xs sm:text-sm text-slate-300 mt-0.5 leading-relaxed">${escapeHtml(displayPurpose)}</p></div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                    <div class="p-3 rounded-xl bg-mystic-950/80 border border-mystic-800"><span class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold block">${escapeHtml(t('crystal_cleanse_label'))}</span><p class="text-xs text-slate-300 mt-0.5 leading-relaxed">${escapeHtml(displayCleanse)}</p></div>
-                    <div class="p-3 rounded-xl bg-mystic-950/80 border border-mystic-800"><span class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold block">${escapeHtml(t('crystal_charge_label'))}</span><p class="text-xs text-slate-300 mt-0.5 leading-relaxed">${escapeHtml(displayCharge)}</p></div>
-                </div>
-            </article>
-        `;
     }).join('');
 }
 
