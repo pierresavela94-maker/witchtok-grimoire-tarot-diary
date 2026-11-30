@@ -1,0 +1,835 @@
+// ==========================================
+// 1. MULTI-LANGUAGE DICTIONARY (EN, SV, ES, FR, DE, PT)
+// ==========================================
+const LANGUAGE_KEY = "witchtok_grimoire_lang_v2";
+let currentLang = "en";
+
+try {
+    const savedLang = localStorage.getItem(LANGUAGE_KEY);
+    if (savedLang && ["en", "sv", "es", "fr", "de", "pt"].includes(savedLang)) {
+        currentLang = savedLang;
+    }
+} catch (e) {}
+
+const I18N = {
+    en: {
+        nav_today: "Reading", nav_history: "Journal", nav_moon: "Moon", nav_cosmic: "Cosmic",
+        nav_crystals: "Crystals", nav_spells: "Spells", nav_deities: "Deities", nav_sync: "Backup",
+        date_label: "Date",
+        reading_intro: "Choose a spread, log cards pulled from your physical tarot deck or let the digital deck shuffle and draw for you, and record your intuition first.",
+        choose_spread: "Choose Spread",
+        spread_single_title: "Card of the Day", spread_single_sub: "1 card • Daily energy & focus",
+        spread_timeline_title: "Past • Present • Future", spread_timeline_sub: "3 cards • Timeline & trajectory",
+        spread_crossroads_title: "The Crossroads", spread_crossroads_sub: "3 cards • Choices & key forward",
+        heading_single: "Which card did you pull today?", heading_three: "Choose your three cards",
+        slot_single_label: "Card of the Day", slot_single_sub: "Daily energy theme & guidance",
+        slot_past_label: "1. Past", slot_past_sub: "What you carry forward & what shaped the present",
+        slot_present_label: "2. Present", slot_present_sub: "Current energies & truth of the moment",
+        slot_future_label: "3. Future", slot_future_sub: "Where the path leads & emerging potential",
+        slot_behind_label: "1. The Path Behind", slot_behind_sub: "What to release or leave behind",
+        slot_now_label: "2. The Crossroads Now", slot_now_sub: "Your choice, inner power, and present truth",
+        slot_key_label: "3. The Key Forward", slot_key_sub: "Guidance & direction toward the next door",
+        mode_manual: "Pick Manually", mode_auto: "Auto Draw",
+        digital_deck_title: "Digital Tarot Deck (78 Cards)",
+        digital_deck_sub: "Focus on your question or today's energy, then tap to shuffle and pull.",
+        btn_shuffle_one: "Shuffle & Draw Card", btn_shuffle_three: "Shuffle & Draw 3 Cards",
+        btn_draw_random: "Draw random card", btn_redraw_card: "Redraw this card", no_card_yet: "No card drawn yet",
+        search_card_ph: "Search card (e.g., Fool, Cups, Moon)...", select_card_opt: "Select card",
+        upright_label: "Upright", reversed_label: "Reversed", keywords_label: "Keywords",
+        add_clarifier: "Add clarifier card", clarifier_word: "Clarifier", remove_word: "Remove",
+        step2_title: "Your Intuitive Reading & Impressions",
+        step2_hint: "What stands out in the imagery and energy of the cards? Write down your gut feeling before unlocking the guidebook meanings.",
+        step2_ph: "Write your thoughts, symbols noticed, and intuition here...",
+        step3_title: "Traditional Card Meanings",
+        step3_locked_hint: "Write your own interpretation in Step 2 first to strengthen your intuition, then unlock the traditional meanings below.",
+        btn_reveal: "Reveal Card Meanings", reflection_label: "Reflection / Takeaway (Optional)",
+        reflection_ph: "Did your intuition align with the traditional meaning? What message are you taking forward?",
+        btn_save: "Save to Journal",
+        history_title: "Your Saved Readings", history_sub: "Browse your past pulls, spreads, intuitive notes, and takeaways.", filter_all: "All",
+        empty_journal_title: "Your journal is empty",
+        empty_journal_desc: "Open the Reading tab, pick or auto-draw your cards, and record your intuition to fill your first page.",
+        empty_filter_title: "No saved readings in this category yet", empty_filter_desc: "Select 'All' above to view your other journal entries.",
+        moon_title: "Moon Calendar & Rituals", moon_sub: "Track the lunar cycle in real time and practice simple, grounded rituals for each moon phase.",
+        hemi_north: "Northern Hemisphere", hemi_south: "Southern Hemisphere",
+        moon_upcoming_title: "Upcoming Lunar Power Days", moon_rituals_title: "Practical Rituals for Each Moon Phase",
+        moon_rituals_sub: "Simple, meaningful rituals you can perform at home in alignment with lunar energy.",
+        illuminated_word: "illuminated", next_full_moon: "Next Full Moon", next_dark_moon: "Next Dark Moon", next_new_moon: "Next New Moon",
+        tonight_label: "Tonight!", in_days_prefix: "In", days_word: "days",
+        phase_dark: "Dark Moon", phase_new: "New Moon", phase_wax_cres: "Waxing Crescent", phase_first_q: "First Quarter Moon",
+        phase_wax_gib: "Waxing Gibbous", phase_full: "Full Moon", phase_wan_gib: "Waning Gibbous", phase_last_q: "Last Quarter Moon", phase_wan_cres: "Waning Crescent",
+        cosmic_title: "Zodiac, Placements & Numerology",
+        cosmic_sub: "Explore your Big 6 placements (Sun, Moon, Rising, Mercury, Venus, Mars), decode 'Planet in Sign' combos like Venus in Scorpio, and calculate your Life Path & Angel Numbers.",
+        cosmic_tab_chart: "My Big 6 & Placements", cosmic_tab_signs: "12 Signs & Planets", cosmic_tab_num: "Numerology & Angels",
+        cosmic_calc_badge: "Birth Chart Calculator", cosmic_calc_title: "Calculate Your Sun, Moon, Rising & Inner Planets",
+        cosmic_calc_desc: "Enter your birth date, birth time, and birth location (essential for accurate Rising sign!) to reveal your Big 6 placements—such as Venus in Scorpio or Moon in Taurus.",
+        cosmic_birthdate: "Birth Date", cosmic_birthtime: "Birth Time (Local Time at Birth City)",
+        cosmic_birthcity_search: "Filter Birth City / Country", cosmic_birthcity_ph: "Search city (e.g., Stockholm, London, New York)...",
+        cosmic_birthcity_select: "Select Birth Location (for Rising Sign)",
+        custom_lat: "Latitude (°N / -°S)", custom_lon: "Longitude (°E / -°W)", custom_tz: "UTC Offset (hours)",
+        cosmic_btn_calc: "Reveal My Placements", combo_badge: "Astrology Decoder", combo_title: "Explore Any 'Planet in Sign' Placement",
+        combo_desc: "Pick any planet and sign below to decode what that energy means!",
+        combo_planet_label: "1. Choose Planet / Point", combo_sign_label: "2. Choose Zodiac Sign",
+        num_badge: "Pythagorean Numerology", num_title: "Your Life Path, Birthday & Personal Year Numbers",
+        num_desc: "In numerology, your birth date reduces to a single core digit (or a Master Number: 11, 22, or 33).",
+        num_btn_calc: "Calculate My Numbers", num_guide_title: "Life Path Numbers (1–9 & Master Numbers 11, 22, 33)",
+        num_guide_sub: "The core archetypes of Pythagorean numerology.", angel_title: "Angel Numbers & Synchronicities",
+        angel_sub: "Repeating number sequences you spot on clocks, receipts, and license plates.",
+        planet_in_label: "in", ruler_label: "Ruler", shadow_label: "Shadow to watch",
+        lifepath_label: "Life Path Number", birthday_num_label: "Birthday Number", personal_year_label: "Personal Year",
+        crystals_title: "Crystal Encyclopedia & Care", crystals_sub: "Explore 44 crystals, their metaphysical properties, water safety, cleansing, and charging methods.",
+        crystal_search_ph: "Search crystal or property (e.g., Amethyst, Moldavite, sleep, love)...",
+        water_safe_yes: "Brief water safe", water_safe_no: "No water",
+        crystal_props_label: "Metaphysical Properties", crystal_cleanse_label: "Cleansing", crystal_charge_label: "Charging",
+        crystal_empty_title: "No crystals matched your filters", crystal_empty_desc: "Try resetting the color or category filter above.",
+        spells_title: "Spells & Everyday Witchcraft", spells_sub: "Practical spell jars, folk charms, and rituals for protection, abundance, self-love, and cleansing.",
+        spell_search_ph: "Search spell or ingredient (e.g., Money jar, protection, cinnamon, bay leaf)...",
+        spell_need_label: "You Will Need", spell_steps_label: "Step-by-Step Ritual",
+        spell_empty_title: "No spells matched your search", spell_empty_desc: "Try searching for e.g. 'jar', 'cinnamon', 'salt', or tap 'All'.",
+        deities_title: "Deities & Pantheons",
+        deities_sub: "Historically grounded guides to 15 deities across Greek, Norse, Celtic, Egyptian, and Mesopotamian traditions.",
+        deity_search_ph: "Search deity, domain, or symbol (e.g., Hekate, Persephone, Freyja, Brigid, Loki)...",
+        deity_open_btn: "Open full guide", deity_hide_btn: "Hide guide", deity_domains_label: "Domains",
+        deity_history_label: "Historical Background & Sources", deity_epithets_label: "Aspects & Epithets (Sacred Titles)",
+        deity_start_label: "How to Begin Honoring", deity_candles_label: "Candles & Colors", deity_crystals_label: "Crystals",
+        deity_herbs_label: "Herbs & Incense", deity_offerings_label: "Traditional Offerings", deity_prayer_label: "Altar Prayer / Invocation",
+        deity_empty_title: "No deity matched your search", deity_empty_desc: "Try searching for e.g. 'Hekate', 'Persephone', 'Freyja', 'Brigid', 'Loki', or tap 'All'.",
+        modal_del_title: "Delete Entry?", modal_del_desc: "Are you sure you want to delete this journal entry? This action cannot be undone.",
+        btn_cancel: "Cancel", btn_delete: "Delete",
+        toast_saved: "Saved!", toast_deleted: "Entry deleted.", toast_card_drawn: "Card drawn!", toast_cards_drawn: "3 unique cards drawn!",
+        toast_select_birthdate: "Please select your birth date first.", toast_no_backup: "There are no saved entries to download yet.",
+        toast_backup_dl: "Backup downloaded!", toast_backup_err: "Could not read backup file."
+    },
+    sv: {
+        nav_today: "Läggning", nav_history: "Dagbok", nav_moon: "Måne", nav_cosmic: "Zodiak & Tal",
+        nav_crystals: "Kristaller", nav_spells: "Spells", nav_deities: "Gudomar", nav_sync: "Backup",
+        date_label: "Datum",
+        reading_intro: "Välj läggning, logga kort du dragit ur din fysiska lek eller låt appen blanda och dra digitalt, och skriv ner din intuition först.",
+        choose_spread: "Välj läggning",
+        spread_single_title: "Dagens kort", spread_single_sub: "1 kort • Dagens energi & fokus",
+        spread_timeline_title: "Dåtid • Nutid • Framtid", spread_timeline_sub: "3 kort • Tidslinje & riktning",
+        spread_crossroads_title: "Vägskälet", spread_crossroads_sub: "3 kort • Val & nyckeln framåt",
+        heading_single: "Vilket kort drog du idag?", heading_three: "Välj dina tre kort",
+        slot_single_label: "Dagens kort", slot_single_sub: "Dagens energitema & vägledning",
+        slot_past_label: "1. Dåtid", slot_past_sub: "Vad du bär med dig & det som format nuet",
+        slot_present_label: "2. Nutid", slot_present_sub: "Nuvarande energier & stundens sanning",
+        slot_future_label: "3. Framtid", slot_future_sub: "Vart vägen leder & kommande potential",
+        slot_behind_label: "1. Vägen bakom", slot_behind_sub: "Det du lämnar bakom dig eller släpper taget om",
+        slot_now_label: "2. Vägskälet nu", slot_now_sub: "Ditt val, inre kraft och nuvarande sanning",
+        slot_key_label: "3. Nyckeln framåt", slot_key_sub: "Vägledning & riktning mot nästa dörr",
+        mode_manual: "Välj kort själv", mode_auto: "Autodragning",
+        digital_deck_title: "Digital Tarotlek (78 kort)",
+        digital_deck_sub: "Fokusera på din fråga eller dagens energi och tryck för att blanda och dra.",
+        btn_shuffle_one: "Blanda & dra kort", btn_shuffle_three: "Blanda & dra 3 kort",
+        btn_draw_random: "Dra slumpmässigt kort", btn_redraw_card: "Dra om detta kort", no_card_yet: "Inget kort draget ännu",
+        search_card_ph: "Sök kort (t.ex. Narren, Bägare, Månen)...", select_card_opt: "Välj kort",
+        upright_label: "Rättvänt", reversed_label: "Upp & ner", keywords_label: "Nyckelord",
+        add_clarifier: "Lägg till extrakort", clarifier_word: "Extrakort", remove_word: "Ta bort",
+        step2_title: "Din intuitiva tolkning & magkänsla",
+        step2_hint: "Vad fångar din blick i kortens symboler och energi? Skriv ner din första känsla innan du låser upp betydelserna.",
+        step2_ph: "Skriv dina tankar, symboler du lägger märke till och din intuition här...",
+        step3_title: "Traditionell kortbetydelse",
+        step3_locked_hint: "Skriv ner din egen tolkning i steg 2 först för att träna din intuition – sedan kan du låsa upp kortens betydelser.",
+        btn_reveal: "Visa kortens betydelse", reflection_label: "Reflektion / Insikt (Valfritt)",
+        reflection_ph: "Stämde din magkänsla överens med kortets betydelse? Vad tar du med dig framåt?",
+        btn_save: "Spara i dagboken",
+        history_title: "Dina sparade läggningar", history_sub: "Bläddra bland dina tidigare dragningar, läggningar och intuitiva tolkningar.", filter_all: "Alla",
+        empty_journal_title: "Din dagbok är tom",
+        empty_journal_desc: "Gå till fliken Läggning, välj eller dra dina kort och skriv ner din intuition för att fylla din första sida.",
+        empty_filter_title: "Inga sparade läggningar i denna kategori ännu", empty_filter_desc: "Välj 'Alla' ovan för att visa dina övriga dagboksinlägg.",
+        moon_title: "Månkalender & Ritualer", moon_sub: "Följ månens cykel i realtid och utöva enkla, jordnära ritualer för varje månfas.",
+        hemi_north: "Norra halvklotet", hemi_south: "Södra halvklotet",
+        moon_upcoming_title: "Kommande kraftdagar i måncykeln", moon_rituals_title: "Praktiska ritualer för varje månfas",
+        moon_rituals_sub: "Enkla och meningsfulla ritualer du kan göra hemma i takt med månens energi.",
+        illuminated_word: "belyst", next_full_moon: "Nästa Fullmåne", next_dark_moon: "Nästa Mörkermåne", next_new_moon: "Nästa Nymåne",
+        tonight_label: "I natt!", in_days_prefix: "Om", days_word: "dagar",
+        phase_dark: "Mörkermåne", phase_new: "Nymåne", phase_wax_cres: "Tilltagande skära", phase_first_q: "Första kvarteret",
+        phase_wax_gib: "Tilltagande måne", phase_full: "Fullmåne", phase_wan_gib: "Avtagande måne", phase_last_q: "Sista kvarteret", phase_wan_cres: "Avtagande skära",
+        cosmic_title: "Zodiak, Placeringar & Numerologi",
+        cosmic_sub: "Räkna ut dina Big 6-placeringar (Sol, Måne, Ascendent, Merkurius, Venus, Mars), utforska 'Venus i Skorpionen' och räkna ut ditt Livsvägstal & Änglanummer.",
+        cosmic_tab_chart: "Mina Big 6 & Placeringar", cosmic_tab_signs: "12 Tecken & Planeter", cosmic_tab_num: "Numerologi & Änglatal",
+        cosmic_calc_badge: "Födelsekarta & Placeringar", cosmic_calc_title: "Räkna ut Sol, Måne, Ascendent & Inre Planeter",
+        cosmic_calc_desc: "Fyll i födelsedatum, födelsetid och födelseort (krävs för exakt Ascendent!) för att se dina Big 6-placeringar.",
+        cosmic_birthdate: "Födelsedatum", cosmic_birthtime: "Födelsetid (Lokal tid på födelseorten)",
+        cosmic_birthcity_search: "Sök födelseort / land", cosmic_birthcity_ph: "Sök stad (t.ex. Stockholm, Eskilstuna, London)...",
+        cosmic_birthcity_select: "Välj födelseort (för exakt Ascendent)",
+        custom_lat: "Latitud (°N / -°S)", custom_lon: "Longitud (°Ö / -°V)", custom_tz: "UTC-tidszon (timmar)",
+        cosmic_btn_calc: "Visa mina placeringar", combo_badge: "Astrologi-avkodare", combo_title: "Utforska valfri 'Planet i Tecken'-placering",
+        combo_desc: "Välj valfri planet och stjärntecken nedan för att se vad energin betyder!",
+        combo_planet_label: "1. Välj Planet / Punkt", combo_sign_label: "2. Välj Stjärntecken",
+        num_badge: "Pythagoreisk Numerologi", num_title: "Ditt Livsvägstal, Födelsedagstal & Personliga År",
+        num_desc: "Inom numerologi reduceras ditt födelsedatum till ett kärntal (eller Mästartal: 11, 22, 33).",
+        num_btn_calc: "Räkna ut mina tal", num_guide_title: "Livsvägstal (1–9 & Mästartal 11, 22, 33)",
+        num_guide_sub: "Grundarketypena inom numerologi.", angel_title: "Änglanummer & Synkroniciteter",
+        angel_sub: "Upprepande sifferkombinationer du ser på klockan, kvitton och registreringsskyltar.",
+        planet_in_label: "i", ruler_label: "Styrande planet", shadow_label: "Skuggsida att se upp för",
+        lifepath_label: "Livsvägstal", birthday_num_label: "Födelsedagstal", personal_year_label: "Personligt år",
+        crystals_title: "Kristalluppslagsverk & Skötsel", crystals_sub: "Utforska 44 kristaller, deras egenskaper, vattensäkerhet, rening och uppladdning.",
+        crystal_search_ph: "Sök kristall eller egenskap (t.ex. Ametist, Moldavit, sömn, kärlek, skydd)...",
+        water_safe_yes: "Tål kort sköljning i vatten", water_safe_no: "Tål EJ vatten",
+        crystal_props_label: "Egenskaper & Energi", crystal_cleanse_label: "Rening", crystal_charge_label: "Uppladdning",
+        crystal_empty_title: "Inga kristaller matchade dina filter", crystal_empty_desc: "Prova att återställa färg- eller kategorifiltret ovan.",
+        spells_title: "Spells & Vardagsmagi", spells_sub: "Praktiska spell jars, folkmagi och ritualer för skydd, överflöd, självkärlek och rening.",
+        spell_search_ph: "Sök spell eller ingrediens (t.ex. Money jar, skydd, kanel, lagerblad)...",
+        spell_need_label: "Du behöver", spell_steps_label: "Steg-för-steg-ritual",
+        spell_empty_title: "Inga spells matchade din sökning", spell_empty_desc: "Prova att söka på t.ex. 'jar', 'kanel', 'salt' eller klicka på 'Alla'.",
+        deities_title: "Gudomar & Pantheons",
+        deities_sub: "Historiskt förankrade guider till 15 gudomar inom grekisk, nordisk, keltisk, egyptisk och mesopotamisk tradition.",
+        deity_search_ph: "Sök gudom, domän eller symbol (t.ex. Hekate, Persefone, Freja, Brigid, Loke)...",
+        deity_open_btn: "Öppna full guide", deity_hide_btn: "Dölj guide", deity_domains_label: "Domäner",
+        deity_history_label: "Historisk bakgrund & källor", deity_epithets_label: "Aspekter & Epitet (Heliga titlar)",
+        deity_start_label: "Så börjar du hedra", deity_candles_label: "Ljus & Färger", deity_crystals_label: "Kristaller",
+        deity_herbs_label: "Örter & Rökelse", deity_offerings_label: "Traditionella offergåvor", deity_prayer_label: "Altarbön / Åkallan",
+        deity_empty_title: "Ingen gudom matchade din sökning", deity_empty_desc: "Prova att söka på t.ex. 'Hekate', 'Persefone', 'Freja', 'Brigid', 'Loke' eller välj 'Alla'.",
+        modal_del_title: "Radera inlägg?", modal_del_desc: "Är du säker på att du vill ta bort detta dagboksinlägg? Det går inte att ångra.",
+        btn_cancel: "Avbryt", btn_delete: "Radera",
+        toast_saved: "Sparat i dagboken!", toast_deleted: "Inlägget raderades.", toast_card_drawn: "Kort draget!", toast_cards_drawn: "3 unika kort dragna!",
+        toast_select_birthdate: "Välj ditt födelsedatum först.", toast_no_backup: "Det finns inga sparade inlägg att ladda ner ännu.",
+        toast_backup_dl: "Säkerhetskopia nedladdad!", toast_backup_err: "Kunde inte läsa backup-filen."
+    },
+    es: {
+        nav_today: "Tirada", nav_history: "Diario", nav_moon: "Luna", nav_cosmic: "Zodiaco",
+        nav_crystals: "Cristales", nav_spells: "Hechizos", nav_deities: "Deidades", nav_sync: "Respaldo",
+        date_label: "Fecha", reading_intro: "Elige una tirada, registra cartas o deja que el mazo digital baraje por ti y anota primero tu intuición.",
+        choose_spread: "Elegir Tirada", spread_single_title: "Carta del Día", spread_single_sub: "1 carta • Energía diaria",
+        spread_timeline_title: "Pasado • Presente • Futuro", spread_timeline_sub: "3 cartas • Línea de tiempo",
+        spread_crossroads_title: "La Encrucijada", spread_crossroads_sub: "3 cartas • Decisiones y clave",
+        heading_single: "¿Qué carta sacaste hoy?", heading_three: "Elige tus tres cartas",
+        slot_single_label: "Carta del Día", slot_single_sub: "Energía y guía del día", slot_past_label: "1. Pasado", slot_past_sub: "Lo que traes contigo",
+        slot_present_label: "2. Presente", slot_present_sub: "Energía del momento", slot_future_label: "3. Futuro", slot_future_sub: "Hacia dónde va el camino",
+        slot_behind_label: "1. Camino Atrás", slot_behind_sub: "Lo que dejas atrás", slot_now_label: "2. Encrucijada Actual", slot_now_sub: "Tu elección y verdad presente",
+        slot_key_label: "3. Llave Adelante", slot_key_sub: "Guía hacia la siguiente puerta", mode_manual: "Elegir Manual", mode_auto: "Tirada Auto",
+        digital_deck_title: "Mazo Digital (78 Cartas)", digital_deck_sub: "Concéntrate en tu pregunta y toca para barajar.",
+        btn_shuffle_one: "Barajar y Sacar Carta", btn_shuffle_three: "Barajar y Sacar 3 Cartas", btn_draw_random: "Sacar carta al azar",
+        btn_redraw_card: "Volver a sacar", no_card_yet: "Aún no se ha sacado carta", search_card_ph: "Buscar carta...", select_card_opt: "Seleccionar carta",
+        upright_label: "Derecha", reversed_label: "Invertida", keywords_label: "Palabras clave",
+        add_clarifier: "Añadir carta aclaratoria", clarifier_word: "Aclaratoria", remove_word: "Quitar",
+        step2_title: "Tu Lectura Intuitiva", step2_hint: "Anota tu intuición antes de desbloquear el significado.", step2_ph: "Escribe aquí...",
+        step3_title: "Significado Tradicional", step3_locked_hint: "Escribe tu interpretación en el Paso 2 primero.", btn_reveal: "Revelar Significados",
+        reflection_label: "Reflexión (Opcional)", reflection_ph: "¿Coincidió tu intuición?", btn_save: "Guardar en Diario",
+        history_title: "Tus Lecturas Guardadas", history_sub: "Explora tus tiradas anteriores.", filter_all: "Todas",
+        empty_journal_title: "Tu diario está vacío", empty_journal_desc: "Saca una carta y guarda tu primera lectura.",
+        empty_filter_title: "Sin entradas en esta categoría", empty_filter_desc: "Selecciona 'Todas'.",
+        moon_title: "Calendario Lunar y Rituales", moon_sub: "Sigue el ciclo lunar en tiempo real.",
+        hemi_north: "Hemisferio Norte", hemi_south: "Hemisferio Sur", moon_upcoming_title: "Próximos Días Lunares",
+        moon_rituals_title: "Rituales Lunares", moon_rituals_sub: "Rituales sencillos para cada fase.",
+        illuminated_word: "iluminada", next_full_moon: "Próxima Luna Llena", next_dark_moon: "Próxima Luna Oscura", next_new_moon: "Próxima Luna Nueva",
+        tonight_label: "¡Esta noche!", in_days_prefix: "En", days_word: "días",
+        phase_dark: "Luna Oscura", phase_new: "Luna Nueva", phase_wax_cres: "Luna Creciente", phase_first_q: "Cuarto Creciente",
+        phase_wax_gib: "Gibosa Creciente", phase_full: "Luna Llena", phase_wan_gib: "Gibosa Menguante", phase_last_q: "Cuarto Menguante", phase_wan_cres: "Luna Menguante",
+        cosmic_title: "Zodiaco, Posiciones y Numerología", cosmic_sub: "Calcula tus posiciones y números.",
+        cosmic_tab_chart: "Mis 6 Posiciones", cosmic_tab_signs: "12 Signos", cosmic_tab_num: "Numerología",
+        cosmic_calc_badge: "Calculadora Astral", cosmic_calc_title: "Calcula Sol, Luna, Ascendente y Planetas",
+        cosmic_calc_desc: "Ingresa fecha, hora y lugar de nacimiento.", cosmic_birthdate: "Fecha de Nacimiento",
+        cosmic_birthtime: "Hora de Nacimiento", cosmic_birthcity_search: "Buscar ciudad", cosmic_birthcity_ph: "Buscar ciudad...",
+        cosmic_birthcity_select: "Lugar de Nacimiento", custom_lat: "Latitud", custom_lon: "Longitud", custom_tz: "UTC",
+        cosmic_btn_calc: "Revelar Posiciones", combo_badge: "Decodificador", combo_title: "Planeta en Signo", combo_desc: "Elige planeta y signo.",
+        combo_planet_label: "1. Planeta", combo_sign_label: "2. Signo", num_badge: "Numerología", num_title: "Tus Números",
+        num_desc: "Cálculo pitagórico de fecha de nacimiento.", num_btn_calc: "Calcular", num_guide_title: "Caminos de Vida",
+        num_guide_sub: "Arquetipos numéricos.", angel_title: "Números Angelicales", angel_sub: "Secuencias repetitivas.",
+        planet_in_label: "en", ruler_label: "Regente", shadow_label: "Sombra", lifepath_label: "Camino de Vida",
+        birthday_num_label: "Cumpleaños", personal_year_label: "Año Personal",
+        crystals_title: "Cristales y Cuidado", crystals_sub: "Propiedades, agua, limpieza y carga.", crystal_search_ph: "Buscar cristal...",
+        water_safe_yes: "Agua breve OK", water_safe_no: "NO mojar", crystal_props_label: "Propiedades", crystal_cleanse_label: "Limpieza",
+        crystal_charge_label: "Carga", crystal_empty_title: "Sin resultados", crystal_empty_desc: "Cambia los filtros.",
+        spells_title: "Hechizos y Rituales", spells_sub: "Rituales cotidianos de protección, abundancia y calma.", spell_search_ph: "Buscar hechizo...",
+        spell_need_label: "Ingredientes", spell_steps_label: "Pasos", spell_empty_title: "Sin resultados", spell_empty_desc: "Prueba otra palabra.",
+        deities_title: "Deidades y Panteones", deities_sub: "Guías de deidades de distintas tradiciones.", deity_search_ph: "Buscar deidad...",
+        deity_open_btn: "Abrir guía", deity_hide_btn: "Ocultar guía", deity_domains_label: "Dominios", deity_history_label: "Historia",
+        deity_epithets_label: "Epítetos", deity_start_label: "Cómo empezar", deity_candles_label: "Velas", deity_crystals_label: "Cristales",
+        deity_herbs_label: "Hierbas", deity_offerings_label: "Ofrendas", deity_prayer_label: "Oración",
+        deity_empty_title: "Sin resultados", deity_empty_desc: "Prueba otra búsqueda.",
+        modal_del_title: "¿Eliminar entrada?", modal_del_desc: "¿Seguro que deseas eliminar esta entrada?", btn_cancel: "Cancelar", btn_delete: "Eliminar",
+        toast_saved: "¡Guardado!", toast_deleted: "Eliminado.", toast_card_drawn: "¡Carta sacada!", toast_cards_drawn: "¡3 cartas sacadas!",
+        toast_select_birthdate: "Selecciona tu fecha de nacimiento.", toast_no_backup: "No hay entradas para exportar.",
+        toast_backup_dl: "¡Backup descargado!", toast_backup_err: "Error al leer el archivo."
+    },
+    fr: {
+        nav_today: "Tirage", nav_history: "Journal", nav_moon: "Lune", nav_cosmic: "Zodiaque",
+        nav_crystals: "Cristaux", nav_spells: "Sorts", nav_deities: "Divinités", nav_sync: "Sauvegarde",
+        date_label: "Date", reading_intro: "Choisissez un tirage, notez vos cartes ou tirez automatiquement et écrivez votre intuition.",
+        choose_spread: "Choisir un Tirage", spread_single_title: "Carte du Jour", spread_single_sub: "1 carte • Énergie du jour",
+        spread_timeline_title: "Passé • Présent • Futur", spread_timeline_sub: "3 cartes • Chronologie",
+        spread_crossroads_title: "La Croisée", spread_crossroads_sub: "3 cartes • Choix et clé",
+        heading_single: "Quelle carte avez-vous tirée ?", heading_three: "Choisissez vos trois cartes",
+        slot_single_label: "Carte du Jour", slot_single_sub: "Énergie du jour", slot_past_label: "1. Passé", slot_past_sub: "Ce que vous portez",
+        slot_present_label: "2. Présent", slot_present_sub: "Moment présent", slot_future_label: "3. Futur", slot_future_sub: "Direction",
+        slot_behind_label: "1. Derrière", slot_behind_sub: "À libérer", slot_now_label: "2. Croisée", slot_now_sub: "Votre choix",
+        slot_key_label: "3. Clé", slot_key_sub: "Suite du chemin", mode_manual: "Manuel", mode_auto: "Auto",
+        digital_deck_title: "Jeu Numérique (78 Cartes)", digital_deck_sub: "Concentrez-vous et tirez vos cartes.",
+        btn_shuffle_one: "Mélanger & Tirer", btn_shuffle_three: "Mélanger & Tirer 3 Cartes", btn_draw_random: "Tirer au hasard",
+        btn_redraw_card: "Retirer", no_card_yet: "Aucune carte", search_card_ph: "Rechercher...", select_card_opt: "Choisir",
+        upright_label: "Endroit", reversed_label: "Renversée", keywords_label: "Mots-clés",
+        add_clarifier: "Ajouter clarificatrice", clarifier_word: "Clarification", remove_word: "Supprimer",
+        step2_title: "Lecture Intuitive", step2_hint: "Notez votre intuition avant de révéler.", step2_ph: "Écrivez ici...",
+        step3_title: "Sens Traditionnel", step3_locked_hint: "Écrivez à l'étape 2 d'abord.", btn_reveal: "Révéler",
+        reflection_label: "Réflexion", reflection_ph: "Votre ressenti...", btn_save: "Enregistrer",
+        history_title: "Journal", history_sub: "Vos tirages enregistrés.", filter_all: "Tous",
+        empty_journal_title: "Journal vide", empty_journal_desc: "Faites un tirage pour commencer.",
+        empty_filter_title: "Aucun tirage ici", empty_filter_desc: "Choisissez 'Tous'.",
+        moon_title: "Lune & Rituels", moon_sub: "Cycle lunaire en temps réel.",
+        hemi_north: "Hémisphère Nord", hemi_south: "Hémisphère Sud", moon_upcoming_title: "Prochaines Phases",
+        moon_rituals_title: "Rituels Lunaires", moon_rituals_sub: "Rituels simples.",
+        illuminated_word: "éclairée", next_full_moon: "Pleine Lune", next_dark_moon: "Lune Noire", next_new_moon: "Nouvelle Lune",
+        tonight_label: "Ce soir !", in_days_prefix: "Dans", days_word: "jours",
+        phase_dark: "Lune Noire", phase_new: "Nouvelle Lune", phase_wax_cres: "Premier Croissant", phase_first_q: "Premier Quartier",
+        phase_wax_gib: "Gibbeuse Croissante", phase_full: "Pleine Lune", phase_wan_gib: "Gibbeuse Décroissante", phase_last_q: "Dernier Quartier", phase_wan_cres: "Dernier Croissant",
+        cosmic_title: "Zodiaque & Numérologie", cosmic_sub: "Placements et chiffres.",
+        cosmic_tab_chart: "Mes 6 Placements", cosmic_tab_signs: "12 Signes", cosmic_tab_num: "Numérologie",
+        cosmic_calc_badge: "Calculateur Astral", cosmic_calc_title: "Soleil, Lune, Ascendant & Planètes",
+        cosmic_calc_desc: "Date, heure et lieu de naissance.", cosmic_birthdate: "Date de naissance",
+        cosmic_birthtime: "Heure de naissance", cosmic_birthcity_search: "Chercher ville", cosmic_birthcity_ph: "Ville...",
+        cosmic_birthcity_select: "Lieu de naissance", custom_lat: "Latitude", custom_lon: "Longitude", custom_tz: "UTC",
+        cosmic_btn_calc: "Calculer", combo_badge: "Décodeur", combo_title: "Planète en Signe", combo_desc: "Choisissez planète et signe.",
+        combo_planet_label: "1. Planète", combo_sign_label: "2. Signe", num_badge: "Numérologie", num_title: "Vos Nombres",
+        num_desc: "Calcul basé sur votre date.", num_btn_calc: "Calculer", num_guide_title: "Chemins de Vie",
+        num_guide_sub: "Archétypes.", angel_title: "Nombres Angéliques", angel_sub: "Synchronicités.",
+        planet_in_label: "en", ruler_label: "Maître", shadow_label: "Ombre", lifepath_label: "Chemin de Vie",
+        birthday_num_label: "Anniversaire", personal_year_label: "Année Personnelle",
+        crystals_title: "Cristaux & Entretien", crystals_sub: "Propriétés, eau, purification et charge.", crystal_search_ph: "Rechercher...",
+        water_safe_yes: "Eau brève OK", water_safe_no: "Pas d'eau", crystal_props_label: "Propriétés", crystal_cleanse_label: "Purification",
+        crystal_charge_label: "Recharge", crystal_empty_title: "Aucun résultat", crystal_empty_desc: "Changez les filtres.",
+        spells_title: "Sorts & Rituels", spells_sub: "Rituels pratiques du quotidien.", spell_search_ph: "Rechercher...",
+        spell_need_label: "Ingrédients", spell_steps_label: "Étapes", spell_empty_title: "Aucun résultat", spell_empty_desc: "Essayez un autre mot.",
+        deities_title: "Divinités & Panthéons", deities_sub: "Guides des traditions antiques.", deity_search_ph: "Rechercher...",
+        deity_open_btn: "Ouvrir", deity_hide_btn: "Masquer", deity_domains_label: "Domaines", deity_history_label: "Histoire",
+        deity_epithets_label: "Épithètes", deity_start_label: "Commencer avec", deity_candles_label: "Bougies", deity_crystals_label: "Cristaux",
+        deity_herbs_label: "Herbes", deity_offerings_label: "Offrandes", deity_prayer_label: "Prière",
+        deity_empty_title: "Aucun résultat", deity_empty_desc: "Essayez une autre recherche.",
+        modal_del_title: "Supprimer ?", modal_del_desc: "Supprimer cette entrée ?", btn_cancel: "Annuler", btn_delete: "Supprimer",
+        toast_saved: "Enregistré !", toast_deleted: "Supprimé.", toast_card_drawn: "Carte tirée !", toast_cards_drawn: "3 cartes tirées !",
+        toast_select_birthdate: "Choisissez une date de naissance.", toast_no_backup: "Aucune entrée à exporter.",
+        toast_backup_dl: "Sauvegarde téléchargée !", toast_backup_err: "Erreur de lecture."
+    },
+    de: {
+        nav_today: "Legung", nav_history: "Tagebuch", nav_moon: "Mond", nav_cosmic: "Astro & Zahlen",
+        nav_crystals: "Kristalle", nav_spells: "Zauber", nav_deities: "Gottheiten", nav_sync: "Backup",
+        date_label: "Datum", reading_intro: "Wähle eine Legung, trage Karten ein oder ziehe automatisch und notiere deine Intuition.",
+        choose_spread: "Legung wählen", spread_single_title: "Tageskarte", spread_single_sub: "1 Karte • Tagesenergie",
+        spread_timeline_title: "Vergangenheit • Gegenwart • Zukunft", spread_timeline_sub: "3 Karten • Zeitlinie",
+        spread_crossroads_title: "Die Kreuzung", spread_crossroads_sub: "3 Karten • Wege",
+        heading_single: "Welche Karte hast du gezogen?", heading_three: "Wähle drei Karten",
+        slot_single_label: "Tageskarte", slot_single_sub: "Tagesenergie", slot_past_label: "1. Vergangenheit", slot_past_sub: "Bisheriges",
+        slot_present_label: "2. Gegenwart", slot_present_sub: "Jetzt", slot_future_label: "3. Zukunft", slot_future_sub: "Ausblick",
+        slot_behind_label: "1. Dahinter", slot_behind_sub: "Loslassen", slot_now_label: "2. Kreuzung", slot_now_sub: "Wahl",
+        slot_key_label: "3. Schlüssel", slot_key_sub: "Nächster Schritt", mode_manual: "Manuell", mode_auto: "Auto",
+        digital_deck_title: "Digitales Deck (78 Karten)", digital_deck_sub: "Konzentriere dich und ziehe.",
+        btn_shuffle_one: "Mischen & Ziehen", btn_shuffle_three: "Mischen & 3 Ziehen", btn_draw_random: "Zufallskarte",
+        btn_redraw_card: "Neu ziehen", no_card_yet: "Keine Karte", search_card_ph: "Suchen...", select_card_opt: "Wählen",
+        upright_label: "Aufrecht", reversed_label: "Umgekehrt", keywords_label: "Schlüsselwörter",
+        add_clarifier: "Klärungskarte", clarifier_word: "Klärung", remove_word: "Entfernen",
+        step2_title: "Intuitive Deutung", step2_hint: "Notiere zuerst dein Bauchgefühl.", step2_ph: "Hier schreiben...",
+        step3_title: "Traditionelle Bedeutung", step3_locked_hint: "Zuerst Schritt 2 ausfüllen.", btn_reveal: "Enthüllen",
+        reflection_label: "Reflexion", reflection_ph: "Deine Gedanken...", btn_save: "Speichern",
+        history_title: "Tagebuch", history_sub: "Gespeicherte Legungen.", filter_all: "Alle",
+        empty_journal_title: "Tagebuch ist leer", empty_journal_desc: "Starte eine Legung.",
+        empty_filter_title: "Keine Einträge", empty_filter_desc: "Wähle 'Alle'.",
+        moon_title: "Mond & Rituale", moon_sub: "Mondphasen in Echtzeit.",
+        hemi_north: "Nordhalbkugel", hemi_south: "Südhalbkugel", moon_upcoming_title: "Kommende Mondphasen",
+        moon_rituals_title: "Mondrituale", moon_rituals_sub: "Einfache Rituale.",
+        illuminated_word: "beleuchtet", next_full_moon: "Vollmond", next_dark_moon: "Schwarzmond", next_new_moon: "Neumond",
+        tonight_label: "Heute Nacht!", in_days_prefix: "In", days_word: "Tagen",
+        phase_dark: "Schwarzmond", phase_new: "Neumond", phase_wax_cres: "Zunehmende Sichel", phase_first_q: "Erstes Viertel",
+        phase_wax_gib: "Zunehmender Mond", phase_full: "Vollmond", phase_wan_gib: "Abnehmender Mond", phase_last_q: "Letztes Viertel", phase_wan_cres: "Abnehmende Sichel",
+        cosmic_title: "Astrologie & Numerologie", cosmic_sub: "Platzierungen und Zahlen.",
+        cosmic_tab_chart: "Meine Big 6", cosmic_tab_signs: "12 Zeichen", cosmic_tab_num: "Numerologie",
+        cosmic_calc_badge: "Horoskop-Rechner", cosmic_calc_title: "Sonne, Mond, Aszendent & Planeten",
+        cosmic_calc_desc: "Datum, Uhrzeit und Geburtsort eingeben.", cosmic_birthdate: "Geburtsdatum",
+        cosmic_birthtime: "Geburtszeit", cosmic_birthcity_search: "Ort suchen", cosmic_birthcity_ph: "Ort...",
+        cosmic_birthcity_select: "Geburtsort", custom_lat: "Breitengrad", custom_lon: "Längengrad", custom_tz: "UTC",
+        cosmic_btn_calc: "Berechnen", combo_badge: "Decoder", combo_title: "Planet im Zeichen", combo_desc: "Wähle Planet und Zeichen.",
+        combo_planet_label: "1. Planet", combo_sign_label: "2. Zeichen", num_badge: "Numerologie", num_title: "Deine Zahlen",
+        num_desc: "Basierend auf deinem Geburtsdatum.", num_btn_calc: "Berechnen", num_guide_title: "Lebenszahlen",
+        num_guide_sub: "Archetypen.", angel_title: "Engelszahlen", angel_sub: "Zahlenfolgen.",
+        planet_in_label: "in", ruler_label: "Herrscher", shadow_label: "Schatten", lifepath_label: "Lebenszahl",
+        birthday_num_label: "Geburtstag", personal_year_label: "Persönliches Jahr",
+        crystals_title: "Kristalle & Pflege", crystals_sub: "Eigenschaften, Wasser, Reinigung & Aufladen.", crystal_search_ph: "Suchen...",
+        water_safe_yes: "Kurz wasserfest", water_safe_no: "Kein Wasser", crystal_props_label: "Eigenschaften", crystal_cleanse_label: "Reinigung",
+        crystal_charge_label: "Aufladen", crystal_empty_title: "Keine Treffer", crystal_empty_desc: "Filter ändern.",
+        spells_title: "Zauber & Rituale", spells_sub: "Rituale für den Alltag.", spell_search_ph: "Suchen...",
+        spell_need_label: "Zutaten", spell_steps_label: "Schritte", spell_empty_title: "Keine Treffer", spell_empty_desc: "Anderes Wort testen.",
+        deities_title: "Gottheiten & Pantheons", deities_sub: "Guides zu Gottheiten.", deity_search_ph: "Suchen...",
+        deity_open_btn: "Guide öffnen", deity_hide_btn: "Schließen", deity_domains_label: "Domänen", deity_history_label: "Hintergrund",
+        deity_epithets_label: "Epitheta", deity_start_label: "Einstieg bei", deity_candles_label: "Kerzen", deity_crystals_label: "Kristalle",
+        deity_herbs_label: "Kräuter", deity_offerings_label: "Opfergaben", deity_prayer_label: "Gebet",
+        deity_empty_title: "Keine Treffer", deity_empty_desc: "Filter anpassen.",
+        modal_del_title: "Eintrag löschen?", modal_del_desc: "Wirklich löschen?", btn_cancel: "Abbrechen", btn_delete: "Löschen",
+        toast_saved: "Gespeichert!", toast_deleted: "Gelöscht.", toast_card_drawn: "Karte gezogen!", toast_cards_drawn: "3 Karten gezogen!",
+        toast_select_birthdate: "Bitte Geburtsdatum wählen.", toast_no_backup: "Keine Einträge vorhanden.",
+        toast_backup_dl: "Backup geladen!", toast_backup_err: "Lesefehler."
+    },
+    pt: {
+        nav_today: "Tiragem", nav_history: "Diário", nav_moon: "Lua", nav_cosmic: "Zodíaco",
+        nav_crystals: "Cristais", nav_spells: "Feitiços", nav_deities: "Divindades", nav_sync: "Backup",
+        date_label: "Data", reading_intro: "Escolha uma tiragem, registre suas cartas físicas ou tire digitalmente e anote sua intuição primeiro.",
+        choose_spread: "Escolher Tiragem", spread_single_title: "Carta do Dia", spread_single_sub: "1 carta • Energia diária",
+        spread_timeline_title: "Passado • Presente • Futuro", spread_timeline_sub: "3 cartas • Linha do tempo",
+        spread_crossroads_title: "A Encruzilhada", spread_crossroads_sub: "3 cartas • Escolhas",
+        heading_single: "Qual carta você tirou hoje?", heading_three: "Escolha três cartas",
+        slot_single_label: "Carta do Dia", slot_single_sub: "Energia do dia", slot_past_label: "1. Passado", slot_past_sub: "O que você traz",
+        slot_present_label: "2. Presente", slot_present_sub: "Momento atual", slot_future_label: "3. Futuro", slot_future_sub: "Direção",
+        slot_behind_label: "1. Atrás", slot_behind_sub: "Deixar para trás", slot_now_label: "2. Encruzilhada", slot_now_sub: "Escolha",
+        slot_key_label: "3. Chave", slot_key_sub: "Próximo passo", mode_manual: "Manual", mode_auto: "Auto",
+        digital_deck_title: "Baralho Digital (78 Cartas)", digital_deck_sub: "Concentre-se e tire suas cartas.",
+        btn_shuffle_one: "Embaralhar & Tirar", btn_shuffle_three: "Embaralhar & Tirar 3", btn_draw_random: "Carta aleatória",
+        btn_redraw_card: "Tirar novamente", no_card_yet: "Nenhuma carta", search_card_ph: "Buscar...", select_card_opt: "Selecionar",
+        upright_label: "Normal", reversed_label: "Invertida", keywords_label: "Palavras-chave",
+        add_clarifier: "Clarificação", clarifier_word: "Clarificação", remove_word: "Remover",
+        step2_title: "Leitura Intuitiva", step2_hint: "Anote sua intuição antes de revelar.", step2_ph: "Escreva aqui...",
+        step3_title: "Significado Tradicional", step3_locked_hint: "Preencha o Passo 2 primeiro.", btn_reveal: "Revelar",
+        reflection_label: "Reflexão", reflection_ph: "Sua reflexão...", btn_save: "Salvar",
+        history_title: "Diário", history_sub: "Tiragens salvas.", filter_all: "Todas",
+        empty_journal_title: "Diário vazio", empty_journal_desc: "Faça uma tiragem para começar.",
+        empty_filter_title: "Nenhuma entrada", empty_filter_desc: "Selecione 'Todas'.",
+        moon_title: "Lua & Rituais", moon_sub: "Ciclo lunar em tempo real.",
+        hemi_north: "Hemisfério Norte", hemi_south: "Hemisfério Sul", moon_upcoming_title: "Próximas Fases",
+        moon_rituals_title: "Rituais Lunares", moon_rituals_sub: "Rituais simples.",
+        illuminated_word: "iluminada", next_full_moon: "Lua Cheia", next_dark_moon: "Lua Negra", next_new_moon: "Lua Nova",
+        tonight_label: "Hoje à noite!", in_days_prefix: "Em", days_word: "dias",
+        phase_dark: "Lua Negra", phase_new: "Lua Nova", phase_wax_cres: "Lua Crescente", phase_first_q: "Quarto Crescente",
+        phase_wax_gib: "Gibosa Crescente", phase_full: "Lua Cheia", phase_wan_gib: "Gibosa Minguante", phase_last_q: "Quarto Minguante", phase_wan_cres: "Lua Minguante",
+        cosmic_title: "Zodíaco & Numerologia", cosmic_sub: "Posições e números.",
+        cosmic_tab_chart: "Minhas 6 Posições", cosmic_tab_signs: "12 Signos", cosmic_tab_num: "Numerologia",
+        cosmic_calc_badge: "Calculadora Astral", cosmic_calc_title: "Sol, Lua, Ascendente & Planetas",
+        cosmic_calc_desc: "Data, hora e local de nascimento.", cosmic_birthdate: "Data de nascimento",
+        cosmic_birthtime: "Hora de nascimento", cosmic_birthcity_search: "Buscar cidade", cosmic_birthcity_ph: "Cidade...",
+        cosmic_birthcity_select: "Local de nascimento", custom_lat: "Latitude", custom_lon: "Longitude", custom_tz: "UTC",
+        cosmic_btn_calc: "Calcular", combo_badge: "Decodificador", combo_title: "Planeta em Signo", combo_desc: "Escolha planeta e signo.",
+        combo_planet_label: "1. Planeta", combo_sign_label: "2. Signo", num_badge: "Numerologia", num_title: "Seus Números",
+        num_desc: "Baseado na sua data.", num_btn_calc: "Calcular", num_guide_title: "Caminhos de Vida",
+        num_guide_sub: "Arquétipos.", angel_title: "Números dos Anjos", angel_sub: "Sincronicidades.",
+        planet_in_label: "em", ruler_label: "Regente", shadow_label: "Sombra", lifepath_label: "Caminho de Vida",
+        birthday_num_label: "Aniversário", personal_year_label: "Ano Pessoal",
+        crystals_title: "Cristais & Cuidados", crystals_sub: "Propriedades, água, limpeza e carga.", crystal_search_ph: "Buscar...",
+        water_safe_yes: "Água breve OK", water_safe_no: "Não molhar", crystal_props_label: "Propriedades", crystal_cleanse_label: "Limpeza",
+        crystal_charge_label: "Energização", crystal_empty_title: "Sem resultados", crystal_empty_desc: "Altere os filtros.",
+        spells_title: "Feitiços & Rituais", spells_sub: "Rituais do dia a dia.", spell_search_ph: "Buscar...",
+        spell_need_label: "Ingredientes", spell_steps_label: "Passos", spell_empty_title: "Sem resultados", spell_empty_desc: "Tente outra palavra.",
+        deities_title: "Divindades & Panteões", deities_sub: "Guias históricos.", deity_search_ph: "Buscar...",
+        deity_open_btn: "Abrir guia", deity_hide_btn: "Fechar", deity_domains_label: "Domínios", deity_history_label: "História",
+        deity_epithets_label: "Epítetos", deity_start_label: "Como honrar", deity_candles_label: "Velas", deity_crystals_label: "Cristais",
+        deity_herbs_label: "Ervas", deity_offerings_label: "Oferendas", deity_prayer_label: "Oração",
+        deity_empty_title: "Sem resultados", deity_empty_desc: "Tente outra busca.",
+        modal_del_title: "Excluir?", modal_del_desc: "Deseja excluir esta entrada?", btn_cancel: "Cancelar", btn_delete: "Excluir",
+        toast_saved: "Salvo!", toast_deleted: "Excluído.", toast_card_drawn: "Carta tirada!", toast_cards_drawn: "3 cartas tiradas!",
+        toast_select_birthdate: "Selecione sua data de nascimento.", toast_no_backup: "Nenhuma entrada para exportar.",
+        toast_backup_dl: "Backup baixado!", toast_backup_err: "Erro ao ler arquivo."
+    }
+};
+
+function t(key) {
+    const dict = I18N[currentLang] || I18N.en;
+    return dict[key] || I18N.en[key] || key;
+}
+
+// ==========================================
+// 2. COMPLETE 78-CARD TAROT DECK
+// ==========================================
+const TAROT_DECK = [
+    { id: "maj-0", name: "0. The Fool", nameSv: "0. Narren", arcana: "Major Arcana", arcanaSv: "Stora Arkanan", symbol: "0", keywords: "New beginnings, spontaneity, leap of faith, adventure", keywordsSv: "Nystart, spontanitet, tillit, äventyr", upright: "A brand new chapter begins. Take a leap of faith into the unknown with an open heart and curiosity.", uprightSv: "Ett helt nytt kapitel börjar. Ta steget ut i det okända med öppet hjärta och nyfikenhet.", reversed: "Recklessness or hesitating before a necessary leap.", reversedSv: "Vårdslöshet eller tvekan inför ett nödvändigt steg." },
+    { id: "maj-1", name: "I. The Magician", nameSv: "I. Magikern", arcana: "Major Arcana", arcanaSv: "Stora Arkanan", symbol: "I", keywords: "Manifestation, willpower, skill, focus", keywordsSv: "Manifestation, viljekraft, skicklighet, fokus", upright: "You possess all the tools needed to turn vision into reality. Channel your focus and act.", uprightSv: "Du har alla verktyg som krävs för att förvandla vision till verklighet. Rikta ditt fokus och agera.", reversed: "Scattered energy, self-doubt, or manipulation.", reversedSv: "Splittrad energi, självtvivel eller manipulation." },
+    { id: "maj-2", name: "II. The High Priestess", nameSv: "II. Översteprästinnan", arcana: "Major Arcana", arcanaSv: "Stora Arkanan", symbol: "II", keywords: "Intuition, inner wisdom, mystery, stillness", keywordsSv: "Intuition, inre visdom, mystik, stillhet", upright: "Look inward. Trust your intuition, dreams, and quiet reflection.", uprightSv: "Vänd blicken inåt. Lita på din intuition, dina drömmar och stilla reflektion.", reversed: "Ignoring intuition or secrets surfacing.", reversedSv: "Att ignorera sin intuition eller hemligheter som kommer upp." },
+    { id: "maj-3", name: "III. The Empress", nameSv: "III. Kejsarinnan", arcana: "Major Arcana", arcanaSv: "Stora Arkanan", symbol: "III", keywords: "Creativity, abundance, nurturing, nature", keywordsSv: "Kreativitet, överflöd, omsorg, natur", upright: "A season of blooming creativity, warmth, and abundance.", uprightSv: "En tid av blomstrande kreativitet, värme och överflöd.", reversed: "Creative block or neglecting yourself.", reversedSv: "Kreativ blockering eller att glömma sig själv." },
+    { id: "maj-4", name: "IV. The Emperor", nameSv: "IV. Kejsaren", arcana: "Major Arcana", arcanaSv: "Stora Arkanan", symbol: "IV", keywords: "Structure, leadership, stability, boundaries", keywordsSv: "Struktur, ledarskap, stabilitet, gränser", upright: "Establish order, structure, and clear boundaries.", uprightSv: "Skapa ordning, struktur och tydliga gränser.", reversed: "Rigidity, stubbornness, or control struggles.", reversedSv: "Stelbenthet, envishet eller kontrollbehov." },
+    { id: "maj-5", name: "V. The Hierophant", nameSv: "V. Översteprästen", arcana: "Major Arcana", arcanaSv: "Stora Arkanan", symbol: "V", keywords: "Tradition, spiritual wisdom, mentorship, values", keywordsSv: "Tradition, andlig visdom, mentorskap, värderingar", upright: "Honor traditions, seek wisdom, and reflect on core values.", uprightSv: "Hedra traditioner, sök visdom och reflektera över dina kärnvärden.", reversed: "Questioning convention and forging your own path.", reversedSv: "Att bryta sig fri från normer och forma sin egen väg." },
+    { id: "maj-6", name: "VI. The Lovers", nameSv: "VI. De Älskande", arcana: "Major Arcana", arcanaSv: "Stora Arkanan", symbol: "VI", keywords: "Love, harmony, alignment, meaningful choices", keywordsSv: "Kärlek, harmoni, samklang, viktiga val", upright: "Deep connection, harmony, and a heartfelt choice.", uprightSv: "Djup samhörighet, harmoni och ett val med hjärtat.", reversed: "Disharmony, indecision, or inner conflict.", reversedSv: "Disharmoni eller obeslutsamhet." },
+    { id: "maj-7", name: "VII. The Chariot", nameSv: "VII. Vagnen", arcana: "Major Arcana", arcanaSv: "Stora Arkanan", symbol: "VII", keywords: "Willpower, momentum, victory, determination", keywordsSv: "Viljekraft, fart framåt, seger, målmedvetenhet", upright: "Focused willpower and determination bring victory.", uprightSv: "Fokuserad viljekraft och målmedvetenhet leder framåt.", reversed: "Losing direction or impatience.", reversedSv: "Tappad riktning eller otålighet." },
+    { id: "maj-8", name: "VIII. Strength", nameSv: "VIII. Styrkan", arcana: "Major Arcana", arcanaSv: "Stora Arkanan", symbol: "VIII", keywords: "Inner courage, patience, compassion, resilience", keywordsSv: "Inre mod, tålamod, medkänsla, uthållighet", upright: "Calm patience and compassion carry quiet strength.", uprightSv: "Lugnt tålamod och medkänsla ger verklig styrka.", reversed: "Self-doubt or emotional fatigue.", reversedSv: "Självtvivel eller trötthet." },
+    { id: "maj-9", name: "IX. The Hermit", nameSv: "IX. Eremiten", arcana: "Major Arcana", arcanaSv: "Stora Arkanan", symbol: "IX", keywords: "Introspection, solitude, inner lantern, wisdom", keywordsSv: "Inre reflektion, avskildhet, visdom", upright: "Step back, rest in solitude, and listen within.", uprightSv: "Ta ett steg tillbaka och sök svaren i stillhet.", reversed: "Isolation or avoiding self-reflection.", reversedSv: "Isolering eller att undvika eftertanke." },
+    { id: "maj-10", name: "X. Wheel of Fortune", nameSv: "X. Ödets Hjul", arcana: "Major Arcana", arcanaSv: "Stora Arkanan", symbol: "X", keywords: "Turning point, cycles, destiny, change", keywordsSv: "Vändpunkt, cykler, ödet, förändring", upright: "Cycles shift and synchronicity opens new doors.", uprightSv: "Hjulet vänder och nya möjligheter öppnas.", reversed: "Resistance to change or temporary setbacks.", reversedSv: "Motstånd mot förändring eller tillfällig tröghet." },
+    { id: "maj-11", name: "XI. Justice", nameSv: "XI. Rättvisan", arcana: "Major Arcana", arcanaSv: "Stora Arkanan", symbol: "XI", keywords: "Balance, truth, fairness, integrity", keywordsSv: "Balans, sanning, rättvisa, integritet", upright: "Truth comes to light and balance is restored.", uprightSv: "Sanningen kommer fram och balansen återställs.", reversed: "Unfairness or avoiding accountability.", reversedSv: "Orättvisa eller bristande balans." },
+    { id: "maj-12", name: "XII. The Hanged Man", nameSv: "XII. Den Hängde", arcana: "Major Arcana", arcanaSv: "Stora Arkanan", symbol: "XII", keywords: "New perspective, surrender, pause", keywordsSv: "Nytt perspektiv, kapitulation, paus", upright: "Pause and view the situation from a fresh angle.", uprightSv: "Stanna upp och se saken ur ett nytt perspektiv.", reversed: "Resisting a needed pause.", reversedSv: "Att kämpa mot en nödvändig paus." },
+    { id: "maj-13", name: "XIII. Death", nameSv: "XIII. Döden", arcana: "Major Arcana", arcanaSv: "Stora Arkanan", symbol: "XIII", keywords: "Endings, transformation, rebirth", keywordsSv: "Avslut, transformation, pånyttfödelse", upright: "An ending clears space for renewal and rebirth.", uprightSv: "Ett avslut skapar utrymme för nytt liv.", reversed: "Fear of letting go.", reversedSv: "Rädsla för att släppa taget." },
+    { id: "maj-14", name: "XIV. Temperance", nameSv: "XIV. Måttfullheten", arcana: "Major Arcana", arcanaSv: "Stora Arkanan", symbol: "XIV", keywords: "Harmony, alchemy, patience, moderation", keywordsSv: "Harmoni, alkemi, tålamod, balans", upright: "Balance, patience, and gentle healing flow.", uprightSv: "Balans, tålamod och mjuk läkning.", reversed: "Imbalance or extremes.", reversedSv: "Obalans eller ytterligheter." },
+    { id: "maj-15", name: "XV. The Devil", nameSv: "XV. Djävulen", arcana: "Major Arcana", arcanaSv: "Stora Arkanan", symbol: "XV", keywords: "Attachment, habits, shadow self", keywordsSv: "Bundenhet, vanor, skuggsidan", upright: "Notice what binds you and reclaim your freedom.", uprightSv: "Se vad som binder dig och återta friheten.", reversed: "Breaking free from limiting patterns.", reversedSv: "Att bryta sig fri från gamla mönster." },
+    { id: "maj-16", name: "XVI. The Tower", nameSv: "XVI. Tornet", arcana: "Major Arcana", arcanaSv: "Stora Arkanan", symbol: "XVI", keywords: "Sudden upheaval, awakening, breakthrough", keywordsSv: "Plötslig omvälvning, uppvaknande, genombrott", upright: "A sudden shift clears false ground for truth.", uprightSv: "En plötslig förändring röjer väg för sanningen.", reversed: "Avoiding needed change.", reversedSv: "Att hålla emot en nödvändig förändring." },
+    { id: "maj-17", name: "XVII. The Star", nameSv: "XVII. Stjärnan", arcana: "Major Arcana", arcanaSv: "Stora Arkanan", symbol: "XVII", keywords: "Hope, inspiration, healing, serenity", keywordsSv: "Hopp, inspiration, läkning, stillhet", upright: "Hope, calm renewal, and quiet inspiration.", uprightSv: "Hopp, lugn förnyelse och inspiration.", reversed: "Discouragement or low hope.", reversedSv: "Modlöshet eller trötthet." },
+    { id: "maj-18", name: "XVIII. The Moon", nameSv: "XVIII. Månen", arcana: "Major Arcana", arcanaSv: "Stora Arkanan", symbol: "XVIII", keywords: "Subconscious, dreams, intuition, mystery", keywordsSv: "Det undermedvetna, drömmar, intuition", upright: "Follow dreams and intuition through uncertainty.", uprightSv: "Följ drömmar och intuition i skymningen.", reversed: "Clarity emerging from fog.", reversedSv: "Klarhet som skingrar osäkerhet." },
+    { id: "maj-19", name: "XIX. The Sun", nameSv: "XIX. Solen", arcana: "Major Arcana", arcanaSv: "Stora Arkanan", symbol: "XIX", keywords: "Joy, success, warmth, vitality, clarity", keywordsSv: "Glädje, framgång, värme, livskraft", upright: "Joy, warmth, clarity, and bright momentum.", uprightSv: "Glädje, värme, klarhet och positiv kraft.", reversed: "Temporary cloudiness.", reversedSv: "Tillfällig trötthet eller moln." },
+    { id: "maj-20", name: "XX. Judgement", nameSv: "XX. Domen", arcana: "Major Arcana", arcanaSv: "Stora Arkanan", symbol: "XX", keywords: "Awakening, calling, absolution, rebirth", keywordsSv: "Uppvaknande, kallelse, förlåtelse", upright: "An inner calling and clear awakening.", uprightSv: "Ett inre uppvaknande och tydlig riktning.", reversed: "Self-criticism or lingering guilt.", reversedSv: "Självkritik eller skuldkänslor." },
+    { id: "maj-21", name: "XXI. The World", nameSv: "XXI. Världen", arcana: "Major Arcana", arcanaSv: "Stora Arkanan", symbol: "XXI", keywords: "Completion, wholeness, fulfillment", keywordsSv: "Fullbordan, helhet, måluppfyllelse", upright: "A cycle completes in harmony and wholeness.", uprightSv: "En livscykel avslutas i helhet och harmoni.", reversed: "Need for closure.", reversedSv: "Behov av att knyta ihop säcken." },
+    // CUPS
+    { id: "cup-1", name: "Ace of Cups", nameSv: "Bägarnas Ess", arcana: "Minor Arcana • Cups", arcanaSv: "Lilla Arkanan • Bägare", symbol: "A", keywords: "New love, emotional renewal, open heart", keywordsSv: "Ny kärlek, känslomässig förnyelse, öppet hjärta", upright: "An overflowing chalice of new emotions, love, or inspiration.", uprightSv: "En överflödande bägare av nya känslor, kärlek och inspiration.", reversed: "Blocked emotions or needing self-love first.", reversedSv: "Blockerade känslor eller behov av självkärlek." },
+    { id: "cup-2", name: "Two of Cups", nameSv: "Två i Bägare", arcana: "Minor Arcana • Cups", arcanaSv: "Lilla Arkanan • Bägare", symbol: "2", keywords: "Partnership, mutual respect, soul connection", keywordsSv: "Partnerskap, ömsesidig respekt, samhörighet", upright: "Harmony, mutual affection, and balanced partnership.", uprightSv: "Vacker harmoni, ömsesidig tillgivenhet och samhörighet.", reversed: "Miscommunication or emotional imbalance.", reversedSv: "Missförstånd eller känslomässig obalans." },
+    { id: "cup-3", name: "Three of Cups", nameSv: "Tre i Bägare", arcana: "Minor Arcana • Cups", arcanaSv: "Lilla Arkanan • Bägare", symbol: "3", keywords: "Friendship, celebration, community, joy", keywordsSv: "Vänskap, firande, gemenskap, glädje", upright: "Celebrate and gather with kindred spirits.", uprightSv: "Fira, umgås med vänner och glädjas åt gemenskap.", reversed: "Social burnout.", reversedSv: "Social utmattning." },
+    { id: "cup-4", name: "Four of Cups", nameSv: "Fyra i Bägare", arcana: "Minor Arcana • Cups", arcanaSv: "Lilla Arkanan • Bägare", symbol: "4", keywords: "Contemplation, apathy, overlooking a blessing", keywordsSv: "Eftertanke, apati, att missa en gåva", upright: "Lift your gaze so you do not miss a gift right in front of you.", uprightSv: "Lyft blicken så du inte missar en fin möjlighet framför dig.", reversed: "Renewed motivation.", reversedSv: "Förnyad motivation." },
+    { id: "cup-5", name: "Five of Cups", nameSv: "Fem i Bägare", arcana: "Minor Arcana • Cups", arcanaSv: "Lilla Arkanan • Bägare", symbol: "5", keywords: "Grief, focusing on what remains", keywordsSv: "Sorg, att se det som finns kvar", upright: "Honor your grief, then turn around—two full cups still stand.", uprightSv: "Tillåt dig att sörja, men vänd dig om – två fulla bägare står kvar.", reversed: "Acceptance and healing.", reversedSv: "Acceptans och läkning." },
+    { id: "cup-6", name: "Six of Cups", nameSv: "Sex i Bägare", arcana: "Minor Arcana • Cups", arcanaSv: "Lilla Arkanan • Bägare", symbol: "6", keywords: "Nostalgia, memories, kindness", keywordsSv: "Nostalgi, minnen, omtanke", upright: "Sweet nostalgia, fond memories, and gentle kindness.", uprightSv: "Varm nostalgi, fina minnen och vänlighet.", reversed: "Living in the past.", reversedSv: "Att leva kvar i det förflutna." },
+    { id: "cup-7", name: "Seven of Cups", nameSv: "Sju i Bägare", arcana: "Minor Arcana • Cups", arcanaSv: "Lilla Arkanan • Bägare", symbol: "7", keywords: "Many choices, illusions, discernment", keywordsSv: "Många val, illusioner, urskiljning", upright: "Choose what holds real substance among many options.", uprightSv: "Välj med urskiljning det som har verklig substans.", reversed: "Clarity cutting through illusion.", reversedSv: "Klarhet som skingrar illusioner." },
+    { id: "cup-8", name: "Eight of Cups", nameSv: "Åtta i Bägare", arcana: "Minor Arcana • Cups", arcanaSv: "Lilla Arkanan • Bägare", symbol: "8", keywords: "Walking away, seeking deeper meaning", keywordsSv: "Gå vidare, söka djupare mening", upright: "Courage to walk away from what no longer fulfills your soul.", uprightSv: "Modet att lämna det som inte längre ger själen näring.", reversed: "Fear of moving on.", reversedSv: "Rädsla för att gå vidare." },
+    { id: "cup-9", name: "Nine of Cups", nameSv: "Nio i Bägare", arcana: "Minor Arcana • Cups", arcanaSv: "Lilla Arkanan • Bägare", symbol: "9", keywords: "Wishes fulfilled, gratitude, contentment", keywordsSv: "Önskningar uppfyllda, tacksamhet", upright: "Emotional fulfillment, gratitude, and wishes realized.", uprightSv: "Önskekortet! Känslomässig tillfredsställelse och tacksamhet.", reversed: "Superficial satisfaction.", reversedSv: "Ytlig tillfredsställelse." },
+    { id: "cup-10", name: "Ten of Cups", nameSv: "Tio i Bägare", arcana: "Minor Arcana • Cups", arcanaSv: "Lilla Arkanan • Bägare", symbol: "10", keywords: "Lasting happiness, harmony", keywordsSv: "Varaktig lycka, harmoni", upright: "Lasting harmony, love, and a sense of coming home.", uprightSv: "Varaktig lycka, kärlek och hemkänsla.", reversed: "Need to nurture harmony.", reversedSv: "Behov av att vårda harmonin." },
+    { id: "cup-11", name: "Page of Cups", nameSv: "Bägarnas Page", arcana: "Minor Arcana • Cups", arcanaSv: "Lilla Arkanan • Bägare", symbol: "P", keywords: "Creative spark, sensitivity, message", keywordsSv: "Kreativ gnista, känslighet, budskap", upright: "A gentle emotional message or playful creative impulse.", uprightSv: "Ett vänligt känslomässigt budskap eller kreativ ingivelse.", reversed: "Oversensitivity.", reversedSv: "Överkänslighet." },
+    { id: "cup-12", name: "Knight of Cups", nameSv: "Bägarnas Riddare", arcana: "Minor Arcana • Cups", arcanaSv: "Lilla Arkanan • Bägare", symbol: "R", keywords: "Romance, following the heart", keywordsSv: "Romantik, följa hjärtat", upright: "Follow your heart and express feelings with grace.", uprightSv: "Följ ditt hjärta och uttryck dina känslor.", reversed: "Unrealistic daydreaming.", reversedSv: "Dagdrömmeri utan handling." },
+    { id: "cup-13", name: "Queen of Cups", nameSv: "Bägarnas Drottning", arcana: "Minor Arcana • Cups", arcanaSv: "Lilla Arkanan • Bägare", symbol: "D", keywords: "Empathy, psychic intuition, compassion", keywordsSv: "Empati, stark intuition, medkänsla", upright: "Deeply intuitive, empathetic, and nurturing energy.", uprightSv: "Djupt intuitiv, empatisk och omtänksam energi.", reversed: "Need stronger energetic boundaries.", reversedSv: "Behöver tydligare energigränser." },
+    { id: "cup-14", name: "King of Cups", nameSv: "Bägarnas Kung", arcana: "Minor Arcana • Cups", arcanaSv: "Lilla Arkanan • Bägare", symbol: "K", keywords: "Emotional mastery, calm, diplomacy", keywordsSv: "Känslomässig balans, lugn, diplomati", upright: "Mature emotional balance and calm leadership.", uprightSv: "Mogen känslomässig balans och lugnt ledarskap.", reversed: "Emotional detachment.", reversedSv: "Känslomässig distans." },
+    // WANDS
+    { id: "wan-1", name: "Ace of Wands", nameSv: "Stavarnas Ess", arcana: "Minor Arcana • Wands", arcanaSv: "Lilla Arkanan • Stavar", symbol: "A", keywords: "Spark, inspiration, passion", keywordsSv: "Gnista, inspiration, passion", upright: "A bold spark of inspiration and creative fire.", uprightSv: "En stark gnista av inspiration och kreativ eld.", reversed: "Delays or low energy.", reversedSv: "Förseningar eller låg energi." },
+    { id: "wan-2", name: "Two of Wands", nameSv: "Två i Stavar", arcana: "Minor Arcana • Wands", arcanaSv: "Lilla Arkanan • Stavar", symbol: "2", keywords: "Planning, future vision, expansion", keywordsSv: "Planering, framtidsvision, expansion", upright: "Map out your next horizon and plan bold expansion.", uprightSv: "Blicka mot horisonten och planera nästa steg.", reversed: "Fear of leaving comfort zone.", reversedSv: "Rädsla att lämna trygghetszonen." },
+    { id: "wan-3", name: "Three of Wands", nameSv: "Tre i Stavar", arcana: "Minor Arcana • Wands", arcanaSv: "Lilla Arkanan • Stavar", symbol: "3", keywords: "Progress, foresight, expansion", keywordsSv: "Framsteg, framsynthet, expansion", upright: "Your efforts gain traction and your ships come in.", uprightSv: "Dina ansträngningar börjar ge resultat.", reversed: "Slow progress.", reversedSv: "Långsam takt." },
+    { id: "wan-4", name: "Four of Wands", nameSv: "Fyra i Stavar", arcana: "Minor Arcana • Wands", arcanaSv: "Lilla Arkanan • Stavar", symbol: "4", keywords: "Celebration, harmony, milestone", keywordsSv: "Firande, harmoni, milstolpe", upright: "Joyous celebration and reaching a milestone.", uprightSv: "Glädjefyllt firande och en viktig milstolpe.", reversed: "Transition phase.", reversedSv: "Övergångsfas." },
+    { id: "wan-5", name: "Five of Wands", nameSv: "Fem i Stavar", arcana: "Minor Arcana • Wands", arcanaSv: "Lilla Arkanan • Stavar", symbol: "5", keywords: "Competition, creative friction", keywordsSv: "Konkurrens, friktion", upright: "Use creative friction to sharpen your vision.", uprightSv: "Använd friktionen till att vässa din vision.", reversed: "Tension subsiding.", reversedSv: "Spänningar släpper." },
+    { id: "wan-6", name: "Six of Wands", nameSv: "Sex i Stavar", arcana: "Minor Arcana • Wands", arcanaSv: "Lilla Arkanan • Stavar", symbol: "6", keywords: "Victory, recognition, confidence", keywordsSv: "Seger, erkännande, självförtroende", upright: "Well-earned triumph and recognition.", uprightSv: "Välförtjänt framgång och erkännande.", reversed: "Temporary self-doubt.", reversedSv: "Tillfälligt självtvivel." },
+    { id: "wan-7", name: "Seven of Wands", nameSv: "Sju i Stavar", arcana: "Minor Arcana • Wands", arcanaSv: "Lilla Arkanan • Stavar", symbol: "7", keywords: "Standing your ground, courage", keywordsSv: "Stå upp för dig själv, mod", upright: "Stand tall in your convictions.", uprightSv: "Stå stadigt i din övertygelse.", reversed: "Feeling overwhelmed.", reversedSv: "Känna sig överväldigad." },
+    { id: "wan-8", name: "Eight of Wands", nameSv: "Åtta i Stavar", arcana: "Minor Arcana • Wands", arcanaSv: "Lilla Arkanan • Stavar", symbol: "8", keywords: "Swiftness, momentum, news", keywordsSv: "Snabbhet, medvind, nyheter", upright: "Rapid messages, tailwinds, and swift forward motion.", uprightSv: "Snabba besked, medvind och rörelse framåt.", reversed: "Delays or haste.", reversedSv: "Förseningar." },
+    { id: "wan-9", name: "Nine of Wands", nameSv: "Nio i Stavar", arcana: "Minor Arcana • Wands", arcanaSv: "Lilla Arkanan • Stavar", symbol: "9", keywords: "Resilience, final stretch", keywordsSv: "Uthållighet, slutspurten", upright: "The finish line is right ahead—persevere.", uprightSv: "Mållinjen är rakt framför dig – håll ut.", reversed: "Exhaustion.", reversedSv: "Utmattning." },
+    { id: "wan-10", name: "Ten of Wands", nameSv: "Tio i Stavar", arcana: "Minor Arcana • Wands", arcanaSv: "Lilla Arkanan • Stavar", symbol: "10", keywords: "Heavy burden, responsibility", keywordsSv: "Tung börda, ansvar", upright: "Set down burdens that are not yours to carry.", uprightSv: "Lägg ner bördor som inte är dina att bära.", reversed: "Releasing burdens.", reversedSv: "Släppa tunga bördor." },
+    { id: "wan-11", name: "Page of Wands", nameSv: "Stavarnas Page", arcana: "Minor Arcana • Wands", arcanaSv: "Lilla Arkanan • Stavar", symbol: "P", keywords: "Enthusiasm, curiosity, adventure", keywordsSv: "Entusiasm, nyfikenhet, äventyr", upright: "Playful fire, curiosity, and exciting news.", uprightSv: "Lekfull eld, nyfikenhet och spännande nyheter.", reversed: "Restlessness.", reversedSv: "Rastlöshet." },
+    { id: "wan-12", name: "Knight of Wands", nameSv: "Stavarnas Riddare", arcana: "Minor Arcana • Wands", arcanaSv: "Lilla Arkanan • Stavar", symbol: "R", keywords: "Action, passion, boldness", keywordsSv: "Handling, passion, djärvhet", upright: "Charge forward with bold confidence.", uprightSv: "Gå framåt med självförtroende.", reversed: "Impulsiveness.", reversedSv: "Impulsivitet." },
+    { id: "wan-13", name: "Queen of Wands", nameSv: "Stavarnas Drottning", arcana: "Minor Arcana • Wands", arcanaSv: "Lilla Arkanan • Stavar", symbol: "D", keywords: "Charisma, radiance, confidence", keywordsSv: "Karisma, utstrålning, självförtroende", upright: "Magnetic confidence and creative sovereignty.", uprightSv: "Magnetiskt självförtroende och kreativ kraft.", reversed: "Insecurity.", reversedSv: "Osäkerhet." },
+    { id: "wan-14", name: "King of Wands", nameSv: "Stavarnas Kung", arcana: "Minor Arcana • Wands", arcanaSv: "Lilla Arkanan • Stavar", symbol: "K", keywords: "Visionary leadership, boldness", keywordsSv: "Visionärt ledarskap, djärvhet", upright: "Lead with vision and creative fire.", uprightSv: "Led med vision och kreativ eld.", reversed: "Impatience.", reversedSv: "Otålighet." },
+    // SWORDS
+    { id: "swo-1", name: "Ace of Swords", nameSv: "Svärdens Ess", arcana: "Minor Arcana • Swords", arcanaSv: "Lilla Arkanan • Svärd", symbol: "A", keywords: "Clarity, truth, breakthrough", keywordsSv: "Klarhet, sanning, genombrott", upright: "A razor-sharp breakthrough cuts through confusion.", uprightSv: "Ett genombrott skär igenom förvirringen.", reversed: "Brain fog.", reversedSv: "Hjärndimma." },
+    { id: "swo-2", name: "Two of Swords", nameSv: "Två i Svärd", arcana: "Minor Arcana • Swords", arcanaSv: "Lilla Arkanan • Svärd", symbol: "2", keywords: "Stalemate, difficult choice", keywordsSv: "Dödläge, svårt val", upright: "Remove the blindfold and make a clear decision.", uprightSv: "Ta av ögonbindeln och fatta ett tydligt beslut.", reversed: "Breaking a stalemate.", reversedSv: "Ett dödläge bryts." },
+    { id: "swo-3", name: "Three of Swords", nameSv: "Tre i Svärd", arcana: "Minor Arcana • Swords", arcanaSv: "Lilla Arkanan • Svärd", symbol: "3", keywords: "Heartbreak, painful truth", keywordsSv: "Hjärtesorg, smärtsam sanning", upright: "Honoring pain is the first step toward healing.", uprightSv: "Att erkänna smärtan är första steget mot läkning.", reversed: "Emotional recovery.", reversedSv: "Känslomässig återhämtning." },
+    { id: "swo-4", name: "Four of Swords", nameSv: "Fyra i Svärd", arcana: "Minor Arcana • Swords", arcanaSv: "Lilla Arkanan • Svärd", symbol: "4", keywords: "Rest, sanctuary, recovery", keywordsSv: "Vila, återhämtning, stillhet", upright: "Step back, rest your mind, and recharge.", uprightSv: "Ta ett steg tillbaka och låt sinnet vila.", reversed: "Restlessness.", reversedSv: "Rastlöshet." },
+    { id: "swo-5", name: "Five of Swords", nameSv: "Fem i Svärd", arcana: "Minor Arcana • Swords", arcanaSv: "Lilla Arkanan • Svärd", symbol: "5", keywords: "Conflict, picking battles", keywordsSv: "Konflikt, välja strider", upright: "Protect your peace over winning an argument.", uprightSv: "Välj frid framför att vinna ett gräl.", reversed: "Reconciliation.", reversedSv: "Försoning." },
+    { id: "swo-6", name: "Six of Swords", nameSv: "Sex i Svärd", arcana: "Minor Arcana • Swords", arcanaSv: "Lilla Arkanan • Svärd", symbol: "6", keywords: "Transition, calmer waters", keywordsSv: "Övergång, lugnare vatten", upright: "Sailing away from turbulent waters toward peace.", uprightSv: "Du seglar bort från oroliga vatten mot lugnare stränder.", reversed: "Resistance to moving on.", reversedSv: "Motstånd mot att gå vidare." },
+    { id: "swo-7", name: "Seven of Swords", nameSv: "Sju i Svärd", arcana: "Minor Arcana • Swords", arcanaSv: "Lilla Arkanan • Svärd", symbol: "7", keywords: "Strategy, discretion", keywordsSv: "Strategi, diskretion", upright: "Move with strategy and stay alert to honesty.", uprightSv: "Agera med strategi och var uppmärksam på ärlighet.", reversed: "Coming clean.", reversedSv: "Lägga korten på bordet." },
+    { id: "swo-8", name: "Eight of Swords", nameSv: "Åtta i Svärd", arcana: "Minor Arcana • Swords", arcanaSv: "Lilla Arkanan • Svärd", symbol: "8", keywords: "Limiting beliefs, anxiety", keywordsSv: "Begränsande tankar, oro", upright: "Freedom begins the moment you shift perspective.", uprightSv: "Friheten börjar när du byter perspektiv.", reversed: "Liberation.", reversedSv: "Befrielse." },
+    { id: "swo-9", name: "Nine of Swords", nameSv: "Nio i Svärd", arcana: "Minor Arcana • Swords", arcanaSv: "Lilla Arkanan • Svärd", symbol: "9", keywords: "Anxiety, overthinking", keywordsSv: "Oro, övertänkande", upright: "Share what weighs on your mind; morning light is near.", uprightSv: "Dela det som tynger dig; morgonljuset är nära.", reversed: "Relief from worry.", reversedSv: "Lättnad." },
+    { id: "swo-10", name: "Ten of Swords", nameSv: "Tio i Svärd", arcana: "Minor Arcana • Swords", arcanaSv: "Lilla Arkanan • Svärd", symbol: "10", keywords: "Finality, dawn after darkness", keywordsSv: "Slutpunkt, gryning efter mörker", upright: "The worst is behind you—dawn is rising.", uprightSv: "Det värsta ligger bakom dig – gryningen stiger.", reversed: "Rising from the ashes.", reversedSv: "Resa sig upp igen." },
+    { id: "swo-11", name: "Page of Swords", nameSv: "Svärdens Page", arcana: "Minor Arcana • Swords", arcanaSv: "Lilla Arkanan • Svärd", symbol: "P", keywords: "Curiosity, vigilance, new ideas", keywordsSv: "Nyfikenhet, vakenhet, nya idéer", upright: "Alert, curious, and full of sharp questions.", uprightSv: "Vaken, nyfiken och full av skarpa frågor.", reversed: "Scattered thoughts.", reversedSv: "Splittrade tankar." },
+    { id: "swo-12", name: "Knight of Swords", nameSv: "Svärdens Riddare", arcana: "Minor Arcana • Swords", arcanaSv: "Lilla Arkanan • Svärd", symbol: "R", keywords: "Swift intellect, focus", keywordsSv: "Snabbt intellekt, fokus", upright: "Charge ahead with sharp clarity.", uprightSv: "Gå framåt med skarp klarhet.", reversed: "Hasty conclusions.", reversedSv: "Förhastade slutsatser." },
+    { id: "swo-13", name: "Queen of Swords", nameSv: "Svärdens Drottning", arcana: "Minor Arcana • Swords", arcanaSv: "Lilla Arkanan • Svärd", symbol: "D", keywords: "Discernment, honesty, boundaries", keywordsSv: "Urskiljning, ärlighet, gränser", upright: "Keen intelligence and firm boundaries.", uprightSv: "Skarp intelligens och tydliga gränser.", reversed: "Harsh criticism.", reversedSv: "Hård kritik." },
+    { id: "swo-14", name: "King of Swords", nameSv: "Svärdens Kung", arcana: "Minor Arcana • Swords", arcanaSv: "Lilla Arkanan • Svärd", symbol: "K", keywords: "Intellect, truth, wisdom", keywordsSv: "Intellekt, sanning, visdom", upright: "Lead with wisdom, clarity, and integrity.", uprightSv: "Led med visdom, tydlighet och integritet.", reversed: "Rigid thinking.", reversedSv: "Stelbent tänkande." },
+    // PENTACLES
+    { id: "pen-1", name: "Ace of Pentacles", nameSv: "Myntens Ess", arcana: "Minor Arcana • Pentacles", arcanaSv: "Lilla Arkanan • Mynt", symbol: "A", keywords: "New opportunity, prosperity, grounding", keywordsSv: "Ny möjlighet, välstånd, jordning", upright: "A tangible opportunity for stability and growth.", uprightSv: "En konkret möjlighet till stabilitet och tillväxt.", reversed: "Delayed manifestation.", reversedSv: "Fördröjd manifestation." },
+    { id: "pen-2", name: "Two of Pentacles", nameSv: "Två i Mynt", arcana: "Minor Arcana • Pentacles", arcanaSv: "Lilla Arkanan • Mynt", symbol: "2", keywords: "Balance, adaptability", keywordsSv: "Balans, anpassningsförmåga", upright: "Stay adaptable and grounded while juggling priorities.", uprightSv: "Var flexibel och jordad när du jonglerar måsten.", reversed: "Overwhelm.", reversedSv: "Överväldigad." },
+    { id: "pen-3", name: "Three of Pentacles", nameSv: "Tre i Mynt", arcana: "Minor Arcana • Pentacles", arcanaSv: "Lilla Arkanan • Mynt", symbol: "3", keywords: "Collaboration, craftsmanship", keywordsSv: "Samarbete, hantverk", upright: "Meaningful collaboration builds lasting results.", uprightSv: "Meningsfullt samarbete bygger hållbara resultat.", reversed: "Lack of teamwork.", reversedSv: "Brist på samarbete." },
+    { id: "pen-4", name: "Four of Pentacles", nameSv: "Fyra i Mynt", arcana: "Minor Arcana • Pentacles", arcanaSv: "Lilla Arkanan • Mynt", symbol: "4", keywords: "Security, holding tight", keywordsSv: "Trygghet, hålla hårt", upright: "Wise stewardship without gripping too tightly.", uprightSv: "Klokt sparande utan att blockera flödet.", reversed: "Letting go of control.", reversedSv: "Släppa kontrollen." },
+    { id: "pen-5", name: "Five of Pentacles", nameSv: "Fem i Mynt", arcana: "Minor Arcana • Pentacles", arcanaSv: "Lilla Arkanan • Mynt", symbol: "5", keywords: "Scarcity mindset, asking for help", keywordsSv: "Bristtänkande, be om hjälp", upright: "Sanctuary and support are right beside you if you reach out.", uprightSv: "Gemenskap och stöd finns precis bredvid dig.", reversed: "Recovery from hardship.", reversedSv: "Återhämtning." },
+    { id: "pen-6", name: "Six of Pentacles", nameSv: "Sex i Mynt", arcana: "Minor Arcana • Pentacles", arcanaSv: "Lilla Arkanan • Mynt", symbol: "6", keywords: "Generosity, reciprocity", keywordsSv: "Generositet, ge och ta emot", upright: "Balanced exchange of kindness and support.", uprightSv: "Balanserat utbyte av vänlighet och stöd.", reversed: "One-sided giving.", reversedSv: "Ensidigt givande." },
+    { id: "pen-7", name: "Seven of Pentacles", nameSv: "Sju i Mynt", arcana: "Minor Arcana • Pentacles", arcanaSv: "Lilla Arkanan • Mynt", symbol: "7", keywords: "Patience, long-term growth", keywordsSv: "Tålamod, långsiktig tillväxt", upright: "Pause, assess your progress, and trust slow growth.", uprightSv: "Stanna upp och lita på långsiktig tillväxt.", reversed: "Impatience.", reversedSv: "Otålighet." },
+    { id: "pen-8", name: "Eight of Pentacles", nameSv: "Åtta i Mynt", arcana: "Minor Arcana • Pentacles", arcanaSv: "Lilla Arkanan • Mynt", symbol: "8", keywords: "Dedication, mastery, craft", keywordsSv: "Hängivenhet, hantverk", upright: "Devoted focus builds lasting mastery.", uprightSv: "Hängivet fokus bygger mästerskap.", reversed: "Perfectionism.", reversedSv: "Perfektionism." },
+    { id: "pen-9", name: "Nine of Pentacles", nameSv: "Nio i Mynt", arcana: "Minor Arcana • Pentacles", arcanaSv: "Lilla Arkanan • Mynt", symbol: "9", keywords: "Independence, abundance", keywordsSv: "Självständighet, överflöd", upright: "Savor the fruits of your own labor.", uprightSv: "Njut av frukterna av ditt eget arbete.", reversed: "Overworking.", reversedSv: "Överarbete." },
+    { id: "pen-10", name: "Ten of Pentacles", nameSv: "Tio i Mynt", arcana: "Minor Arcana • Pentacles", arcanaSv: "Lilla Arkanan • Mynt", symbol: "10", keywords: "Legacy, lasting security", keywordsSv: "Arv, långsiktig trygghet", upright: "Enduring stability and abundance.", uprightSv: "Varaktig stabilitet och överflöd.", reversed: "Short-term thinking.", reversedSv: "Kortsiktigt tänkande." },
+    { id: "pen-11", name: "Page of Pentacles", nameSv: "Myntens Page", arcana: "Minor Arcana • Pentacles", arcanaSv: "Lilla Arkanan • Mynt", symbol: "P", keywords: "Study, grounded curiosity", keywordsSv: "Studier, jordnära nyfikenhet", upright: "Grounded curiosity and practical focus.", uprightSv: "Jordnära nyfikenhet och praktiskt fokus.", reversed: "Procrastination.", reversedSv: "Prokrastinering." },
+    { id: "pen-12", name: "Knight of Pentacles", nameSv: "Myntens Riddare", arcana: "Minor Arcana • Pentacles", arcanaSv: "Lilla Arkanan • Mynt", symbol: "R", keywords: "Reliability, steady progress", keywordsSv: "Pålitlighet, stadiga framsteg", upright: "Slow and steady wins the race.", uprightSv: "Långsamt och stadigt vinner loppet.", reversed: "Stagnation.", reversedSv: "Stagnation." },
+    { id: "pen-13", name: "Queen of Pentacles", nameSv: "Myntens Drottning", arcana: "Minor Arcana • Pentacles", arcanaSv: "Lilla Arkanan • Mynt", symbol: "D", keywords: "Nurturing, cozy sanctuary", keywordsSv: "Omsorg, hemtrevnad", upright: "Warm, grounded, and nurturing energy.", uprightSv: "Varm, jordnära och omhändertagande energi.", reversed: "Neglecting self-care.", reversedSv: "Glömma egen återhämtning." },
+    { id: "pen-14", name: "King of Pentacles", nameSv: "Myntens Kung", arcana: "Minor Arcana • Pentacles", arcanaSv: "Lilla Arkanan • Mynt", symbol: "K", keywords: "Stability, prosperity", keywordsSv: "Stabilitet, välstånd", upright: "Steady wisdom to build lasting abundance.", uprightSv: "Visdom att bygga långsiktig trygghet.", reversed: "Stubbornness.", reversedSv: "Envishet." }
+];
+
+function getLocalizedCard(card) {
+    if (!card) return null;
+    const isSv = currentLang === "sv";
+    return {
+        ...card,
+        displayName: isSv ? card.nameSv : card.name,
+        displayArcana: isSv ? card.arcanaSv : card.arcana,
+        displayKeywords: isSv ? card.keywordsSv : card.keywords,
+        displayUpright: isSv ? card.uprightSv : card.upright,
+        displayReversed: isSv ? card.reversedSv : card.reversed
+    };
+}
+
+function getCardSvg(cardId, sizeClass = "w-8 h-8") {
+    const id = String(cardId || "");
+    const wrap = (inner) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="${sizeClass} text-mystic-gold">${inner}</svg>`;
+    const minorBadge = (numStr) => {
+        const rankMap = { "1": "A", "11": "P", "12": "Kn", "13": "Q", "14": "K" };
+        const label = rankMap[numStr] || numStr;
+        return `<circle cx="18.2" cy="18.2" r="4.8" fill="#110d24" stroke="currentColor" stroke-width="1.1"/><text x="18.2" y="20.4" text-anchor="middle" fill="currentColor" stroke="none" font-family="Cinzel, Georgia, serif" font-size="${label.length > 1 ? '5.4' : '6.6'}" font-weight="700">${label}</text>`;
+    };
+    const [suit, num] = id.split("-");
+    if (suit === "cup") return wrap(`<g transform="translate(-1.5 -1.5) scale(0.9)"><path d="M6 3h12v4a6 6 0 0 1-12 0V3z"/><path d="M12 13v6"/><path d="M8 21h8"/></g>${minorBadge(num)}`);
+    if (suit === "wan") return wrap(`<g transform="translate(-1.5 -1.5) scale(0.9)"><path d="M12 2v20"/><path d="M12 6c-2.5-1.5-4.5 0-3 2.5"/><path d="M12 11c2.5-1.5 4.5 0 3 2.5"/></g>${minorBadge(num)}`);
+    if (suit === "swo") return wrap(`<g transform="translate(-1.5 -1.5) scale(0.9)"><path d="M12 2l2 3v11h-4V5l2-3z"/><path d="M7 16h10"/><path d="M12 16v5"/></g>${minorBadge(num)}`);
+    if (suit === "pen") return wrap(`<g transform="translate(-1.5 -1.5) scale(0.9)"><circle cx="12" cy="12" r="9"/><polygon points="12,4.5 14.2,9.8 19.8,10.2 15.5,13.9 16.8,19.4 12,16.4 7.2,19.4 8.5,13.9 4.2,10.2 9.8,9.8"/></g>${minorBadge(num)}`);
+    return wrap(`<polygon points="12,3 14.5,9 21,9.5 16,14 17.5,20.5 12,17 6.5,20.5 8,14 3,9.5 9.5,9"/>`);
+}
+
+// ==========================================
+// 3. MOON RITUALS, 44 CRYSTALS & 10 SPELLS
+// ==========================================
+const MOON_RITUALS_DATA = [
+    {
+        phase: { en: "Dark Moon (1–2 days before New Moon)", sv: "Mörkermåne (1–2 dagar före Nymåne)" },
+        title: { en: "Smoke Cleansing & Shadow Release", sv: "Rökelse-rening & släppa det gamla" },
+        badge: { en: "Cleansing & Rest", sv: "Rening & Vila" },
+        need: { en: "You need: Cleansing herbs/incense (rosemary, cedar, palo santo, or mugwort), a fireproof dish, and a black or white candle.", sv: "Du behöver: Renande örter/rökelse (rosmarin, cederträ, palo santo eller gråbo), eldfast fat och ett svart eller vitt ljus." },
+        steps: {
+            en: ["Crack open a window so stagnant energy has a clear exit path.", "Light your candle and incense. Walk calmly through your space, wafting smoke around corners and your tarot deck.", "Affirm quietly: <em>\"I release what no longer serves me and make space for stillness and renewal.\"</em>"],
+            sv: ["Öppna ett fönster på glänt så att gammal energi kan lämna rummet.", "Tänd ljuset och rökelsen. Gå lugnt genom rummet och vifta röken mot hörn och din tarotlek.", "Säg tyst för dig själv: <em>\"Jag släpper taget om det som inte längre tjänar mig och ger plats åt stillhet och förnyelse.\"</em>"]
+        }
+    },
+    {
+        phase: { en: "New Moon (0% illuminated)", sv: "Nymåne (0 % belyst)" },
+        title: { en: "Intention Letter & Seed Planting", sv: "Intentionsbrev & så nya frön" },
+        badge: { en: "New Beginnings", sv: "Nystart" },
+        need: { en: "You need: Paper, pen, a candle, and a crystal (Moonstone, Clear Quartz, or Green Aventurine).", sv: "Du behöver: Papper, penna, ett ljus och en kristall (Månsten, Bergkristall eller Grön Aventurin)." },
+        steps: {
+            en: ["Light a candle and take three slow, grounding breaths.", "Write down 1–3 clear intentions in the present tense.", "Fold the paper toward you and place your crystal on top until the Full Moon."],
+            sv: ["Tänd ett ljus och ta tre djupa andetag.", "Skriv ner 1–3 tydliga intentioner i nutid.", "Vik pappret mot dig och lägg kristallen ovanpå fram till Fullmånen."]
+        }
+    },
+    {
+        phase: { en: "Waxing Moon (Between New & Full Moon)", sv: "Tilltagande måne (Mellan Ny- och Fullmåne)" },
+        title: { en: "Momentum & Action Focus Ritual", sv: "Drivkraft & handlingsfokus" },
+        badge: { en: "Building Power", sv: "Uppbyggnad" },
+        need: { en: "You need: Citrine, Carnelian, or Tiger's Eye and your journal.", sv: "Du behöver: Citrin, Karneol eller Tigeröga och din dagbok." },
+        steps: {
+            en: ["Hold the crystal in your dominant hand and visualize golden light.", "Write down one concrete action step you will take today toward your New Moon intention."],
+            sv: ["Håll kristallen i din dominanta hand och visualisera ett varmt gyllene ljus.", "Skriv ner ett konkret steg du tar idag mot din nymåneintention."]
+        }
+    },
+    {
+        phase: { en: "Full Moon (100% illuminated)", sv: "Fullmåne (100 % belyst)" },
+        title: { en: "Moon Water, Crystal Charging & Release", sv: "Månvatten, kristalladdning & släppa taget" },
+        badge: { en: "Peak & Magic", sv: "Kulmen & Magi" },
+        need: { en: "You need: Your crystals, a sealed glass jar of water, paper, and a fireproof bowl.", sv: "Du behöver: Dina kristaller, en glasburk med vatten och lock, papper samt en eldfast skål." },
+        steps: {
+            en: ["Place your crystals and a sealed glass jar of water on a windowsill overnight.", "Write down worries or old habits on paper and safely burn or tear them up to release."],
+            sv: ["Ställ dina kristaller och en glasburk med vatten på fönsterbrädan över natten.", "Skriv ner oro eller gamla vanor på papper och bränn säkert i en eldfast skål eller riv sönder."]
+        }
+    },
+    {
+        phase: { en: "Waning Moon (Between Full & New Moon)", sv: "Avtagande måne (Mellan Full- och Nymåne)" },
+        title: { en: "Purifying Salt Bath & Gratitude", sv: "Renande saltbad & tacksamhet" },
+        badge: { en: "Rest & Banishing", sv: "Vila & Avslut" },
+        need: { en: "You need: Sea salt, dried lavender or rosemary, and Amethyst.", sv: "Du behöver: Havssalt, torkad lavendel eller rosmarin och Ametist." },
+        steps: {
+            en: ["Add sea salt to a warm bath or foot soak to draw out fatigue.", "Write down three things from the past lunar cycle you feel grateful for."],
+            sv: ["Häll havssalt i ett varmt bad eller fotbad för att dra ut trötthet och stress.", "Skriv ner tre saker från den gångna måncykeln som du är tacksam för."]
+        }
+    }
+];
+
+const CRYSTAL_GUIDE = [
+    { name: "Amethyst", nameSv: "Ametist", category: "Calm & Sleep", colors: ["Purple"], colorHex: "#a855f7", waterSafe: true, keywords: "Serenity, restful sleep, intuition", keywordsSv: "Lugn, god sömn, intuition", purpose: "Supports inner peace, restful sleep, and intuitive clarity.", purposeSv: "Stöttar inre frid, djup sömn och intuitiv klarhet.", cleanse: "Smoke, Selenite, or brief cool water.", cleanseSv: "Rökelse, Selenit eller kort svalt vatten.", charge: "Moonlight (avoid harsh sunlight).", chargeSv: "Månljus (undvik direkt solljus)." },
+    { name: "Rose Quartz", nameSv: "Rosenkvarts", category: "Love & Heart", colors: ["Pink"], colorHex: "#f472b6", waterSafe: true, keywords: "Self-love, warmth, compassion", keywordsSv: "Självkärlek, värme, medkänsla", purpose: "Invites self-love, warmth, and emotional healing.", purposeSv: "Bjuder in självkärlek, värme och känslomässig läkning.", cleanse: "Cool water, smoke, or Selenite.", cleanseSv: "Svalt vatten, rökelse eller Selenit.", charge: "Moonlight.", chargeSv: "Månljus." },
+    { name: "Black Tourmaline", nameSv: "Svart Turmalin", category: "Protection & Grounding", colors: ["Black & Grey"], colorHex: "#334155", waterSafe: false, keywords: "Protection, grounding, boundaries", keywordsSv: "Skydd, jordning, tydliga gränser", purpose: "Absorbs dense energy and anchors a safe atmosphere.", purposeSv: "Absorberar tung energi och skapar en trygg atmosfär.", cleanse: "Smoke, sound, or Selenite. Avoid water.", cleanseSv: "Rökelse, ljud eller Selenit. Undvik vatten.", charge: "Earth or moonlight.", chargeSv: "Jord eller månljus." },
+    { name: "Clear Quartz", nameSv: "Bergkristall", category: "Intuition & Clarity", colors: ["White & Clear"], colorHex: "#f8fafc", waterSafe: true, keywords: "Clarity, amplification, focus", keywordsSv: "Klarhet, förstärkning, fokus", purpose: "Clears mental fog and amplifies intentions.", purposeSv: "Skingrar mental dimma och förstärker intentioner.", cleanse: "Water, smoke, or Selenite.", cleanseSv: "Vatten, rökelse eller Selenit.", charge: "Moonlight or morning sun.", chargeSv: "Månljus eller morgonsol." },
+    { name: "Citrine", nameSv: "Citrin", category: "Energy & Courage", colors: ["Yellow & Orange"], colorHex: "#facc15", waterSafe: true, keywords: "Joy, abundance, confidence", keywordsSv: "Glädje, överflöd, självförtroende", purpose: "Uplifts mood and attracts prosperity and creativity.", purposeSv: "Lyfter humöret och attraherar välstånd och kreativitet.", cleanse: "Smoke, Selenite, or brief water.", cleanseSv: "Rökelse, Selenit eller kort vatten.", charge: "Moonlight or gentle sun.", chargeSv: "Månljus eller mild sol." },
+    { name: "Moonstone", nameSv: "Månsten", category: "Intuition & Clarity", colors: ["White & Clear"], colorHex: "#e2e8f0", waterSafe: true, keywords: "Intuition, lunar cycles, new starts", keywordsSv: "Intuition, måncykler, nystart", purpose: "Attuned to lunar phases, dreams, and fresh beginnings.", purposeSv: "Förbunden med månens faser, drömmar och nystart.", cleanse: "Smoke, Selenite, or brief water.", cleanseSv: "Rökelse, Selenit eller kort vatten.", charge: "Full moonlight.", chargeSv: "Fullmåneljus." },
+    { name: "Selenite", nameSv: "Selenit", category: "Calm & Sleep", colors: ["White & Clear"], colorHex: "#ffffff", waterSafe: false, keywords: "Purification, peace, cleansing", keywordsSv: "Rening, stillhet, klarhet", purpose: "Cleanses your aura, space, and other crystals.", purposeSv: "Renar din aura, ditt hem och andra kristaller.", cleanse: "Self-cleansing. NEVER water (dissolves!).", cleanseSv: "Självrenande. ALDRIG vatten (löses upp!).", charge: "Moonlight.", chargeSv: "Månljus." },
+    { name: "Green Aventurine", nameSv: "Grön Aventurin", category: "Love & Heart", colors: ["Green"], colorHex: "#34d399", waterSafe: true, keywords: "Luck, opportunity, optimism", keywordsSv: "Tur, möjligheter, optimism", purpose: "Attracts good fortune, optimism, and heart healing.", purposeSv: "Attraherar tur, optimism och hjärtläkning.", cleanse: "Cool water, smoke, or Selenite.", cleanseSv: "Svalt vatten, rökelse eller Selenit.", charge: "Moonlight or plants.", chargeSv: "Månljus eller växter." },
+    { name: "Tiger's Eye", nameSv: "Tigeröga", category: "Energy & Courage", colors: ["Yellow & Orange", "Red & Brown"], colorHex: "#d97706", waterSafe: true, keywords: "Courage, focus, willpower", keywordsSv: "Mod, fokus, viljekraft", purpose: "Inspires courage and grounded confidence.", purposeSv: "Ger mod och jordat självförtroende.", cleanse: "Smoke or Selenite.", cleanseSv: "Rökelse eller Selenit.", charge: "Sunlight or moonlight.", chargeSv: "Solljus eller månljus." },
+    { name: "Labradorite", nameSv: "Labradorit", category: "Intuition & Clarity", colors: ["Black & Grey", "Blue"], colorHex: "#38bdf8", waterSafe: false, keywords: "Magic, transformation, aura shield", keywordsSv: "Magi, transformation, auraskydd", purpose: "Awakens intuition and shields your aura during change.", purposeSv: "Väcker intuitionen och skyddar din aura i förändring.", cleanse: "Smoke or Selenite.", cleanseSv: "Rökelse eller Selenit.", charge: "Moonlight.", chargeSv: "Månljus." },
+    { name: "Smoky Quartz", nameSv: "Rökkvarts", category: "Protection & Grounding", colors: ["Red & Brown", "Black & Grey"], colorHex: "#78716c", waterSafe: true, keywords: "Grounding, releasing anxiety", keywordsSv: "Jordning, släppa oro", purpose: "Dissolves stress and anchors you in the body.", purposeSv: "Löser upp stress och ankrar dig i kroppen.", cleanse: "Water, smoke, or Selenite.", cleanseSv: "Vatten, rökelse eller Selenit.", charge: "Earth or moonlight.", chargeSv: "Jord eller månljus." },
+    { name: "Carnelian", nameSv: "Karneol", category: "Energy & Courage", colors: ["Yellow & Orange", "Red & Brown"], colorHex: "#f97316", waterSafe: true, keywords: "Creativity, passion, vitality", keywordsSv: "Kreativitet, passion, livskraft", purpose: "Sparks creativity, passion, and bold action.", purposeSv: "Tänder kreativitet, passion och handlingskraft.", cleanse: "Water, smoke, or Selenite.", cleanseSv: "Vatten, rökelse eller Selenit.", charge: "Sunlight or moonlight.", chargeSv: "Solljus eller månljus." },
+    { name: "Moldavite", nameSv: "Moldavit", category: "Intuition & Clarity", colors: ["Green"], colorHex: "#15803d", waterSafe: true, keywords: "Rapid transformation, awakening", keywordsSv: "Snabb transformation, uppvaknande", purpose: "Accelerates spiritual growth and major life shifts.", purposeSv: "Påskyndar andlig utveckling och stora livsförändringar.", cleanse: "Smoke or Selenite.", cleanseSv: "Rökelse eller Selenit.", charge: "Moonlight.", chargeSv: "Månljus." },
+    { name: "Malachite", nameSv: "Malakit", category: "Love & Heart", colors: ["Green"], colorHex: "#059669", waterSafe: false, keywords: "Transformation, heart courage", keywordsSv: "Transformation, hjärtats mod", purpose: "Draws out old patterns and protects the heart.", purposeSv: "Drar fram gamla mönster och skyddar hjärtat.", cleanse: "Smoke or Selenite. NEVER water.", cleanseSv: "Rökelse eller Selenit. ALDRIG vatten.", charge: "Moonlight.", chargeSv: "Månljus." },
+    { name: "Lepidolite", nameSv: "Lepidolit", category: "Calm & Sleep", colors: ["Purple"], colorHex: "#c084fc", waterSafe: false, keywords: "Deep peace, anxiety relief", keywordsSv: "Djup frid, lindrar oro", purpose: "Soothing stone for stress and restless nights.", purposeSv: "Rogivande sten vid stress och oroliga nätter.", cleanse: "Smoke or Selenite. NEVER water.", cleanseSv: "Rökelse eller Selenit. ALDRIG vatten.", charge: "Moonlight.", chargeSv: "Månljus." },
+    { name: "Black Obsidian", nameSv: "Svart Obsidian", category: "Protection & Grounding", colors: ["Black & Grey"], colorHex: "#1e293b", waterSafe: true, keywords: "Shadow work, protection", keywordsSv: "Skuggarbete, starkt skydd", purpose: "Volcanic glass for shadow work and psychic shielding.", purposeSv: "Vulkaniskt glas för skuggarbete och skydd.", cleanse: "Water, smoke, or Selenite.", cleanseSv: "Vatten, rökelse eller Selenit.", charge: "Moonlight.", chargeSv: "Månljus." },
+    { name: "Lapis Lazuli", nameSv: "Lapis Lazuli", category: "Intuition & Clarity", colors: ["Blue"], colorHex: "#2563eb", waterSafe: false, keywords: "Truth, wisdom, expression", keywordsSv: "Sanning, visdom, uttryck", purpose: "Empowers honest expression and inner wisdom.", purposeSv: "Stärker ärligt uttryck och inre visdom.", cleanse: "Smoke or Selenite. Avoid water.", cleanseSv: "Rökelse eller Selenit. Undvik vatten.", charge: "Moonlight.", chargeSv: "Månljus." },
+    { name: "Aquamarine", nameSv: "Akvamarin", category: "Calm & Sleep", colors: ["Blue"], colorHex: "#7dd3fc", waterSafe: true, keywords: "Ocean calm, gentle courage", keywordsSv: "Havslugn, mjukt mod", purpose: "Calms anxiety and supports clear communication.", purposeSv: "Lugnar oro och främjar tydlig kommunikation.", cleanse: "Cool water, smoke, or Selenite.", cleanseSv: "Svalt vatten, rökelse eller Selenit.", charge: "Moonlight.", chargeSv: "Månljus." },
+    { name: "Moss Agate", nameSv: "Mossagat", category: "Love & Heart", colors: ["Green", "White & Clear"], colorHex: "#10b981", waterSafe: true, keywords: "Nature connection, steady growth", keywordsSv: "Naturkontakt, stadig tillväxt", purpose: "Grounds the heart and supports steady growth.", purposeSv: "Jordar hjärtat och stöttar stadig tillväxt.", cleanse: "Cool water, smoke, or Selenite.", cleanseSv: "Svalt vatten, rökelse eller Selenit.", charge: "Earth or moonlight.", chargeSv: "Jord eller månljus." },
+    { name: "Pyrite", nameSv: "Pyrit (Kattguld)", category: "Energy & Courage", colors: ["Yellow & Orange", "Black & Grey"], colorHex: "#eab308", waterSafe: false, keywords: "Prosperity, willpower, shield", keywordsSv: "Välstånd, viljekraft, sköld", purpose: "Carries sparkling energy of action and wealth attraction.", purposeSv: "Bär på gnistrande energi av handlingskraft och välstånd.", cleanse: "Smoke or Selenite. NEVER water.", cleanseSv: "Rökelse eller Selenit. ALDRIG vatten.", charge: "Sunlight.", chargeSv: "Solljus." }
+];
+
+const SPELL_GUIDE = [
+    {
+        title: "Money Jar (Abundance & Prosperity Spell Jar)", titleSv: "Money Jar (Överflöd & Framgångsburk)", category: "Abundance & Money",
+        moonTiming: { en: "Waxing Moon or Full Moon", sv: "Tilltagande måne eller Fullmåne" },
+        summary: { en: "Crafted to attract financial flow, new opportunities, and steady prosperity.", sv: "Skapad för att attrahera ekonomiskt flöde, nya möjligheter och stadigt välstånd." },
+        ingredients: { en: ["Small glass jar", "Rice or sea salt", "Cinnamon & dried basil", "Bay leaf with intention", "Citrine or Green Aventurine", "Clean coins & green/gold candle"], sv: ["Liten glasburk", "Ris eller havssalt", "Kanel & torkad basilika", "Lagerblad med intention", "Citrin eller Grön Aventurin", "Rena mynt & grönt/guldfärgat ljus"] },
+        steps: { en: ["Cleanse jar with smoke.", "Layer rice, cinnamon, basil, coins, and crystal inside.", "Write intention on bay leaf and place on top.", "Seal lid with candle wax and shake gently weekly."], sv: ["Rena burken med rökelse.", "Varva ris, kanel, basilika, mynt och kristall i burken.", "Skriv din intention på lagerbladet och lägg överst.", "Försegla locket med stearin och skaka lätt varje vecka."] }
+    },
+    {
+        title: "Witch's Home Protection Jar", titleSv: "Skyddsburk för Hemmet (Protection Jar)", category: "Protection",
+        moonTiming: { en: "Dark Moon or Waning Moon", sv: "Mörkermåne eller Avtagande måne" },
+        summary: { en: "Creates an energetic ward around your home against heavy energy and stress.", sv: "Skapar ett energimässigt skydd runt ditt hem mot tung energi och stress." },
+        ingredients: { en: ["Small glass jar", "Sea salt or Black Salt", "Dried rosemary & crushed eggshell", "Black pepper", "Black Tourmaline or Obsidian"], sv: ["Liten glasburk", "Havssalt eller Black Salt", "Torkad rosmarin & krossat äggskal", "Svartpeppar", "Svart Turmalin eller Obsidian"] },
+        steps: { en: ["Fill base with salt and eggshell.", "Add rosemary, black pepper, and protective stone.", "Seal with black or white candle wax and place near your door."], sv: ["Fyll botten med salt och äggskal.", "Tillsätt rosmarin, svartpeppar och skyddskristall.", "Försegla med svart eller vitt stearin och ställ vid ytterdörren."] }
+    },
+    {
+        title: "First-of-the-Month Cinnamon Blowing Ritual", titleSv: "Kanelritualen den 1:a i varje månad", category: "Abundance & Money",
+        moonTiming: { en: "1st day of every month", sv: "Den 1:a varje månad" },
+        summary: { en: "Invite joy, luck, and prosperity across your front threshold on the 1st of the month.", sv: "Bjud in glädje, tur och välstånd över tröskeln den 1:a i varje månad." },
+        ingredients: { en: ["A pinch of ground cinnamon"], sv: ["En nypa malen kanel"] },
+        steps: { en: ["Stand at your front door facing inward.", "Hold cinnamon in your palm and set your intention.", "Gently blow the cinnamon inward across your threshold."], sv: ["Ställ dig vid ytterdörren vänd inåt.", "Håll kanel i handflatan och sätt din intention.", "Blås försiktigt in kanelen över tröskeln."] }
+    },
+    {
+        title: "Self-Love & Heart-Warmth Spell Jar", titleSv: "Självkärlek & Hjärtevärme (Self-Love Jar)", category: "Love & Harmony",
+        moonTiming: { en: "Full Moon or Fridays", sv: "Fullmåne eller fredagar" },
+        summary: { en: "Nurtures self-love, confidence, and gentle emotional healing.", sv: "Vårdar självkärlek, självförtroende och mjuk känslomässig läkning." },
+        ingredients: { en: ["Small glass jar", "Sugar or honey", "Dried rose petals & lavender", "Rose Quartz", "Pink or white candle"], sv: ["Liten glasburk", "Socker eller honung", "Torkade rosenblad & lavendel", "Rosenkvarts", "Rosa eller vitt ljus"] },
+        steps: { en: ["Layer sugar, rose petals, lavender, and Rose Quartz.", "Add a slip of paper with your name.", "Seal with wax and keep on your nightstand."], sv: ["Varva socker, rosenblad, lavendel och Rosenkvarts.", "Lägg ner en papperslapp med ditt namn.", "Försegla med stearin och ha på nattduksbordet."] }
+    },
+    {
+        title: "Kitchen Witch Harmony Simmer Pot", titleSv: "Kökshäxans Harmonigryta (Simmer Pot)", category: "Cleansing & Peace",
+        moonTiming: { en: "Whenever your home feels heavy", sv: "När hemmet känns tungt" },
+        summary: { en: "Fills your home with warm aroma, joy, and fresh cleansing energy.", sv: "Fyller hela hemmet med varm doft, glädje och renande energi." },
+        ingredients: { en: ["Pot of water", "Sliced orange or lemon", "2 cinnamon sticks & cloves", "Rosemary & bay leaves"], sv: ["Kastrull med vatten", "Skivad apelsin eller citron", "2 kanelstänger & kryddnejlika", "Rosmarin & lagerblad"] },
+        steps: { en: ["Simmer all ingredients uncovered on low heat (watch water level).", "Stir clockwise while visualizing warmth and peace in every room."], sv: ["Låt allt sjuda utan lock på svag värme (håll koll på vattennivån).", "Rör om medsols medan du visualiserar värme och ro i varje rum."] }
+    }
+];
+
+// ==========================================
+// 4. DEITIES, ZODIAC SIGNS, CITIES & NUMEROLOGY
+// ==========================================
+const DEITIES_GUIDE = [
+    {
+        id: "hekate", name: "Hekate", pantheon: "Greek",
+        title: { en: "Goddess of Crossroads, Torches, Keys & Magic", sv: "Korsvägarnas, facklornas, nycklarnas & magins gudinna" },
+        domains: { en: "Crossroads, thresholds, witchcraft, protection, night, intuition", sv: "Korsvägar, trösklar, häxkonst, beskydd, natten, intuition" },
+        epithets: [
+            { name: "Kleidouchos", desc: { en: "Keeper of the keys to new thresholds.", sv: "Nyckelbärerskan vid nya trösklar." } },
+            { name: "Phosphoros", desc: { en: "Light-bringer carrying twin torches in the night.", sv: "Ljusbärerskan med dubbla facklor i natten." } }
+        ],
+        history: { en: "Honored in Hesiod's Theogony (c. 700 BCE) with dominion over earth, sea, and starry sky, and celebrated monthly at Deipnon on the Dark Moon.", sv: "Äras i Hesiodos Theogonin (ca 700 f.Kr.) med makt över jord, hav och stjärnhimmel, och firades varje mörkermåne vid Deipnon." },
+        howToStart: { en: ["Cleanse hands with water (Khernips) before approaching your altar.", "Begin near your threshold with a candle, an old key, and cool water."], sv: ["Tvätta händerna med rent vatten (Khernips) före bön.", "Börja enkelt nära tröskeln med ett ljus, en nyckel och svalt vatten."] },
+        altarAndOfferings: { candles: { en: "Black, White, Red", sv: "Svart, Vitt, Rött" }, crystals: { en: "Black Obsidian, Moonstone, Labradorite", sv: "Svart Obsidian, Månsten, Labradorit" }, herbs: { en: "Frankincense, mugwort, rosemary", sv: "Frankincense, gråbo, rosmarin" }, offerings: { en: "Cold water, red wine, honey, olive oil, bread", sv: "Kallt vatten, rött vin, honung, olivolja, bröd" } },
+        prayer: { en: "Hekate Phosphoros, keeper of the keys and twin torches, illuminate my path at the crossroads and guard my threshold.", sv: "Hekate Phosphoros, väktare av nycklarna och facklorna, lys upp min stig vid vägskälet och vakta min tröskel." }
+    },
+    {
+        id: "persephone", name: "Persephone", pantheon: "Greek",
+        title: { en: "Queen of the Underworld & Spring Rebirth", sv: "Underjordens drottning & vårens pånyttfödelse" },
+        domains: { en: "Transformation, duality, shadow work, spring renewal", sv: "Transformation, dualitet, skuggarbete, vårens återkomst" },
+        epithets: [
+            { name: "Kore", desc: { en: "The Maiden of spring blossoms.", sv: "Vårens blomning och nystart." } },
+            { name: "Despoina", desc: { en: "Sovereign Queen of the Underworld.", sv: "Suverän drottning av underjorden." } }
+        ],
+        history: { en: "Central to the Homeric Hymn to Demeter and the Eleusinian Mysteries, embodying descent and rebirth.", sv: "Central i den Homeriska hymnen till Demeter och de eleusinska mysterierna kring nedstigning och pånyttfödelse." },
+        howToStart: { en: ["Honor both spring flowers and dark stones on your altar.", "Reflect on personal transformation and healthy boundaries."], sv: ["Hedra både vårblommor och mörka stenar på ditt altare.", "Reflektera över personlig utveckling och tydliga gränser."] },
+        altarAndOfferings: { candles: { en: "Deep Purple, Black, Spring Green", sv: "Mörklila, Svart, Vårgrönt" }, crystals: { en: "Garnet, Rose Quartz, Black Obsidian", sv: "Granat, Rosenkvarts, Svart Obsidian" }, herbs: { en: "Pomegranate, mint, rose", sv: "Granatäpple, mynta, ros" }, offerings: { en: "Pomegranate, water, honey, fresh flowers", sv: "Granatäpple, vatten, honung, färska blommor" } },
+        prayer: { en: "Persephone, Queen of the Underworld and spring, teach me to walk fearlessly through shadow and bloom anew.", sv: "Persefone, underjordens drottning och vårens bärare, lär mig vandra orädd genom skuggan och blomma på nytt." }
+    },
+    {
+        id: "freyja", name: "Freyja", pantheon: "Norse",
+        title: { en: "Goddess of Love, Seiðr Magic, Beauty & Strength", sv: "Kärlekens, sejdens, skönhetens & styrkans gudinna" },
+        domains: { en: "Love, self-worth, seiðr, courage, abundance", sv: "Kärlek, självvärde, sejd, mod, överflöd" },
+        epithets: [
+            { name: "Vanadís", desc: { en: "Dís of the Vanir.", sv: "Vanernas gudinna." } },
+            { name: "Mardöll", desc: { en: "Linked to golden amber ('Freyja's tears').", sv: "Kopplad till bärnsten ('Frejas tårar')." } }
+        ],
+        history: { en: "Foremost goddess of the Vanir in the Eddas, mistress of seiðr magic, Brísingamen, and Fólkvangr.", sv: "Främsta gudinnan bland vanerna i Eddan, sejdens mästarinna, ägare av Brisingamen och Folkvang." },
+        howToStart: { en: ["Cultivate self-worth, creativity, and kindness toward cats and animals.", "Practice tarot or runes in her honor."], sv: ["Vårda ditt självvärde, kreativitet och vänlighet mot katter och djur.", "Lägg tarot eller runor till hennes ära."] },
+        altarAndOfferings: { candles: { en: "Gold, Pink, Red", sv: "Guld, Rosa, Rött" }, crystals: { en: "Amber, Rose Quartz, Citrine", sv: "Bärnsten, Rosenkvarts, Citrin" }, herbs: { en: "Rose, birch, elderflower, apple", sv: "Ros, björk, fläder, äpple" }, offerings: { en: "Mead, honey, apples, berries, flowers", sv: "Mjöd, honung, äpplen, bär, blommor" } },
+        prayer: { en: "Hail Freyja, Vanadís and Mistress of Seiðr! Pour warmth into my heart and clear sight as I read the cards.", sv: "Hell Freja, Vanadis och sejdens härskarinna! Fyll mitt hjärta med värme och ge mig klar syn i korten." }
+    },
+    {
+        id: "morrigan", name: "The Morrígan", pantheon: "Celtic",
+        title: { en: "Goddess of Sovereignty, Fate & Prophecy", sv: "Suveränitetens, ödets & profetians gudinna" },
+        domains: { en: "Sovereignty, boundaries, protection, transformation", sv: "Suveränitet, gränser, beskydd, transformation" },
+        epithets: [
+            { name: "Badb", desc: { en: "The Crow of prophecy and insight.", sv: "Kråkan som ser ödets vägar." } },
+            { name: "Macha", desc: { en: "Linked to sovereignty and enduring strength.", sv: "Kopplad till suveränitet och uthållig styrka." } }
+        ],
+        history: { en: "Formidable goddess of the Tuatha Dé Danann in Irish mythology (Cath Maige Tuired, Táin Bó Cúailnge).", sv: "Mäktig gudinna ur Tuatha Dé Danann i irländsk mytologi (Cath Maige Tuired, Táin Bó Cúailnge)." },
+        howToStart: { en: ["Stand firmly in your truth and honor corvids respectfully in nature."], sv: ["Stå stadigt i din egen sanning och respektera kråkfåglar i naturen."] },
+        altarAndOfferings: { candles: { en: "Black, Deep Red, Silver", sv: "Svart, Mörkrött, Silver" }, crystals: { en: "Black Obsidian, Garnet, Hematite", sv: "Svart Obsidian, Granat, Hematit" }, herbs: { en: "Juniper, rowan, rosemary", sv: "Enbär, rönn, rosmarin" }, offerings: { en: "Red wine, black tea, apples, blackberries", sv: "Rödvin, svart te, äpplen, björnbär" } },
+        prayer: { en: "Morrígan, Guardian of Sovereignty, grant me courage to stand in my truth and walk unafraid through change.", sv: "Morrígan, suveränitetens väktare, ge mig modet att stå i min sanning och gå orädd genom förändring." }
+    },
+    {
+        id: "brigid", name: "Brigid", pantheon: "Celtic",
+        title: { en: "Goddess of the Hearth, Poetry & Healing", sv: "Härdens, poesins & läkekonstens gudinna" },
+        domains: { en: "Hearth & home, healing, poetry, creative craft", sv: "Härd & hem, läkning, poesi, hantverk" },
+        epithets: [
+            { name: "Exalted One", desc: { en: "Patroness of poets, healers, and smiths.", sv: "Beskyddarinna av poeter, helare och smeder." } }
+        ],
+        history: { en: "Irish goddess of the Tuatha Dé Danann honored at Imbolc (Feb 1–2), sacred wells, and Kildare's perpetual flame.", sv: "Irländsk gudinna ur Tuatha Dé Danann hyllad vid Imbolc (1–2 feb), heliga källor och elden i Kildare." },
+        howToStart: { en: ["Tend your home mindfully and keep a bowl of fresh spring water on your altar."], sv: ["Vårda hemmet med närvaro och ha en skål med rent källvatten på ditt altare."] },
+        altarAndOfferings: { candles: { en: "White, Orange, Gold", sv: "Vitt, Orange, Guld" }, crystals: { en: "Carnelian, Sunstone, Moss Agate", sv: "Karneol, Solsten, Mossagat" }, herbs: { en: "Chamomile, rosemary, oats", sv: "Kamomill, rosmarin, havre" }, offerings: { en: "Fresh bread, butter, milk, honey, poetry", sv: "Nybakat bröd, smör, mjölk, honung, poesi" } },
+        prayer: { en: "Bright Brigid of the Hearth and Well, kindle inspiration in my hands and bless my home.", sv: "Strålande Brigid av härden och källan, tänd inspirationens låga i mina händer och välsigna mitt hem." }
+    },
+    {
+        id: "odin", name: "Odin", pantheon: "Norse",
+        title: { en: "God of Wisdom, Runes & Poetry", sv: "Visdomens, runornas & skaldekonstens gud" },
+        domains: { en: "Wisdom, runes, study, poetry, strategy", sv: "Visdom, runor, kunskap, poesi, strategi" },
+        epithets: [{ name: "Hár (The High One)", desc: { en: "Speaker of the Hávamál.", sv: "Talaren i Hávamál." } }],
+        history: { en: "Won the runes on Yggdrasil and travels with ravens Huginn and Muninn.", sv: "Vann runorna i Yggdrasil och följs av korparna Hugin och Munin." },
+        howToStart: { en: ["Study runes, read Hávamál, and offer water, coffee, or mead."], sv: ["Studera runor, läs Hávamál och erbjud vatten, kaffe eller mjöd."] },
+        altarAndOfferings: { candles: { en: "Dark Blue, Grey, Gold", sv: "Mörkblått, Grått, Guld" }, crystals: { en: "Lapis Lazuli, Labradorite, Smoky Quartz", sv: "Lapis Lazuli, Labradorit, Rökkvarts" }, herbs: { en: "Ash, juniper, pine", sv: "Ask, enbär, tall" }, offerings: { en: "Mead, black coffee, water, poetry", sv: "Mjöd, svart kaffe, vatten, poesi" } },
+        prayer: { en: "Hail Odin, Finder of the Runes! Sharpen my thought and guide my quest for truth.", sv: "Hell Oden, runornas finnare! Skärp min tanke och vägled min strävan efter sanning." }
+    },
+    {
+        id: "loki", name: "Loki", pantheon: "Norse",
+        title: { en: "God of Catalyst, Wit & Shapeshifting", sv: "Katalysatorns, kvickhetens & hamnskiftets gud" },
+        domains: { en: "Adaptability, humor, breaking stagnation", sv: "Anpassningsförmåga, humor, bryta stagnation" },
+        epithets: [{ name: "Lopt", desc: { en: "Sky-treader and clever problem-solver.", sv: "Snabbtänkt problemlösare." } }],
+        history: { en: "Shapeshifting catalyst in the Eddas who challenges rigidity and sparks change.", sv: "Hamnskiftare och katalysator i Eddan som utmanar stelbenthet och skapar förändring." },
+        howToStart: { en: ["Approach with humor, honesty, and openness to change."], sv: ["Närma dig med humor, ärlighet och öppenhet för förändring."] },
+        altarAndOfferings: { candles: { en: "Red, Orange, Green", sv: "Rött, Orange, Grönt" }, crystals: { en: "Carnelian, Sunstone, Labradorite", sv: "Karneol, Solsten, Labradorit" }, herbs: { en: "Cinnamon, ginger, nettle", sv: "Kanel, ingefära, brännässla" }, offerings: { en: "Spiced tea, cinnamon sweets, coffee", sv: "Kryddigt te, kanelgodis, kaffe" } },
+        prayer: { en: "Hail Loki, Swift-Witted Catalyst! Spark humor in heavy days and help me adapt with creativity.", sv: "Hell Loke, kvicktänkte katalysator! Tänd humor i tunga dagar och hjälp mig anpassa mig med kreativitet." }
+    },
+    {
+        id: "bastet", name: "Bastet", pantheon: "Egyptian",
+        title: { en: "Goddess of Home, Cats & Gentle Protection", sv: "Hemmets, katternas & beskyddets gudinna" },
+        domains: { en: "Home sanctuary, cats, joy, music, protection", sv: "Hemfrid, katter, glädje, musik, beskydd" },
+        epithets: [{ name: "Lady of Bubastis", desc: { en: "Celebrated with music and joyful dance.", sv: "Hyllad med musik och glädjefylld dans." } }],
+        history: { en: "Ancient Egyptian feline deity uniting lioness protection with domestic warmth.", sv: "Forntida egyptisk kattgudinna som förenar beskyddande styrka med hemmets värme." },
+        howToStart: { en: ["In Kemetic practice, consume food/drink offerings after prayer ('reversion of offerings')."], sv: ["I kemetisk sed äter/dricker man själv mat- och dryckesoffer efter bönen."] },
+        altarAndOfferings: { candles: { en: "Gold, White, Turquoise", sv: "Guld, Vitt, Turkos" }, crystals: { en: "Tiger's Eye, Carnelian, Sunstone", sv: "Tigeröga, Karneol, Solsten" }, herbs: { en: "Catnip, frankincense, cinnamon", sv: "Kattmynta, frankincense, kanel" }, offerings: { en: "Cool water, milk, honey, music", sv: "Svalt vatten, mjölk, honung, musik" } },
+        prayer: { en: "Dua Bastet, Guardian of Home and Joy! Watch over my sanctuary and fill these rooms with warmth.", sv: "Dua Bastet, hemmets och glädjens väktare! Vaka över min fristad och fyll rummen med värme." }
+    },
+    {
+        id: "anubis", name: "Anubis (Inpu)", pantheon: "Egyptian",
+        title: { en: "God of Thresholds, Protection & Balance", sv: "Trösklarnas, beskyddets & balansens gud" },
+        domains: { en: "Protection, transitions, grief comfort, truth", sv: "Beskydd, övergångar, tröst i sorg, sanning" },
+        epithets: [{ name: "Tepy-dju-ef", desc: { en: "Watchful jackal upon the high ridge.", sv: "Vaksam väktare på höjden." } }],
+        history: { en: "Ancient jackal god overseeing the Weighing of the Heart against Ma'at's feather of truth.", sv: "Forntida schakalgud som övervakade Hjärtats vägning mot Ma'ats fjäder." },
+        howToStart: { en: ["Place cool water, frankincense, and a black or gold candle with quiet respect."], sv: ["Ställ fram svalt vatten, frankincense och ett svart eller guldfärgat ljus med respekt."] },
+        altarAndOfferings: { candles: { en: "Black, Gold, White", sv: "Svart, Guld, Vitt" }, crystals: { en: "Black Obsidian, Hematite, Onyx", sv: "Svart Obsidian, Hematit, Onyx" }, herbs: { en: "Frankincense, myrrh, cedar", sv: "Frankincense, myrra, cederträ" }, offerings: { en: "Cool water, dark bread, honey", sv: "Svalt vatten, mörkt bröd, honung" } },
+        prayer: { en: "Dua Anubis, Guardian of the Scales of Truth, steady my heart and guide me in balance.", sv: "Dua Anubis, sanningens vågskåls väktare, stadga mitt hjärta och led mig i balans." }
+    },
+    {
+        id: "isis", name: "Isis (Aset)", pantheon: "Egyptian",
+        title: { en: "Goddess of Magic, Healing & Wisdom", sv: "Magins, läkekonstens & visdomens gudinna" },
+        domains: { en: "Magic (Heka), healing, wisdom, protection", sv: "Magi (Heka), läkning, visdom, beskydd" },
+        epithets: [{ name: "Weret-Hekau", desc: { en: "Great of Magic.", sv: "Stor i magi." } }],
+        history: { en: "Supreme mistress of Heka (sacred magic) and healing across ancient Egypt.", sv: "Högsta härskarinna över Heka (helig magi) och läkekonst i det forntida Egypten." },
+        howToStart: { en: ["Invoke Isis before spellwork or healing rituals with fresh water and frankincense."], sv: ["Åkalla Isis före spells eller läkeritualer med friskt vatten och frankincense."] },
+        altarAndOfferings: { candles: { en: "Gold, Royal Blue, Turquoise", sv: "Guld, Kungsblått, Turkos" }, crystals: { en: "Lapis Lazuli, Turquoise, Clear Quartz", sv: "Lapis Lazuli, Turkos, Bergkristall" }, herbs: { en: "Frankincense, myrrh, rose", sv: "Frankincense, myrra, ros" }, offerings: { en: "Cool water, bread, milk, honey", sv: "Svalt vatten, bröd, mjölk, honung" } },
+        prayer: { en: "Dua Aset, Great of Magic, spread your protective wings over my craft and bless my words.", sv: "Dua Aset, stor i magi, bred ut dina beskyddande vingar över mitt hantverk och välsigna mina ord." }
+    }
+];
+
+const ZODIAC_SIGNS = [
+    { id: "aries", name: { en: "Aries", sv: "Väduren" }, symbol: "♈", dates: { en: "Mar 21 – Apr 19", sv: "21 mar – 19 apr" }, element: "Fire", ruler: "Mars", keywords: { en: "Boldness, initiative, courage", sv: "Djärvhet, initiativkraft, mod" }, overview: { en: "Fearless pioneer fire ruled by Mars.", sv: "Orädd pionjäreld styrd av Mars." }, planets: { sun: { en: "Bold, independent core identity.", sv: "Djärv och självständig kärna." }, moon: { en: "Fast, direct emotions.", sv: "Snabba och direkta känslor." }, rising: { en: "Energetic first impression.", sv: "Energisk utstrålning." }, mercury: { en: "Quick, straight communication.", sv: "Snabb och rak kommunikation." }, venus: { en: "Passionate, direct love.", sv: "Passionerad och rak kärlek." }, mars: { en: "Boundless drive and courage.", sv: "Gränslöst driv och mod." } } },
+    { id: "taurus", name: { en: "Taurus", sv: "Oxen" }, symbol: "♉", dates: { en: "Apr 20 – May 20", sv: "20 apr – 20 maj" }, element: "Earth", ruler: "Venus", keywords: { en: "Sensuality, stability, devotion", sv: "Sensualitet, stabilitet, hängivenhet" }, overview: { en: "Grounded, sensual earth ruled by Venus.", sv: "Jordnära och sensuell energi styrd av Venus." }, planets: { sun: { en: "Steady and grounded identity.", sv: "Stadig och jordad identitet." }, moon: { en: "Exalted Moon—craves peace and cozy security.", sv: "Upphöjd Måne – längtar efter frid och trygghet." }, rising: { en: "Calm, composed presence.", sv: "Lugn och samlad utstrålning." }, mercury: { en: "Thoughtful, practical mind.", sv: "Eftertänksamt och praktiskt sinne." }, venus: { en: "Venus at home—loyal, tactile romance.", sv: "Venus hemma – lojal och varm kärlek." }, mars: { en: "Patient, persistent effort.", sv: "Tålmodig och ihärdig kraft." } } },
+    { id: "gemini", name: { en: "Gemini", sv: "Tvillingarna" }, symbol: "♊", dates: { en: "May 21 – Jun 20", sv: "21 maj – 20 jun" }, element: "Air", ruler: "Mercury", keywords: { en: "Curiosity, wit, communication", sv: "Nyfikenhet, kvickhet, kommunikation" }, overview: { en: "Curious air ruled by Mercury.", sv: "Nyfiken luft styrd av Merkurius." }, planets: { sun: { en: "Curious and adaptable core.", sv: "Nyfiken och flexibel kärna." }, moon: { en: "Processes feelings via talk and thought.", sv: "Bearbetar känslor genom samtal och tanke." }, rising: { en: "Observant, engaging aura.", sv: "Observant och social utstrålning." }, mercury: { en: "Mercury at home—razor-sharp wit.", sv: "Merkurius hemma – kvickt intellekt." }, venus: { en: "Playful, intellectual chemistry.", sv: "Lekfull och mental kemi i kärlek." }, mars: { en: "Idea-driven energy.", sv: "Idérik drivkraft." } } },
+    { id: "cancer", name: { en: "Cancer", sv: "Kräftan" }, symbol: "♋", dates: { en: "Jun 21 – Jul 22", sv: "21 jun – 22 jul" }, element: "Water", ruler: "Moon", keywords: { en: "Intuition, nurturing, sanctuary", sv: "Intuition, omsorg, trygg fristad" }, overview: { en: "Intuitive water ruled by the Moon.", sv: "Intuitivt vatten styrt av Månen." }, planets: { sun: { en: "Protective, heart-led identity.", sv: "Beskyddande och hjärtstyrd kärna." }, moon: { en: "Moon at home—deep empathy and intuition.", sv: "Månen hemma – djup empati och intuition." }, rising: { en: "Gentle, nurturing aura.", sv: "Mjuk och omhändertagande utstrålning." }, mercury: { en: "Empathetic, feeling-led speech.", sv: "Inkännande kommunikation." }, venus: { en: "Devoted, tender affection.", sv: "Hängiven och öm kärlek." }, mars: { en: "Protective drive for loved ones.", sv: "Stark vilja att skydda sina nära." } } },
+    { id: "leo", name: { en: "Leo", sv: "Lejonet" }, symbol: "♌", dates: { en: "Jul 23 – Aug 22", sv: "23 jul – 22 aug" }, element: "Fire", ruler: "Sun", keywords: { en: "Radiance, creativity, heart", sv: "Utstrålning, kreativitet, hjärta" }, overview: { en: "Radiant fire ruled by the Sun.", sv: "Strålande eld styrd av Solen." }, planets: { sun: { en: "Sun at home—warm, expressive core.", sv: "Solen hemma – varm och uttrycksfull kärna." }, moon: { en: "Warm-hearted and fiercely loyal.", sv: "Varmhjärtad och djupt lojal." }, rising: { en: "Sunlit, charismatic presence.", sv: "Solig och karismatisk närvaro." }, mercury: { en: "Warm, inspiring speaker.", sv: "Varm och inspirerande talare." }, venus: { en: "Generous, bold romance.", sv: "Generös och helhjärtad romantik." }, mars: { en: "Creative, passionate drive.", sv: "Kreativ och passionerad kraft." } } },
+    { id: "virgo", name: { en: "Virgo", sv: "Jungfrun" }, symbol: "♍", dates: { en: "Aug 23 – Sep 22", sv: "23 aug – 22 sep" }, element: "Earth", ruler: "Mercury", keywords: { en: "Discernment, craft, healing", sv: "Urskiljning, hantverk, läkning" }, overview: { en: "Thoughtful earth ruled by Mercury.", sv: "Eftertänksam jord styrd av Merkurius." }, planets: { sun: { en: "Observant, helpful core identity.", sv: "Observant och hjälpsam kärna." }, moon: { en: "Finds calm in order and care.", sv: "Finner lugn i ordning och omsorg." }, rising: { en: "Attentive, grounded manner.", sv: "Uppmärksam och samlad utstrålning." }, mercury: { en: "Analytical precision.", sv: "Analytisk skärpa." }, venus: { en: "Devoted through thoughtful care.", sv: "Visar kärlek genom praktisk omtanke." }, mars: { en: "Methodical, steady effort.", sv: "Metodisk och noggrann handling." } } },
+    { id: "libra", name: { en: "Libra", sv: "Vågen" }, symbol: "♎", dates: { en: "Sep 23 – Oct 22", sv: "23 sep – 22 okt" }, element: "Air", ruler: "Venus", keywords: { en: "Harmony, balance, partnership", sv: "Harmoni, balans, partnerskap" }, overview: { en: "Harmonious air ruled by Venus.", sv: "Harmonisk luft styrd av Venus." }, planets: { sun: { en: "Balance-seeking core identity.", sv: "Balanssökande kärna." }, moon: { en: "Craves peaceful connection.", sv: "Längtar efter harmoniska relationer." }, rising: { en: "Graceful, diplomatic aura.", sv: "Graciös och diplomatisk utstrålning." }, mercury: { en: "Fair, balanced perspective.", sv: "Nyanserad kommunikation." }, venus: { en: "Venus at home—romantic partnership.", sv: "Venus hemma – romantiskt partnerskap." }, mars: { en: "Fights for fairness.", sv: "Drivs av rättvisa och balans." } } },
+    { id: "scorpio", name: { en: "Scorpio", sv: "Skorpionen" }, symbol: "♏", dates: { en: "Oct 23 – Nov 21", sv: "23 okt – 21 nov" }, element: "Water", ruler: "Pluto & Mars", keywords: { en: "Depth, intensity, rebirth", sv: "Djup, intensitet, pånyttfödelse" }, overview: { en: "Deep water of transformation.", sv: "Djupt vatten av transformation." }, planets: { sun: { en: "Intense, resilient identity.", sv: "Intensiv och uthållig kärna." }, moon: { en: "Piercing emotional intuition.", sv: "Knivskarp känslomässig intuition." }, rising: { en: "Magnetic, perceptive aura.", sv: "Magnetisk och skarpsynt utstrålning." }, mercury: { en: "Investigative, penetrating mind.", sv: "Undersökande och skarpsynt tanke." }, venus: { en: "All-in devotion and magnetic passion.", sv: "Allt-eller-inget-hängivenhet och magnetisk passion." }, mars: { en: "Unstoppable strategic willpower.", sv: "Ostoppbar viljekraft." } } },
+    { id: "sagittarius", name: { en: "Sagittarius", sv: "Skytten" }, symbol: "♐", dates: { en: "Nov 22 – Dec 21", sv: "22 nov – 21 dec" }, element: "Fire", ruler: "Jupiter", keywords: { en: "Freedom, adventure, wisdom", sv: "Frihet, äventyr, visdom" }, overview: { en: "Expansive fire ruled by Jupiter.", sv: "Vidsträckt eld styrd av Jupiter." }, planets: { sun: { en: "Adventurous, truth-seeking core.", sv: "Äventyrlig och sanningssökande kärna." }, moon: { en: "Optimistic, freedom-loving heart.", sv: "Optimistiskt och frihetsälskande hjärta." }, rising: { en: "Open, enthusiastic aura.", sv: "Öppen och entusiastisk utstrålning." }, mercury: { en: "Big-picture philosopher.", sv: "Helhetstänkare." }, venus: { en: "Playful, exploratory romance.", sv: "Lekfull och äventyrlig kärlek." }, mars: { en: "Bold pursuit of horizons.", sv: "Djärvt driv mot nya horisonter." } } },
+    { id: "capricorn", name: { en: "Capricorn", sv: "Stenbocken" }, symbol: "♑", dates: { en: "Dec 22 – Jan 19", sv: "22 dec – 19 jan" }, element: "Earth", ruler: "Saturn", keywords: { en: "Ambition, discipline, legacy", sv: "Ambition, disciplin, långsiktighet" }, overview: { en: "Steady earth ruled by Saturn.", sv: "Stadig jord styrd av Saturnus." }, planets: { sun: { en: "Ambitious, grounded identity.", sv: "Målmedveten och jordad kärna." }, moon: { en: "Composed, dependable emotions.", sv: "Samlade och pålitliga känslor." }, rising: { en: "Dignified, steady presence.", sv: "Värdig och stadig utstrålning." }, mercury: { en: "Strategic, pragmatic mind.", sv: "Strategiskt och pragmatiskt sinne." }, venus: { en: "Loyal, lasting commitment.", sv: "Lojal och långsiktig kärlek." }, mars: { en: "Exalted Mars—relentless discipline.", sv: "Upphöjd Mars – uthållig disciplin." } } },
+    { id: "aquarius", name: { en: "Aquarius", sv: "Vattumannen" }, symbol: "♒", dates: { en: "Jan 20 – Feb 18", sv: "20 jan – 18 feb" }, element: "Air", ruler: "Uranus & Saturn", keywords: { en: "Originality, vision, independence", sv: "Originalitet, vision, oberoende" }, overview: { en: "Visionary air of individuality.", sv: "Visionär luft av självständighet." }, planets: { sun: { en: "Original, independent identity.", sv: "Originell och självständig kärna." }, moon: { en: "Needs intellectual space and freedom.", sv: "Behöver frihet och eget utrymme." }, rising: { en: "Distinctive, forward-looking aura.", sv: "Särpräglad och nytänkande utstrålning." }, mercury: { en: "Innovative pattern-spotter.", sv: "Innovativ och originell tanke." }, venus: { en: "Friendship-rooted, free love.", sv: "Vänskapsbaserad och fri kärlek." }, mars: { en: "Unconventional action.", sv: "Okonventionell drivkraft." } } },
+    { id: "pisces", name: { en: "Pisces", sv: "Fiskarna" }, symbol: "♓", dates: { en: "Feb 19 – Mar 20", sv: "19 feb – 20 mar" }, element: "Water", ruler: "Neptune & Jupiter", keywords: { en: "Empathy, dreams, mysticism", sv: "Empati, drömmar, mystik" }, overview: { en: "Dreamy water of empathy and art.", sv: "Drömskt vatten av empati och konst." }, planets: { sun: { en: "Compassionate, mystical core.", sv: "Medkännande och mystisk kärna." }, moon: { en: "Poetic, intuitive inner ocean.", sv: "Poetiskt och intuitivt inre hav." }, rising: { en: "Dreamy, gentle aura.", sv: "Drömsk och mjuk utstrålning." }, mercury: { en: "Poetic, visual communicator.", sv: "Poetisk och bildrik kommunikatör." }, venus: { en: "Exalted Venus—dreamy soul romance.", sv: "Upphöjd Venus – drömsk romantik." }, mars: { en: "Intuitive, compassionate flow.", sv: "Intuitiv och mjuk drivkraft." } } }
+];
+
+const LIFE_PATH_NUMBERS = [
+    { num: "1", title: { en: "The Pioneer & Leader", sv: "Pionjären & Ledaren" }, desc: { en: "Natural trailblazer meant to lead and innovate.", sv: "Naturlig banbrytare menad att leda och skapa nytt." } },
+    { num: "2", title: { en: "The Peacemaker & Intuitive", sv: "Fredsmäklaren & Intuitiven" }, desc: { en: "Attuned to harmony, empathy, and intuition.", sv: "Lyhörd för harmoni, empati och intuition." } },
+    { num: "3", title: { en: "The Creator & Communicator", sv: "Skaparen & Kommunikatören" }, desc: { en: "Expresses truth through words, art, and joy.", sv: "Uttrycker sanning genom ord, konst och glädje." } },
+    { num: "4", title: { en: "The Builder & Guardian", sv: "Byggaren & Väktaren" }, desc: { en: "Turns dreams into lasting reality step by step.", sv: "Förvandlar drömmar till hållbar verklighet steg för steg." } },
+    { num: "5", title: { en: "The Free Spirit & Catalyst", sv: "Fria Själen & Katalysatorn" }, desc: { en: "Thrives on freedom, curiosity, and transformation.", sv: "Blomstrar i frihet, nyfikenhet och förändring." } },
+    { num: "6", title: { en: "The Nurturer & Alchemist", sv: "Vårdaren & Alkemisten" }, desc: { en: "Heart-centered caretaker of home and harmony.", sv: "Hjärtstyrd omsorgsgivare för hem och harmoni." } },
+    { num: "7", title: { en: "The Mystic & Seeker", sv: "Mystikern & Sökaren" }, desc: { en: "Drawn to tarot, wisdom, and hidden truths.", sv: "Dras till tarot, visdom och dolda sanningar." } },
+    { num: "8", title: { en: "The Manifestor & Sovereign", sv: "Manifestören & Suveränen" }, desc: { en: "Masters abundance, leadership, and integrity.", sv: "Bemästrar överflöd, ledarskap och integritet." } },
+    { num: "9", title: { en: "The Humanitarian & Old Soul", sv: "Humanisten & Gamla Själen" }, desc: { en: "Carries wisdom, generosity, and completion.", sv: "Bär visdom, generositet och fullbordan." } },
+    { num: "11", title: { en: "Master Number 11 • Spiritual Illuminator", sv: "Mästartal 11 • Den Andlige Upplysaren" }, desc: { en: "Amplified intuition and spiritual insight.", sv: "Förstärkt intuition och andlig insikt." } },
+    { num: "22", title: { en: "Master Number 22 • Master Builder", sv: "Mästartal 22 • Mästerbyggaren" }, desc: { en: "Unites spiritual vision with practical structure.", sv: "Förenar andlig vision med praktisk struktur." } },
+    { num: "33", title: { en: "Master Number 33 • Master Teacher", sv: "Mästartal 33 • Mästerläraren" }, desc: { en: "Radiates compassionate healing and wisdom.", sv: "Utstrålar medkännande läkning och visdom." } }
+];
+
+const ANGEL_NUMBERS = [
+    { num: "111", meaning: { en: "New beginnings & manifestation portal.", sv: "Nystart & manifestationsportal." } },
+    { num: "222", meaning: { en: "Divine timing, harmony & trust.", sv: "Gudomlig tajming, harmoni & tillit." } },
+    { num: "333", meaning: { en: "Creative expansion & guide support.", sv: "Kreativ expansion & stöd från guider." } },
+    { num: "444", meaning: { en: "Fierce protection & grounded stability.", sv: "Starkt beskydd & jordad stabilitet." } },
+    { num: "777", meaning: { en: "Spiritual awakening, luck & synchronicity.", sv: "Andligt uppvaknande, tur & synkronicitet." } },
+    { num: "888", meaning: { en: "Infinite abundance & karmic harvest.", sv: "Oändligt överflöd & karmisk skörd." } },
+    { num: "1111", meaning: { en: "Awakening gateway—make a wish.", sv: "Uppvaknandets port – önska dig något." } }
+];
+
+const BIRTH_CITIES = [
+    { id: "stockholm", name: "Stockholm, Sweden", lat: 59.33, lon: 18.07, tz: 1 },
+    { id: "eskilstuna", name: "Eskilstuna, Sweden", lat: 59.37, lon: 16.51, tz: 1 },
+    { id: "gothenburg", name: "Gothenburg, Sweden", lat: 57.71, lon: 11.97, tz: 1 },
+    { id: "malmo", name: "Malmö, Sweden", lat: 55.60, lon: 13.00, tz: 1 },
+    { id: "oslo", name: "Oslo, Norway", lat: 59.91, lon: 10.75, tz: 1 },
+    { id: "copenhagen", name: "Copenhagen, Denmark", lat: 55.68, lon: 12.57, tz: 1 },
+    { id: "helsinki", name: "Helsinki, Finland", lat: 60.17, lon: 24.94, tz: 2 },
+    { id: "london", name: "London, United Kingdom", lat: 51.51, lon: -0.13, tz: 0 },
+    { id: "paris", name: "Paris, France", lat: 48.86, lon: 2.35, tz: 1 },
+    { id: "madrid", name: "Madrid, Spain", lat: 40.42, lon: -3.70, tz: 1 },
+    { id: "berlin", name: "Berlin, Germany", lat: 52.52, lon: 13.40, tz: 1 },
+    { id: "lisbon", name: "Lisbon, Portugal", lat: 38.72, lon: -9.14, tz: 0 },
+    { id: "newyork", name: "New York, USA", lat: 40.71, lon: -74.01, tz: -5 },
+    { id: "losangeles", name: "Los Angeles, USA", lat: 34.05, lon: -118.24, tz: -8 },
+    { id: "sydney", name: "Sydney, Australia", lat: -33.87, lon: 151.21, tz: 10 },
+    { id: "custom", name: "Custom Coordinates (Lat / Lon / UTC)...", lat: 59.33, lon: 18.07, tz: 1 }
+];
