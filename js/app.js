@@ -1,7 +1,3 @@
-// ==========================================
-// WITCHTOK GRIMOIRE & TAROT - MAIN APP LOGIC
-// ==========================================
-
 let journalEntries = [];
 const STORAGE_KEY = "min_tarotdagbok_entries_v1";
 const HEMISPHERE_KEY = "witchtok_grimoire_hemisphere_v1";
@@ -1193,7 +1189,8 @@ function renderSpellsSectionUI() {
             { id: "Abundance & Money", label: isSv ? "Överflöd & Pengar" : "Abundance & Money" },
             { id: "Protection", label: isSv ? "Skydd" : "Protection" },
             { id: "Love & Harmony", label: isSv ? "Kärlek & Harmoni" : "Love & Harmony" },
-            { id: "Cleansing & Peace", label: isSv ? "Rening & Lugn" : "Cleansing & Peace" }
+            { id: "Cleansing & Peace", label: isSv ? "Rening & Lugn" : "Cleansing & Peace" },
+            { id: "Intuition & Clarity", label: isSv ? "Intuition & Klarhet" : "Intuition & Clarity" }
         ];
         filterBox.innerHTML = cats.map(c => `<button type="button" onclick="setSpellFilter('${c.id}')" class="px-3 py-1 rounded-full text-xs font-medium ${activeSpellCategory === c.id ? 'bg-mystic-700 text-mystic-goldLight border border-mystic-gold/40' : 'bg-mystic-950 text-slate-400 border border-mystic-700 hover:text-slate-200'}">${escapeHtml(c.label)}</button>`).join('');
     }
@@ -1248,11 +1245,16 @@ function getDeitySvg(deityId) {
         freyja: `<path d="M18 4c-5 1-10 6-12 14"/><circle cx="16.5" cy="16.5" r="2.5"/>`,
         morrigan: `<path d="M20 4c-7 2-12 7-15 16"/><path d="M9 12l4-2"/>`,
         brigid: `<path d="M12 3c3.5 4 5.5 7 5.5 10.5a5.5 5.5 0 0 1-11 0C6.5 10 8.5 7 12 3z"/>`,
+        aphrodite: `<path d="M12 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/><path d="M12 14v7M9 18h6"/>`,
+        apollo: `<circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>`,
+        artemis: `<path d="M16 4a8 8 0 1 0 0 16 6.5 6.5 0 0 1 0-16z"/>`,
+        dionysus: `<path d="M12 3v18"/><path d="M8 7c2 2 6 2 8 0"/><path d="M8 13c2 2 6 2 8 0"/>`,
         odin: `<path d="M12 3v18"/><path d="M12 7l5-4"/><path d="M12 12l5-4"/>`,
         loki: `<path d="M7 12c0-2.5 2.5-3.5 5 0s5 2.5 5 0-2.5-3.5-5 0-5 2.5-5 0z"/>`,
         bastet: `<path d="M7 10l-1-5 4 3h4l4-3-1 5a6 6 0 0 1-10 0z"/>`,
         anubis: `<path d="M12 4v16"/><path d="M6 8h12"/>`,
-        isis: `<path d="M5 8c3 0 5 2 7 5 2-3 4-5 7-5v8c-3 0-5-1-7-3-2 2-4 3-7 3V8z"/>`
+        isis: `<path d="M5 8c3 0 5 2 7 5 2-3 4-5 7-5v8c-3 0-5-1-7-3-2 2-4 3-7 3V8z"/>`,
+        lilith: `<path d="M12 3a6 6 0 0 0 0 12 6 6 0 0 0 0-12z"/><path d="M12 15v6M9 18h6"/>`
     };
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="w-6 h-6 text-mystic-gold">${icons[deityId] || `<polygon points="12,3 14.5,9 21,9.5 16,14 17.5,20.5 12,17 6.5,20.5 8,14 3,9.5 9.5,9"/>`}</svg>`;
 }
@@ -1270,7 +1272,8 @@ function renderDeitiesSectionUI() {
             { id: "Greek", label: isSv ? "Grekisk" : "Greek" },
             { id: "Norse", label: isSv ? "Nordisk" : "Norse" },
             { id: "Celtic", label: isSv ? "Keltisk" : "Celtic" },
-            { id: "Egyptian", label: isSv ? "Egyptisk" : "Egyptian" }
+            { id: "Egyptian", label: isSv ? "Egyptisk" : "Egyptian" },
+            { id: "Mesopotamian", label: isSv ? "Mesopotamisk" : "Mesopotamian" }
         ];
         filterBox.innerHTML = pans.map(p => `<button type="button" onclick="setDeityFilter('${p.id}')" class="px-3 py-1 rounded-full text-xs font-medium ${activeDeityPantheon === p.id ? 'bg-mystic-700 text-mystic-goldLight border border-mystic-gold/40' : 'bg-mystic-950 text-slate-400 border border-mystic-700 hover:text-slate-200'}">${escapeHtml(p.label)}</button>`).join('');
     }
@@ -1336,102 +1339,4 @@ function renderDeities() {
                         <ol class="list-decimal list-inside space-y-1 leading-relaxed">${startArr.map(st => `<li>${escapeHtml(st)}</li>`).join('')}</ol>
                     </div>
                     ${d.altarAndOfferings ? `
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 p-3.5 rounded-xl bg-mystic-950 border border-mystic-800 text-xs">
-                        <div><strong class="text-mystic-gold">${escapeHtml(t('deity_candles_label'))}:</strong> ${escapeHtml(getLocalizedField(d.altarAndOfferings.candles))}</div>
-                        <div><strong class="text-mystic-gold">${escapeHtml(t('deity_crystals_label'))}:</strong> ${escapeHtml(getLocalizedField(d.altarAndOfferings.crystals))}</div>
-                        <div><strong class="text-mystic-gold">${escapeHtml(t('deity_herbs_label'))}:</strong> ${escapeHtml(getLocalizedField(d.altarAndOfferings.herbs))}</div>
-                        <div><strong class="text-mystic-gold">${escapeHtml(t('deity_offerings_label'))}:</strong> ${escapeHtml(getLocalizedField(d.altarAndOfferings.offerings))}</div>
-                    </div>` : ''}
-                    <div class="p-3.5 rounded-xl bg-mystic-950 border border-mystic-gold/40">
-                        <span class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold block mb-1">${escapeHtml(t('deity_prayer_label'))}</span>
-                        <p class="italic text-mystic-goldLight">"${escapeHtml(getLocalizedField(d.prayer))}"</p>
-                    </div>
-                </div>
-            </article>
-        `;
-    }).join('');
-}
-
-function renderSettingsSection() {
-    const container = document.getElementById('settings-content');
-    if (!container) return;
-    const isSv = currentLang === "sv";
-    container.innerHTML = `
-        <div class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl">
-            <div>
-                <h3 class="font-serif text-base font-semibold text-mystic-goldLight">${isSv ? "Lokal säkerhetskopia" : "Local Backup File"}</h3>
-                <p class="text-xs text-slate-400 mt-0.5">${isSv ? "All data sparas lokalt på din enhet." : "All data is stored locally on your device."}</p>
-            </div>
-            <div class="flex gap-2 w-full sm:w-auto">
-                <button type="button" onclick="exportJournal()" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-mystic-800 hover:bg-mystic-700 border border-mystic-600 text-xs font-medium text-slate-200">${isSv ? "Ladda ner" : "Download"}</button>
-                <label class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-mystic-800 hover:bg-mystic-700 border border-mystic-600 text-xs font-medium text-slate-200 text-center cursor-pointer">${isSv ? "Återställ" : "Restore"}<input type="file" accept=".json" onchange="importJournal(event)" class="hidden"></label>
-            </div>
-        </div>
-    `;
-}
-
-let entryToDelete = null;
-function openDeleteModal(id) {
-    entryToDelete = id;
-    const modal = document.getElementById('delete-modal');
-    if (!modal) return;
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-    const confirmBtn = document.getElementById('confirm-delete-btn');
-    if (confirmBtn) confirmBtn.onclick = () => { deleteEntry(entryToDelete); closeDeleteModal(); };
-}
-function closeDeleteModal() {
-    entryToDelete = null;
-    const modal = document.getElementById('delete-modal');
-    if (!modal) return;
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-}
-function deleteEntry(id) {
-    journalEntries = journalEntries.filter(e => e.id !== id);
-    persistEntriesToStorage();
-    renderHistory();
-    showToast(t('toast_deleted'));
-}
-
-function exportJournal() {
-    if (journalEntries.length === 0) { showToast(t('toast_no_backup')); return; }
-    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(journalEntries, null, 2));
-    const a = document.createElement('a');
-    a.href = dataStr;
-    a.download = `witchtok-grimoire-backup-${getLocalTodayString()}.json`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    showToast(t('toast_backup_dl'));
-}
-
-function importJournal(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        try {
-            const imported = JSON.parse(e.target.result);
-            const list = Array.isArray(imported) ? imported : [];
-            list.forEach(item => {
-                const id = item.id || Date.now().toString() + Math.random().toString(36).slice(2, 6);
-                if (!journalEntries.some(ex => ex.id === id)) journalEntries.push({ ...item, id });
-            });
-            journalEntries.sort((a, b) => String(b.date).localeCompare(String(a.date)));
-            persistEntriesToStorage();
-            renderHistory();
-            showToast(t('toast_backup_dl'));
-        } catch (err) {
-            showToast(t('toast_backup_err'));
-        }
-    };
-    reader.readAsText(file);
-    event.target.value = "";
-}
-
-window.addEventListener('DOMContentLoaded', () => {
-    setTodayDate();
-    loadEntriesFromStorage();
-    setLanguage(currentLang);
-});
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 p-3.5 rounded-xl bg-mystic-950 border border-mystic-800 text-
