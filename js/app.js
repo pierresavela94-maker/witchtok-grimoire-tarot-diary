@@ -1193,8 +1193,7 @@ function renderSpellsSectionUI() {
             { id: "Abundance & Money", label: isSv ? "Överflöd & Pengar" : "Abundance & Money" },
             { id: "Protection", label: isSv ? "Skydd" : "Protection" },
             { id: "Love & Harmony", label: isSv ? "Kärlek & Harmoni" : "Love & Harmony" },
-            { id: "Cleansing & Peace", label: isSv ? "Rening & Lugn" : "Cleansing & Peace" },
-            { id: "Intuition & Clarity", label: isSv ? "Intuition & Klarhet" : "Intuition & Clarity" }
+            { id: "Cleansing & Peace", label: isSv ? "Rening & Lugn" : "Cleansing & Peace" }
         ];
         filterBox.innerHTML = cats.map(c => `<button type="button" onclick="setSpellFilter('${c.id}')" class="px-3 py-1 rounded-full text-xs font-medium ${activeSpellCategory === c.id ? 'bg-mystic-700 text-mystic-goldLight border border-mystic-gold/40' : 'bg-mystic-950 text-slate-400 border border-mystic-700 hover:text-slate-200'}">${escapeHtml(c.label)}</button>`).join('');
     }
@@ -1249,16 +1248,11 @@ function getDeitySvg(deityId) {
         freyja: `<path d="M18 4c-5 1-10 6-12 14"/><circle cx="16.5" cy="16.5" r="2.5"/>`,
         morrigan: `<path d="M20 4c-7 2-12 7-15 16"/><path d="M9 12l4-2"/>`,
         brigid: `<path d="M12 3c3.5 4 5.5 7 5.5 10.5a5.5 5.5 0 0 1-11 0C6.5 10 8.5 7 12 3z"/>`,
-        aphrodite: `<path d="M5 17c0-6 3.5-10 7-10s7 4 7 10"/><path d="M4 17h16"/>`,
-        apollo: `<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>`,
-        artemis: `<path d="M16 4a8 8 0 1 0 0 16 6.5 6.5 0 0 1 0-16z"/>`,
-        dionysus: `<circle cx="12" cy="10" r="2"/><circle cx="9.5" cy="13.5" r="2"/><circle cx="14.5" cy="13.5" r="2"/><circle cx="12" cy="17" r="2"/>`,
         odin: `<path d="M12 3v18"/><path d="M12 7l5-4"/><path d="M12 12l5-4"/>`,
         loki: `<path d="M7 12c0-2.5 2.5-3.5 5 0s5 2.5 5 0-2.5-3.5-5 0-5 2.5-5 0z"/>`,
         bastet: `<path d="M7 10l-1-5 4 3h4l4-3-1 5a6 6 0 0 1-10 0z"/>`,
         anubis: `<path d="M12 4v16"/><path d="M6 8h12"/>`,
-        isis: `<path d="M5 8c3 0 5 2 7 5 2-3 4-5 7-5v8c-3 0-5-1-7-3-2 2-4 3-7 3V8z"/>`,
-        lilith: `<path d="M16 4a8 8 0 1 0 0 16 6.5 6.5 0 0 1 0-16z"/><path d="M12 16v5"/><path d="M9.5 18.5h5"/>`
+        isis: `<path d="M5 8c3 0 5 2 7 5 2-3 4-5 7-5v8c-3 0-5-1-7-3-2 2-4 3-7 3V8z"/>`
     };
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="w-6 h-6 text-mystic-gold">${icons[deityId] || `<polygon points="12,3 14.5,9 21,9.5 16,14 17.5,20.5 12,17 6.5,20.5 8,14 3,9.5 9.5,9"/>`}</svg>`;
 }
@@ -1276,8 +1270,7 @@ function renderDeitiesSectionUI() {
             { id: "Greek", label: isSv ? "Grekisk" : "Greek" },
             { id: "Norse", label: isSv ? "Nordisk" : "Norse" },
             { id: "Celtic", label: isSv ? "Keltisk" : "Celtic" },
-            { id: "Egyptian", label: isSv ? "Egyptisk" : "Egyptian" },
-            { id: "Mesopotamian", label: isSv ? "Mesopotamisk" : "Mesopotamian" }
+            { id: "Egyptian", label: isSv ? "Egyptisk" : "Egyptian" }
         ];
         filterBox.innerHTML = pans.map(p => `<button type="button" onclick="setDeityFilter('${p.id}')" class="px-3 py-1 rounded-full text-xs font-medium ${activeDeityPantheon === p.id ? 'bg-mystic-700 text-mystic-goldLight border border-mystic-gold/40' : 'bg-mystic-950 text-slate-400 border border-mystic-700 hover:text-slate-200'}">${escapeHtml(p.label)}</button>`).join('');
     }
