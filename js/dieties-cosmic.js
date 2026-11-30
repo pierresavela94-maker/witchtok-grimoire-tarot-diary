@@ -1,7 +1,3 @@
-// ==========================================
-// 15 DEITIES, 12 ZODIAC SIGNS, CITIES & NUMEROLOGY (BILINGUAL EN & SV)
-// ==========================================
-
 const DEITIES_GUIDE = [
     {
         id: "hekate", name: "Hekate", pantheon: "Greek",
@@ -25,7 +21,7 @@ const DEITIES_GUIDE = [
             candles: { en: "Black (protection & night), White (moonlight & purity), Red (torchlight)", sv: "Svart (beskydd & natt), Vitt (månljus & renhet), Rött (fackelsken)" },
             crystals: { en: "Black Obsidian, Moonstone, Labradorite, Black Tourmaline, Smoky Quartz", sv: "Svart Obsidian, Månsten, Labradorit, Svart Turmalin, Rökkvarts" },
             herbs: { en: "Frankincense, myrrh, mugwort, rosemary, lavender, bay leaf", sv: "Rökelseharts (frankincense), myrra, gråbo, rosmarin, lavendel, lagerblad" },
-            offerings: { en: "Red wine (classic ancient libation), grape juice, cold water, honey, olive oil, bread, dates. (Never leave garlic, onion, or chocolate outdoors as they are toxic to dogs).", sv: "Rött vin (klassiskt antikt dryckesoffer), druvjuice, kallt vatten, honung, olivolja, bröd, dadlar. (Lämna aldrig vitlök, lök eller choklad utomhus då det är giftigt för hundar)." }
+            offerings: { en: "Red wine, grape juice, cold water, honey, olive oil, bread, dates. (Never leave garlic, onion, or chocolate outdoors as they are toxic to dogs).", sv: "Rött vin, druvjuice, kallt vatten, honung, olivolja, bröd, dadlar. (Lämna aldrig vitlök, lök eller choklad utomhus då det är giftigt för hundar)." }
         },
         prayer: {
             en: "Hekate Phosphoros and Enodia, keeper of the keys and twin torches in the night, illuminate my path at the crossroads, guard my threshold, and sharpen my intuition.",
@@ -52,7 +48,7 @@ const DEITIES_GUIDE = [
         altarAndOfferings: {
             candles: { en: "Black, Deep Purple, Pink, or Spring Green", sv: "Svart, Mörklila, Rosa eller Vårgrönt" },
             crystals: { en: "Garnet (pomegranate seeds), Rose Quartz, Black Obsidian, Moss Agate, Amethyst", sv: "Granat (granatäppelkärnor), Rosenkvarts, Svart Obsidian, Mossagat, Ametist" },
-            herbs: { en: "Pomegranate, narcissus, mint, rose, lavender, rosemary", sv: "Granatäpple, narcisser, mynta (helig åt Persefone i myten), ros, lavendel, rosmarin" },
+            herbs: { en: "Pomegranate, narcissus, mint, rose, lavender, rosemary", sv: "Granatäpple, narcisser, mynta, ros, lavendel, rosmarin" },
             offerings: { en: "Pomegranate seeds or juice, honey, sweet wine, fresh flowers, dark chocolate, journaling on personal growth.", sv: "Granatäppelkärnor eller juice, honung, sött vin, färska blommor, mörk choklad och dagboksskrivande om personlig utveckling." }
         },
         prayer: {
@@ -70,8 +66,8 @@ const DEITIES_GUIDE = [
             { name: "Valfreyja (Lady of the Slain)", desc: { en: "Chooses half of those who fall in battle for her hall Fólkvangr, while Odin takes the other half.", sv: "Väljer hälften av de fallna till sin sal Folkvang, medan Oden tar den andra hälften." } }
         ],
         history: {
-            en: "In the Poetic and Prose Eddas, Freyja is the foremost goddess of the Vanir, sister of Freyr and daughter of Njord. She is the teacher of seiðr (Norse prophetic and trance magic), rides a chariot pulled by two cats, wears a falcon-feather cloak, and possesses the famed necklace Brísingamen.",
-            sv: "I den Poetiska och Prosaiska Eddan är Freja den främsta gudinnan bland vanerna, syster till Frej och dotter till Njord. Hon lärde ut sejd (fornnordisk spådoms- och transmagi), åker i en vagn dragen av två katter, bär falkhamn och äger det berömda halssmycket Brisingamen."
+            en: "In the Poetic and Prose Eddas, Freyja is the foremost goddess of the Vanir, sister of Freyr and daughter of Njord. She is the teacher of seiðr, rides a chariot pulled by two cats, wears a falcon-feather cloak, and possesses the famed necklace Brísingamen.",
+            sv: "I den Poetiska och Prosaiska Eddan är Freja den främsta gudinnan bland vanerna, syster till Frej och dotter till Njord. Hon lärde ut sejd, åker i en vagn dragen av två katter, bär falkhamn och äger det berömda halssmycket Brisingamen."
         },
         howToStart: {
             en: ["Freyja values self-respect, joy in your body, artistic creation, and kindness toward animals (especially cats).", "Set out a glass of mead, apple cider, or fresh water alongside flowers, amber, or gold jewelry.", "Practice tarot, runes, or trance meditation in her honor—she is the original mistress of seiðr."],
@@ -98,8 +94,8 @@ const DEITIES_GUIDE = [
             { name: "Nemain", desc: { en: "The fierce intensity that shatters stagnation and false comfort.", sv: "Den intensiva kraft som krossar stagnation och falsk trygghet." } }
         ],
         history: {
-            en: "In Irish mythology (including Cath Maige Tuired and Táin Bó Cúailnge), The Morrígan is a formidable goddess of the Tuatha Dé Danann, often appearing as a triple goddess or taking the form of a crow/raven. Her core domain is sovereignty—owning your inner authority, defending truth, and facing transformation head-on.",
-            sv: "I irländsk mytologi (bl.a. Cath Maige Tuired och Táin Bó Cúailnge) är The Morrígan en mäktig gudinna ur Tuatha Dé Danann som ofta tar gestalt av en kråka eller korp. Hennes kärndomän är suveränitet – att äga sin inre auktoritet, stå upp för sanningen och möta förändring rakryggad."
+            en: "In Irish mythology (Cath Maige Tuired and Táin Bó Cúailnge), The Morrígan is a formidable goddess of the Tuatha Dé Danann, often appearing as a triple goddess or taking the form of a crow/raven. Her core domain is sovereignty—owning your inner authority, defending truth, and facing transformation head-on.",
+            sv: "I irländsk mytologi (Cath Maige Tuired och Táin Bó Cúailnge) är The Morrígan en mäktig gudinna ur Tuatha Dé Danann som ofta tar gestalt av en kråka eller korp. Hennes kärndomän är suveränitet – att äga sin inre auktoritet, stå upp för sanningen och möta förändring rakryggad."
         },
         howToStart: {
             en: ["The Morrígan respects honesty, courage, and tangible action—standing up for yourself in daily life matters more than empty words.", "Read Irish mythology and observe corvids (crows and ravens) respectfully in nature.", "Write down fears or unhealthy compromises you are ready to release and place them on your altar."],
@@ -153,8 +149,8 @@ const DEITIES_GUIDE = [
             { name: "Pelagia / Euploia (Of the Sea)", desc: { en: "Born from sea foam and protector of safe voyages across water.", sv: "Född ur havsskummet och beskyddare av trygga sjöresor." } }
         ],
         history: {
-            en: "One of the twelve Olympians of ancient Greece, born from the sea foam near Cyprus (recounted in Hesiod's Theogony and the Homeric Hymns). Beyond romantic passion and beauty, she was widely worshipped as a protector of sailors, artists, and emotional harmony.",
-            sv: "En av de tolv olympiska gudarna i antikens Grekland, född ur havsskummet vid Cypern (skildrat i Hesiodos Theogonin och de Homeriska hymnerna). Utöver romantisk passion och skönhet dyrkades hon som sjöfarares, konstnärers och harmonins beskyddare."
+            en: "One of the twelve Olympians of ancient Greece, born from the sea foam near Cyprus (Hesiod's Theogony and Homeric Hymns). Beyond romantic passion and beauty, she was widely worshipped as a protector of sailors, artists, and emotional harmony.",
+            sv: "En av de tolv olympiska gudarna i antikens Grekland, född ur havsskummet vid Cypern (Hesiodos Theogonin och de Homeriska hymnerna). Utöver romantisk passion och skönhet dyrkades hon som sjöfarares, konstnärers och harmonins beskyddare."
         },
         howToStart: {
             en: ["Wash your hands (Khernips) and turn your daily skincare or bath into a mindful act of self-love in her honor.", "Arrange a small altar with a bowl of water, seashells, a mirror, fresh roses, and a pink or white candle.", "Call upon her to heal heartache and cultivate genuine tenderness toward yourself."],
@@ -163,7 +159,7 @@ const DEITIES_GUIDE = [
         altarAndOfferings: {
             candles: { en: "Pink, White, Seafoam Blue, or Copper", sv: "Rosa, Vitt, Havsblått eller Koppar" },
             crystals: { en: "Rose Quartz, Pearl, Aquamarine, Rhodochrosite, Copper", sv: "Rosenkvarts, Pärla, Akvamarin, Rodokrosit, Koppar" },
-            herbs: { en: "Rose, myrtle (her sacred plant in antiquity), vanilla, lavender, apple blossom", sv: "Ros, myrten (hennes heliga växt under antiken), vanilj, lavendel, äppelblom" },
+            herbs: { en: "Rose, myrtle, vanilla, lavender, apple blossom", sv: "Ros, myrten, vanilj, lavendel, äppelblom" },
             offerings: { en: "Sweet wine, rosewater, honey, pomegranate, apples, seashells, perfume, art, or poetry.", sv: "Sött vin, rosenvatten, honung, granatäpple, äpplen, snäckor, parfym, konst eller poesi." }
         },
         prayer: {
@@ -181,8 +177,8 @@ const DEITIES_GUIDE = [
             { name: "Mousagetes (Leader of the Muses)", desc: { en: "Protector of music, poetry, and artistic inspiration.", sv: "Beskyddare av musik, poesi och konstnärlig inspiration." } }
         ],
         history: {
-            en: "Son of Zeus and Leto and twin brother of Artemis. In ancient Greece, Apollo was the foremost god of prophecy (presiding over the Oracle of Delphi), music, archery, light, and healing. For tarot readers, Apollo is a classic patron of clarity and truth.",
-            sv: "Son till Zeus och Leto samt tvillingbror till Artemis. I antikens Grekland var Apollo profetians främste gud (vid oraklet i Delfi), samt gud över musik, bågskytte, ljus och läkekonst. För tarotläsare är Apollo en klassisk beskyddare av klarhet och sanning."
+            en: "Son of Zeus and Leto and twin brother of Artemis. In ancient Greece, Apollo was the foremost god of prophecy (Oracle of Delphi), music, archery, light, and healing. For tarot readers, Apollo is a classic patron of clarity and truth.",
+            sv: "Son till Zeus och Leto samt tvillingbror till Artemis. I antikens Grekland var Apollo profetians främste gud (vid oraklet i Delfi), samt gud över musik, bågskytte, ljus och läkekonst."
         },
         howToStart: {
             en: ["Light a candle in morning sunlight or play uplifting music as a simple devotional act.", "Ask for clarity before pulling tarot cards—bay laurel was Apollo's sacred plant used by the Pythia at Delphi.", "Keep your altar bright and clean with fresh water and solar symbols."],
@@ -191,7 +187,7 @@ const DEITIES_GUIDE = [
         altarAndOfferings: {
             candles: { en: "Yellow, Gold, White, or Orange", sv: "Gult, Guld, Vitt eller Orange" },
             crystals: { en: "Citrine, Sunstone, Clear Quartz, Tiger's Eye, Amber", sv: "Citrin, Solsten, Bergkristall, Tigeröga, Bärnsten" },
-            herbs: { en: "Bay laurel (sacred at Delphi), frankincense, sunflower, chamomile, cinnamon", sv: "Lagerblad (heligt i Delfi), frankincense, solros, kamomill, kanel" },
+            herbs: { en: "Bay laurel, frankincense, sunflower, chamomile, cinnamon", sv: "Lagerblad, frankincense, solros, kamomill, kanel" },
             offerings: { en: "Fresh water, wine, honey, bay leaves, playing or singing music, poetry, and art.", sv: "Friskt vatten, vin, honung, lagerblad, att spela eller sjunga musik, poesi och konst." }
         },
         prayer: {
@@ -205,12 +201,12 @@ const DEITIES_GUIDE = [
         domains: { en: "Independence, wilderness, animals, boundaries, archery, lunar intuition", sv: "Självständighet, vildmark, djur, gränser, bågskytte, månintuition" },
         epithets: [
             { name: "Agrotera (Of the Wild)", desc: { en: "Mistress of untamed forests, mountains, and wild creatures.", sv: "Härskarinnan över otämjda skogar, berg och vilda djur." } },
-            { name: "Phosphoros (Light-Bringer)", desc: { en: "Shares the title of torch-bearer, guiding travelers safely through night woods.", sv: "Bär liksom Hekate facklans titel och leder vandrare tryggt genom nattskogen." } },
+            { name: "Phosphoros (Light-Bringer)", desc: { en: "Shares the title of torch-bearer, guiding travelers safely through night woods.", sv: "Bär facklans titel och leder vandrare tryggt genom nattskogen." } },
             { name: "Soteira (Savior)", desc: { en: "Protector of young women, children, and those traveling alone.", sv: "Beskyddare av unga kvinnor, barn och ensamma resenärer." } }
         ],
         history: {
-            en: "Twin sister of Apollo and daughter of Zeus and Leto. In ancient Greek religion, Artemis was one of the most widely worshipped goddesses—fiercely independent, protector of wildlife and youth, and deeply connected to the wilderness and the crescent moon.",
-            sv: "Tvillingsyster till Apollo och dotter till Zeus och Leto. I antik grekisk religion var Artemis en av de mest dyrkade gudinnorna – starkt självständig, beskyddare av vilda djur och unga, samt djupt förbunden med vildmarken och månskäran."
+            en: "Twin sister of Apollo and daughter of Zeus and Leto. In ancient Greek religion, Artemis was fiercely independent, protector of wildlife and youth, and deeply connected to the wilderness and the crescent moon.",
+            sv: "Tvillingsyster till Apollo och dotter till Zeus och Leto. I antik grekisk religion var Artemis starkt självständig, beskyddare av vilda djur och unga, samt djupt förbunden med vildmarken och månskäran."
         },
         howToStart: {
             en: ["Spend mindful time outdoors in forests or parks and pick up litter to care for her wild domain.", "Honor her when strengthening personal independence, physical vitality, and firm boundaries.", "Place a crescent moon symbol, silver accents, and fresh water on your altar."],
@@ -219,7 +215,7 @@ const DEITIES_GUIDE = [
         altarAndOfferings: {
             candles: { en: "Silver, White, Forest Green, or Pale Blue", sv: "Silver, Vitt, Skogsgrönt eller Ljusblått" },
             crystals: { en: "Moonstone, Moss Agate, Clear Quartz, Labradorite, Green Aventurine", sv: "Månsten, Mossagat, Bergkristall, Labradorit, Grön Aventurin" },
-            herbs: { en: "Mugwort (Artemisia—named after her!), cedar, cypress, pine, chamomile", sv: "Gråbo (Artemisia – uppkallad efter henne!), cederträ, cypress, tall, kamomill" },
+            herbs: { en: "Mugwort (Artemisia), cedar, cypress, pine, chamomile", sv: "Gråbo (Artemisia), cederträ, cypress, tall, kamomill" },
             offerings: { en: "Fresh water, honey cakes, berries, herbal tea, protecting wildlife, and walking in nature.", sv: "Friskt vatten, honungskakor, bär, örtte, att värna djur och natur samt skogspromenader." }
         },
         prayer: {
@@ -236,16 +232,16 @@ const DEITIES_GUIDE = [
             { name: "Lusios (The Loosener)", desc: { en: "Dissolves anxiety and social armor so your authentic self can breathe.", sv: "Löser upp oro och sociala pansar så att ditt sanna jag får andas." } }
         ],
         history: {
-            en: "Son of Zeus and the mortal Semele, Dionysus is the twice-born Olympian god of wine, ritual ecstasy, theater, and spiritual liberation. Far deeper than mere partying, ancient Dionysian mysteries focused on shedding false masks, embracing life fully, and finding freedom.",
-            sv: "Son till Zeus och Semele; Dionysos är den två gånger födde olympiske guden över vin, rituell extas, teater och andlig befrielse. De antika dionysiska mysterierna handlade om att lägga av falska masker, omfamna livet fullt ut och finna inre frihet."
+            en: "Son of Zeus and Semele, Dionysus is the twice-born Olympian god of wine, ritual ecstasy, theater, and spiritual liberation. Ancient Dionysian mysteries focused on shedding false masks and finding inner freedom.",
+            sv: "Son till Zeus och Semele; Dionysos är den två gånger födde olympiske guden över vin, rituell extas, teater och andlig befrielse."
         },
         howToStart: {
-            en: ["Honor Dionysus by dancing freely, creating art without perfectionism, or allowing yourself genuine joy.", "Pour a libation of grape juice, wine, or water while affirming your right to live authentically.", "Include pinecones (for his thyrsus staff), ivy, or theatrical/artistic symbols on your altar."],
-            sv: ["Hedra Dionysos genom att dansa fritt, skapa konst utan perfektionism eller unna dig äkta livsglädje.", "Häll upp ett dryckesoffer av druvjuice, vin eller vatten medan du bekräftar din rätt att leva autentiskt.", "Ha tallkottar (för hans thyrsos-stav), murgröna eller teater-/konstsymboler på ditt altare."]
+            en: ["Honor Dionysus by dancing freely, creating art without perfectionism, or allowing yourself genuine joy.", "Pour a libation of grape juice, wine, or water while affirming your right to live authentically.", "Include pinecones, ivy, or theatrical/artistic symbols on your altar."],
+            sv: ["Hedra Dionysos genom att dansa fritt, skapa konst utan perfektionism eller unna dig äkta livsglädje.", "Häll upp ett dryckesoffer av druvjuice, vin eller vatten medan du bekräftar din rätt att leva autentiskt.", "Ha tallkottar, murgröna eller teater-/konstsymboler på ditt altare."]
         },
         altarAndOfferings: {
             candles: { en: "Purple, Deep Red, Green, or Gold", sv: "Lila, Mörkrött, Grönt eller Guld" },
-            crystals: { en: "Amethyst (traditionally linked to sobriety & Dionysian lore), Garnet, Citrine, Smoky Quartz", sv: "Ametist (traditionellt kopplad till måttfullhet & dionysisk myt), Granat, Citrin, Rökkvarts" },
+            crystals: { en: "Amethyst, Garnet, Citrine, Smoky Quartz", sv: "Ametist, Granat, Citrin, Rökkvarts" },
             herbs: { en: "Ivy, grapevine, pine, frankincense, cinnamon, mint", sv: "Murgröna, vinranka, tall, frankincense, kanel, mynta" },
             offerings: { en: "Red wine, grape juice, grapes, figs, honey, dancing, theater, and unapologetic self-expression.", sv: "Rött vin, druvjuice, vindruvor, fikon, honung, dans, teater och äkta självuttryck." }
         },
@@ -264,8 +260,8 @@ const DEITIES_GUIDE = [
             { name: "Vegtam (Way-Tamer)", desc: { en: "The cloaked wanderer who travels all nine realms in pursuit of hidden truth.", sv: "Den mantlade vandraren som reser genom alla nio världar i jakt på dold sanning." } }
         ],
         history: {
-            en: "In Norse mythology, Odin sacrificed his eye at Mímir's well and hung for nine nights on the world tree Yggdrasil to win the wisdom of the runes. He is accompanied by the ravens Huginn (Thought) and Muninn (Memory) and the wolves Geri and Freki.",
-            sv: "I nordisk mytologi offrade Oden sitt ena öga i Mimers brunn och hängde nio nätter i världsträdet Yggdrasil för att vinna runornas visdom. Han följs av korparna Hugin (Tanke) och Munin (Minne) samt vargarna Gere och Freke."
+            en: "In Norse mythology, Odin sacrificed his eye at Mímir's well and hung for nine nights on Yggdrasil to win the wisdom of the runes, accompanied by ravens Huginn and Muninn.",
+            sv: "I nordisk mytologi offrade Oden sitt ena öga i Mimers brunn och hängde nio nätter i Yggdrasil för att vinna runornas visdom, följd av korparna Hugin och Munin."
         },
         howToStart: {
             en: ["Odin values intellect, curiosity, and self-reliance—studying runes, history, or writing poetry is the finest devotion.", "Read stanzas from the Hávamál and journal your reflections.", "Offer a glass of water, black coffee, tea, or mead alongside a pen or rune set."],
@@ -291,18 +287,18 @@ const DEITIES_GUIDE = [
             { name: "Hveðrungr", desc: { en: "A poetic name signifying his transformative, ever-shifting essence.", sv: "Ett poetiskt namn (belagt i Völuspá) som syftar på hans föränderliga väsen." } }
         ],
         history: {
-            en: "In the Poetic and Prose Eddas, Loki is a complex, shapeshifting figure bound by blood-oath to Odin. Often misunderstood as purely villainous through later Christian lenses, Loki acts in myth as a catalyst—exposing hypocrisy, solving impossible problems with wit, and forcing stagnant worlds to evolve.",
-            sv: "I den Poetiska och Prosaiska Eddan är Loke en komplex hamnskiftare som svurit fostbrödralag med Oden. I myterna fungerar Loke ofta som en katalysator som avslöjar hyckleri, löser omöjliga problem med list och tvingar stagnerade världar att utvecklas."
+            en: "In the Poetic and Prose Eddas, Loki acts as a catalyst—exposing hypocrisy, solving impossible problems with wit, and forcing stagnant worlds to evolve.",
+            sv: "I den Poetiska och Prosaiska Eddan fungerar Loke som en katalysator som avslöjar hyckleri, löser omöjliga problem med list och tvingar stagnerade världar att utvecklas."
         },
         howToStart: {
-            en: ["Approach Loki with humor, honesty, and flexibility—he exposes self-deception quickly.", "Work with him when you feel stuck in rigid routines, need creative problem-solving, or are embracing your authentic quirks.", "Offer spiced tea, cinnamon sweets, or a lit candle while laughing at life's absurdities."],
-            sv: ["Närma dig Loke med humor, ärlighet och flexibilitet – han genomskådar självbedrägeri snabbt.", "Arbeta med honom när du fastnat i stela rutiner, behöver kreativ problemlösning eller vill omfamna ditt autentiska jag.", "Erbjud kryddigt te, kanelgodis eller ett tänt ljus och skratta åt livets tvära kast."]
+            en: ["Approach Loki with humor, honesty, and flexibility—he exposes self-deception quickly.", "Work with him when you feel stuck in rigid routines or need creative problem-solving.", "Offer spiced tea, cinnamon sweets, or a lit candle while laughing at life's absurdities."],
+            sv: ["Närma dig Loke med humor, ärlighet och flexibilitet – han genomskådar självbedrägeri snabbt.", "Arbeta med honom när du fastnat i stela rutiner eller behöver kreativ problemlösning.", "Erbjud kryddigt te, kanelgodis eller ett tänt ljus och skratta åt livets tvära kast."]
         },
         altarAndOfferings: {
             candles: { en: "Red, Orange, Green, or Gold", sv: "Rött, Orange, Grönt eller Guld" },
             crystals: { en: "Carnelian, Sunstone, Labradorite, Fire Agate, Citrine", sv: "Karneol, Solsten, Labradorit, Eldagat, Citrin" },
             herbs: { en: "Cinnamon, clove, ginger, nettle, dandelion", sv: "Kanel, kryddnejlika, ingefära, brännässla, maskros" },
-            offerings: { en: "Spiced cider, cinnamon candies, dark chocolate, coffee, whiskey, clever jokes, and embracing change.", sv: "Kryddad äppelmust, kanelgodis, mörk choklad, kaffe, whiskey, kvicka skämt och att våga förändring." }
+            offerings: { en: "Spiced cider, cinnamon candies, dark chocolate, coffee, whiskey, clever jokes.", sv: "Kryddad äppelmust, kanelgodis, mörk choklad, kaffe, whiskey, kvicka skämt." }
         },
         prayer: {
             en: "Hail Loki, Swift-Witted Catalyst and Shapeshifter! Spark humor in my heavy days, shatter what keeps me stuck, and help me adapt with fearless creativity.",
@@ -318,12 +314,12 @@ const DEITIES_GUIDE = [
             { name: "Lady of Bubastis", desc: { en: "Honored at her grand festival in Lower Egypt with music, joy, and celebration.", sv: "Hyllad vid sin stora festival i Bubastis i Nedre Egypten med musik, glädje och dans." } }
         ],
         history: {
-            en: "Bastet (or Bast) is one of ancient Egypt's most cherished goddesses, depicted as a cat or a lioness-headed woman who evolved into a protective feline deity. In Kemetic tradition, she unites the fierce guardianship of a lioness with the warmth, grace, and playfulness of a house cat.",
-            sv: "Bastet (eller Bast) är en av det forntida Egyptens mest älskade gudinnor, avbildad som en katt eller kvinna med katthuvud. I kemetisk tradition förenar hon lejoninnans beskyddande styrka med huskattens värme, grace och lekfullhet."
+            en: "Bastet is one of ancient Egypt's most cherished goddesses, uniting the fierce guardianship of a lioness with the warmth and grace of a house cat.",
+            sv: "Bastet är en av det forntida Egyptens mest älskade gudinnor som förenar lejoninnans beskyddande styrka med huskattens värme och grace."
         },
         howToStart: {
-            en: ["In Kemetic practice, edible offerings are respectfully consumed after prayer ('reversion of offerings') so food is never wasted.", "Light a candle, play joyful music, or care lovingly for your cat (or support an animal shelter) in her name.", "Keep a bowl of cool water and a cat figurine or solar symbol on a sunny windowsill."],
-            sv: ["I kemetisk sed äter/dricker man själv mat- och dryckesoffer efter bönen ('reversion of offerings') så att ingenting går till spillo.", "Tänd ett ljus, spela glad musik eller ta hand om din katt (eller stötta ett katthem) i hennes namn.", "Ha en skål med svalt vatten och en kattfigur eller solsymbol på en solig fönsterbräda."]
+            en: ["In Kemetic practice, edible offerings are respectfully consumed after prayer ('reversion of offerings').", "Light a candle, play joyful music, or care lovingly for your cat in her name.", "Keep a bowl of cool water and a cat figurine on a sunny windowsill."],
+            sv: ["I kemetisk sed äter/dricker man själv mat- och dryckesoffer efter bönen ('reversion of offerings').", "Tänd ett ljus, spela glad musik eller ta hand om din katt i hennes namn.", "Ha en skål med svalt vatten och en kattfigur på en solig fönsterbräda."]
         },
         altarAndOfferings: {
             candles: { en: "Gold, White, Turquoise, or Brown", sv: "Guld, Vitt, Turkos eller Brunt" },
@@ -345,18 +341,18 @@ const DEITIES_GUIDE = [
             { name: "Tepy-dju-ef (He Who Is Upon His Mountain)", desc: { en: "The watchful jackal standing guard from high ground over sacred boundaries.", sv: "Den vaksamme schakalen som vakar från höjden över heliga gränser." } }
         ],
         history: {
-            en: "One of the oldest deities of ancient Egypt, depicted as a black jackal or jackal-headed god. Anubis presided over embalming, guided souls through the Duat (underworld), and oversaw the Weighing of the Heart against the feather of Ma'at (truth and cosmic balance).",
-            sv: "En av det forntida Egyptens äldsta gudomar, avbildad som en svart schakal eller gud med schakalhuvud. Anubis vägledde själar genom Duat (underjorden) och övervakade Hjärtats vägning mot Ma'ats fjäder (sanning och kosmisk balans)."
+            en: "One of the oldest deities of ancient Egypt, depicted as a black jackal or jackal-headed god overseeing the Weighing of the Heart against Ma'at's feather of truth.",
+            sv: "En av det forntida Egyptens äldsta gudomar, avbildad som en svart schakal som övervakade Hjärtats vägning mot Ma'ats fjäder."
         },
         howToStart: {
-            en: ["Approach Anubis with quiet respect and honesty—he values truth, integrity, and emotional grounding.", "Place a glass of cool water, a black candle, and frankincense on your altar.", "Call upon him for comfort during grief, protection during spiritual work, or clarity when weighing difficult choices."],
-            sv: ["Närma dig Anubis med stilla respekt och ärlighet – han värdesätter sanning, integritet och jordning.", "Ställ ett glas svalt vatten, ett svart ljus och frankincense på ditt altare.", "Be honom om tröst i sorg, beskydd under andligt arbete eller klarhet inför svåra val."]
+            en: ["Approach Anubis with quiet respect and honesty.", "Place a glass of cool water, a black candle, and frankincense on your altar.", "Call upon him for comfort during grief or clarity when weighing difficult choices."],
+            sv: ["Närma dig Anubis med stilla respekt och ärlighet.", "Ställ ett glas svalt vatten, ett svart ljus och frankincense på ditt altare.", "Be honom om tröst i sorg eller klarhet inför svåra val."]
         },
         altarAndOfferings: {
             candles: { en: "Black, Gold, Dark Blue, or White", sv: "Svart, Guld, Mörkblått eller Vitt" },
             crystals: { en: "Black Obsidian, Hematite, Lapis Lazuli, Smoky Quartz, Onyx", sv: "Svart Obsidian, Hematit, Lapis Lazuli, Rökkvarts, Onyx" },
             herbs: { en: "Frankincense, myrrh, cypress, cedar, rosemary", sv: "Frankincense, myrra, cypress, cederträ, rosmarin" },
-            offerings: { en: "Cool water, dark bread, honey, black coffee or tea, frankincense resin, and honest self-reflection.", sv: "Svalt vatten, mörkt bröd, honung, svart kaffe eller te, frankincense och ärlig självreflektion." }
+            offerings: { en: "Cool water, dark bread, honey, black coffee or tea, frankincense resin.", sv: "Svalt vatten, mörkt bröd, honung, svart kaffe eller te, frankincense." }
         },
         prayer: {
             en: "Dua Anubis, Watchful Guardian of the Threshold and Scales of Truth, steady my heart in times of grief, shield my spirit, and guide me in balance.",
@@ -372,18 +368,18 @@ const DEITIES_GUIDE = [
             { name: "Lady of Ten Thousand Names", desc: { en: "Revered across the ancient Mediterranean as a universal mother and wise protector.", sv: "Vördad runt hela Medelhavet som universell moder och vis beskyddare." } }
         ],
         history: {
-            en: "Aset (known in Greek as Isis) is one of the most influential deities of ancient Egypt—wife of Osiris, mother of Horus, and supreme mistress of Heka (Egyptian sacred magic). Ancient Egyptian healing spells frequently invoked Isis's wisdom and protective wings.",
-            sv: "Aset (känd på grekiska som Isis) är en av det forntida Egyptens mest inflytelserika gudinnor – Osiris maka, Horus moder och högsta härskarinna över Heka (egyptisk helig magi). Antika egyptiska läkeböner åkallade ofta Isis visdom och beskyddande vingar."
+            en: "Aset (Isis) is one of the most influential deities of ancient Egypt—wife of Osiris, mother of Horus, and supreme mistress of Heka (Egyptian sacred magic).",
+            sv: "Aset (Isis) är en av det forntida Egyptens mest inflytelserika gudinnor – Osiris maka, Horus moder och högsta härskarinna över Heka (egyptisk helig magi)."
         },
         howToStart: {
-            en: ["Invoke Isis before spellwork, tarot readings, or healing rituals to align your words with wisdom and protection.", "Set out fresh water, bread, frankincense, and gold or turquoise accents.", "Remember the Kemetic practice of reverting (eating/drinking) food offerings after your prayer."],
-            sv: ["Åkalla Isis före spells, tarotläggning eller läkeritualer för att fylla dina ord med visdom och beskydd.", "Ställ fram friskt vatten, bröd, frankincense och detaljer i guld eller turkos.", "Kom ihåg den kemetiska seden att äta/dricka matoffren efter bönen."]
+            en: ["Invoke Isis before spellwork, tarot readings, or healing rituals.", "Set out fresh water, bread, frankincense, and gold or turquoise accents.", "Revert (consume) food offerings after your prayer."],
+            sv: ["Åkalla Isis före spells, tarotläggning eller läkeritualer.", "Ställ fram friskt vatten, bröd, frankincense och detaljer i guld eller turkos.", "Ät/drick matoffren efter bönen enligt kemetisk sed."]
         },
         altarAndOfferings: {
             candles: { en: "Gold, White, Royal Blue, or Turquoise", sv: "Guld, Vitt, Kungsblått eller Turkos" },
             crystals: { en: "Lapis Lazuli, Turquoise, Clear Quartz, Moonstone, Carnelian", sv: "Lapis Lazuli, Turkos, Bergkristall, Månsten, Karneol" },
             herbs: { en: "Frankincense, myrrh, lotus, rose, vervain, cedar", sv: "Frankincense, myrra, lotus, ros, järnört, cederträ" },
-            offerings: { en: "Fresh cool water, bread, milk, honey, beer or wine, frankincense, and acts of healing.", sv: "Friskt svalt vatten, bröd, mjölk, honung, öl eller vin, frankincense samt läkande handlingar." }
+            offerings: { en: "Fresh cool water, bread, milk, honey, beer or wine, frankincense.", sv: "Friskt svalt vatten, bröd, mjölk, honung, öl eller vin, frankincense." }
         },
         prayer: {
             en: "Dua Aset, Great of Magic and Lady of Wisdom, spread your protective wings over my craft, bless my words with truth, and guide my hands in healing.",
@@ -395,22 +391,22 @@ const DEITIES_GUIDE = [
         title: { en: "Archetype of Sovereignty, Night & Untamed Autonomy", sv: "Suveränitetens, nattens & den otämjda frihetens arketyp" },
         domains: { en: "Self-sovereignty, fierce boundaries, shadow work, liberation from shame", sv: "Självbestämmande, starka gränser, skuggarbete, befrielse från skam" },
         epithets: [
-            { name: "Queen of the Night", desc: { en: "Embodies the courage to reclaim parts of yourself society told you to hide in the dark.", sv: "Förkroppsligar modet att återta de delar av dig själv som omvärlden sagt åt dig att gömma." } },
+            { name: "Queen of the Night", desc: { en: "Embodies the courage to reclaim parts of yourself society told you to hide.", sv: "Förkroppsligar modet att återta de delar av dig själv som omvärlden sagt åt dig att gömma." } },
             { name: "The Unbound", desc: { en: "Refuses subjugation and stands wholly in her own autonomy.", sv: "Vägrar underkastelse och står helt och fullt i sin egen autonomi." } }
         ],
         history: {
-            en: "Historically, Lilith traces back to Mesopotamian night spirits (Lilitu) and became famous through medieval Jewish folklore (such as the Alphabet of Ben Sira) as Adam's first wife who refused subservience and left Eden for her freedom. In modern witchcraft, she is honored as a powerful archetype of autonomy, boundary-setting, and shadow liberation.",
-            sv: "Historiskt spåras Lilith tillbaka till mesopotamiska nattväsen (Lilitu) och blev känd genom medeltida judisk folklore (bl.a. Ben Siras alfabet) som Adams första hustru som vägrade underordning och lämnade Eden för sin frihet. I modern häxkonst hedras hon som en stark arketyp för självbestämmande, gränssättning och skuggarbete."
+            en: "Traces back to Mesopotamian night spirits (Lilitu) and medieval Jewish folklore (Alphabet of Ben Sira) as Adam's first wife who chose freedom over subservience.",
+            sv: "Spåras tillbaka till mesopotamiska nattväsen (Lilitu) och medeltida judisk folklore (Ben Siras alfabet) som Adams första hustru som valde frihet framför underordning."
         },
         howToStart: {
-            en: ["Working with Lilith centers on shadow work: recognizing where you shrink yourself to please others.", "Light a black or deep red candle at night and journal honestly about your non-negotiable boundaries.", "She respects self-ownership and decisive action over empty promises."],
-            sv: ["Arbete med Lilith kretsar kring skuggarbete: att se var du förminskar dig själv för att vara andra till lags.", "Tänd ett svart eller mörkrött ljus på kvällen och skriv ärligt i din dagbok om dina okränkbara gränser.", "Hon respekterar självrespekt och beslutsam handling framför tomma löften."]
+            en: ["Light a black or deep red candle at night and journal honestly about your non-negotiable boundaries.", "Honor her through decisive self-ownership and shadow integration."],
+            sv: ["Tänd ett svart eller mörkrött ljus på kvällen och skriv ärligt i din dagbok om dina okränkbara gränser.", "Hedra henne genom självrespekt och skuggintegration."]
         },
         altarAndOfferings: {
             candles: { en: "Black, Deep Red, or Dark Purple", sv: "Svart, Mörkrött eller Mörklila" },
             crystals: { en: "Black Obsidian, Garnet, Black Tourmaline, Smoky Quartz, Moonstone", sv: "Svart Obsidian, Granat, Svart Turmalin, Rökkvarts, Månsten" },
             herbs: { en: "Dragon's blood, thorny rose, cinnamon, myrrh, patchouli", sv: "Drakblodsrökelse, taggig ros, kanel, myrra, patchouli" },
-            offerings: { en: "Dark red wine, pomegranate, dark chocolate, feathers, and fearless shadow work.", sv: "Mörkt rödvin, granatäpple, mörk choklad, fjädrar och orädd skuggintegration." }
+            offerings: { en: "Dark red wine, pomegranate, dark chocolate, feathers, fearless shadow work.", sv: "Mörkt rödvin, granatäpple, mörk choklad, fjädrar, orädd skuggintegration." }
         },
         prayer: {
             en: "Lilith, Untamed Sovereign of the Night, remind me of my inherent worth, strengthen my boundaries, and grant me the courage to stand whole and free.",
@@ -426,196 +422,196 @@ const ZODIAC_SIGNS = [
         overview: { en: "The first sign of the zodiac—fearless pioneer energy ruled by Mars. Aries acts first, leads from the front, and ignites new beginnings with infectious passion.", sv: "Zodiakens första tecken – orädd pionjärenergi styrd av Mars. Väduren agerar först, går i täten och tänder nystarter med smittande passion." },
         shadow: { en: "Impatience, impulsiveness, quick temper, burning out fast.", sv: "Otålighet, impulsivitet, kort stubin, att bränna ut sig för snabbt." },
         planets: {
-            sun: { en: "Your core identity thrives on independence, action, and blazing new trails. You feel most alive when pursuing a bold challenge.", sv: "Din kärna lever upp av självständighet, handling och att bryta ny mark. Du känner dig som mest levande inför en djärv utmaning." },
-            moon: { en: "Emotions hit fast, hot, and honestly—you don't hold grudges long, but you need physical outlets and space to process feelings immediately.", sv: "Känslorna kommer snabbt, hett och ärligt – du är sällan långsint, men behöver utlopp och utrymme direkt." },
-            rising: { en: "You project confidence, directness, and fiery vitality. People immediately sense your momentum and unfiltered authenticity.", sv: "Du utstrålar självförtroende, direkthet och eldig livskraft. Människor märker direkt ditt driv och din äkthet." },
-            mercury: { en: "Quick-witted, decisive, and blunt communicator. You think on your feet and prefer straight truth over sugarcoating.", sv: "Kvicktänkt, beslutsam och rak kommunikatör. Du tänker snabbt och föredrar rak sanning framför omskrivningar." },
-            venus: { en: "In love, you adore the thrill of the chase, passionate honesty, and fierce loyalty. You fall fast and want a partner who matches your fire.", sv: "I kärlek älskar du spänningen, passionerad ärlighet och stark lojalitet. Du faller snabbt och vill ha en partner som matchar din eld." },
-            mars: { en: "Mars is at home in Aries! Boundless drive, competitive spirit, and unstoppable courage when fighting for what you want.", sv: "Mars är hemma i Väduren! Gränslöst driv, tävlingsinstinkt och ostoppbart mod när du kämpar för det du vill." }
+            sun: { en: "Your core identity thrives on independence, action, and blazing new trails.", sv: "Din kärna lever upp av självständighet, handling och att bryta ny mark." },
+            moon: { en: "Emotions hit fast, hot, and honestly—you need physical outlets and space immediately.", sv: "Känslorna kommer snabbt, hett och ärligt – du behöver utlopp och utrymme direkt." },
+            rising: { en: "You project confidence, directness, and fiery vitality.", sv: "Du utstrålar självförtroende, direkthet och eldig livskraft." },
+            mercury: { en: "Quick-witted, decisive, and blunt communicator.", sv: "Kvicktänkt, beslutsam och rak kommunikatör." },
+            venus: { en: "In love, you adore passionate honesty and fierce loyalty.", sv: "I kärlek älskar du passionerad ärlighet och stark lojalitet." },
+            mars: { en: "Mars is at home in Aries! Boundless drive and unstoppable courage.", sv: "Mars är hemma i Väduren! Gränslöst driv och ostoppbart mod." }
         }
     },
     {
         id: "taurus", name: { en: "Taurus", sv: "Oxen" }, symbol: "♉", dates: { en: "Apr 20 – May 20", sv: "20 apr – 20 maj" }, element: "Earth", modality: { en: "Fixed", sv: "Fast" }, ruler: "Venus",
         keywords: { en: "Sensuality, stability, devotion, grounded luxury, endurance", sv: "Sensualitet, stabilitet, hängivenhet, jordnära njutning, uthållighet" },
         overview: { en: "Fixed Earth ruled by Venus—the sensual builder of the zodiac. Taurus values beauty, physical comfort, loyalty, and steady, lasting growth.", sv: "Fast jord styrd av Venus – zodiakens sensuella byggare. Oxen värdesätter skönhet, fysisk trygghet, lojalitet och stadig tillväxt." },
-        shadow: { en: "Stubbornness, resistance to change, possessiveness, overindulgence.", sv: "Envishet, motstånd mot förändring, ägandebegär." },
+        shadow: { en: "Stubbornness, resistance to change, possessiveness.", sv: "Envishet, motstånd mot förändring, ägandebegär." },
         planets: {
-            sun: { en: "Grounded, reliable, and deeply attuned to the physical world. You build lasting security and appreciate art, nature, and sensory pleasures.", sv: "Jordad, pålitlig och djupt förbunden med den fysiska världen. Du bygger långsiktig trygghet och njuter av konst, natur och sinnen." },
-            moon: { en: "The Moon is exalted in Taurus! Your emotional core craves peace, cozy sanctuary, good food, and steady, trustworthy affection.", sv: "Månen är upphöjd i Oxen! Ditt känsloliv längtar efter frid, hemtrevnad, god mat och trygg, pålitlig tillgivenhet." },
-            rising: { en: "Calm, magnetic, and composed aura. Others perceive you as dependable, graceful, and effortlessly grounded.", sv: "Lugn, magnetisk och samlad utstrålning. Andra upplever dig som pålitlig, graciös och naturligt jordad." },
-            mercury: { en: "Deliberate, practical, and thoughtful thinker. You take your time forming opinions, and once your mind is made up, it stands firm.", sv: "Eftertänksam och praktisk tänkare. Du tar tid på dig att bilda en uppfattning, och när du bestämt dig står du fast." },
-            venus: { en: "Venus is at home in Taurus! Deeply romantic, tactile, and devoted. You express love through touch, gifts, loyalty, and creating beauty.", sv: "Venus är hemma i Oxen! Djupt romantisk, sensuell och hängiven. Du visar kärlek genom beröring, omtanke, lojalitet och skönhet." },
-            mars: { en: "Slow to anger, impossible to stop once committed. You channel energy into steady, persistent effort rather than sudden sprints.", sv: "Långsam till ilska, omöjlig att stoppa när du väl bestämt dig. Du riktar din energi i stadiga, uthålliga steg." }
+            sun: { en: "Grounded, reliable, and deeply attuned to the physical world.", sv: "Jordad, pålitlig och djupt förbunden med den fysiska världen." },
+            moon: { en: "The Moon is exalted in Taurus! Your emotional core craves peace, cozy sanctuary, and trustworthy affection.", sv: "Månen är upphöjd i Oxen! Ditt känsloliv längtar efter frid, hemtrevnad och trygg tillgivenhet." },
+            rising: { en: "Calm, magnetic, and composed aura.", sv: "Lugn, magnetisk och samlad utstrålning." },
+            mercury: { en: "Deliberate, practical, and thoughtful thinker.", sv: "Eftertänksam och praktisk tänkare." },
+            venus: { en: "Venus is at home in Taurus! Deeply romantic, tactile, and devoted.", sv: "Venus är hemma i Oxen! Djupt romantisk, sensuell och hängiven." },
+            mars: { en: "Slow to anger, impossible to stop once committed.", sv: "Långsam till ilska, omöjlig att stoppa när du väl bestämt dig." }
         }
     },
     {
         id: "gemini", name: { en: "Gemini", sv: "Tvillingarna" }, symbol: "♊", dates: { en: "May 21 – Jun 20", sv: "21 maj – 20 jun" }, element: "Air", modality: { en: "Mutable", sv: "Rörlig" }, ruler: "Mercury",
         keywords: { en: "Curiosity, duality, communication, adaptability, wit", sv: "Nyfikenhet, dualitet, kommunikation, anpassningsförmåga, kvickhet" },
-        overview: { en: "Mutable Air ruled by Mercury—the cosmic messenger and storyteller. Gemini connects ideas, people, and perspectives with sparkling curiosity.", sv: "Rörlig luft styrd av Merkurius – den kosmiska budbäraren. Tvillingarna kopplar ihop idéer, människor och perspektiv med gnistrande nyfikenhet." },
-        shadow: { en: "Scattered focus, overthinking, restlessness, inconsistency.", sv: "Splittrat fokus, övertänkande, rastlöshet." },
+        overview: { en: "Mutable Air ruled by Mercury—the cosmic messenger and storyteller.", sv: "Rörlig luft styrd av Merkurius – den kosmiska budbäraren." },
+        shadow: { en: "Scattered focus, overthinking, restlessness.", sv: "Splittrat fokus, övertänkande, rastlöshet." },
         planets: {
-            sun: { en: "Curious, expressive, and mentally agile. You thrive on learning, conversation, variety, and exploring every angle of life.", sv: "Nyfiken, uttrycksfull och mentalt rörlig. Du blomstrar av lärande, samtal, variation och att utforska livets alla sidor." },
-            moon: { en: "You process emotions by talking, writing, and analyzing them. Mental stimulation and humor help soothe your heart.", sv: "Du bearbetar känslor genom att prata, skriva och reflektera. Mental stimulans och humor lugnar ditt hjärta." },
-            rising: { en: "Youthful, chatty, and observant presence. You enter rooms with curiosity and effortlessly adapt to different social circles.", sv: "Ungdomlig, pratsam och observant utstrålning. Du kliver in i rum med nyfikenhet och smälter lätt in överallt." },
-            mercury: { en: "Mercury is at home in Gemini! Razor-sharp wit, fast learning, and natural talent for writing, teaching, and storytelling.", sv: "Merkurius är hemma i Tvillingarna! Knivskarp humor, snabblärdhet och naturlig talang för ord och berättande." },
-            venus: { en: "Flirtatious, playful, and intellectually driven in love. Mental chemistry and witty banter are your ultimate love languages.", sv: "Flirtig, lekfull och intellektuell i kärlek. Mental kemi och kvicka samtal är ditt främsta kärleksspråk." },
-            mars: { en: "Your sharpest weapon is your mind and words. You pursue multiple passions at once and thrive on dynamic variety.", sv: "Ditt skarpaste verktyg är ditt intellekt och dina ord. Du driver flera projekt samtidigt och trivs med variation." }
+            sun: { en: "Curious, expressive, and mentally agile.", sv: "Nyfiken, uttrycksfull och mentalt rörlig." },
+            moon: { en: "You process emotions by talking, writing, and analyzing them.", sv: "Du bearbetar känslor genom att prata, skriva och reflektera." },
+            rising: { en: "Youthful, chatty, and observant presence.", sv: "Ungdomlig, pratsam och observant utstrålning." },
+            mercury: { en: "Mercury is at home in Gemini! Razor-sharp wit and fast learning.", sv: "Merkurius är hemma i Tvillingarna! Knivskarp humor och snabblärdhet." },
+            venus: { en: "Flirtatious, playful, and intellectually driven in love.", sv: "Flirtig, lekfull och intellektuell i kärlek." },
+            mars: { en: "Your sharpest weapon is your mind and words.", sv: "Ditt skarpaste verktyg är ditt intellekt och dina ord." }
         }
     },
     {
         id: "cancer", name: { en: "Cancer", sv: "Kräftan" }, symbol: "♋", dates: { en: "Jun 21 – Jul 22", sv: "21 jun – 22 jul" }, element: "Water", modality: { en: "Cardinal", sv: "Kardinal" }, ruler: "Moon",
         keywords: { en: "Intuition, nurturing, emotional depth, ancestral memory, sanctuary", sv: "Intuition, omsorg, känslodjup, minnen, trygg fristad" },
-        overview: { en: "Cardinal Water ruled by the Moon—the fierce protector and intuitive nurturer of the zodiac. Cancer feels the tides deeply and guards those they love.", sv: "Kardinalt vatten styrt av Månen – zodiakens intuitiva beskyddare. Kräftan känner livets tidvatten djupt och värnar om sina nära." },
-        shadow: { en: "Moodiness, retreating into your shell, indirect communication, clinging to the past.", sv: "Humörsvängningar, att dra sig in i sitt skal, att hålla fast vid det förflutna." },
+        overview: { en: "Cardinal Water ruled by the Moon—the fierce protector and intuitive nurturer.", sv: "Kardinalt vatten styrt av Månen – zodiakens intuitiva beskyddare." },
+        shadow: { en: "Moodiness, retreating into your shell, clinging to the past.", sv: "Humörsvängningar, att dra sig in i sitt skal, att hålla fast vid det förflutna." },
         planets: {
-            sun: { en: "Deeply intuitive, protective, and heart-led. Home, chosen family, and emotional authenticity are the pillars of your identity.", sv: "Djupt intuitiv, beskyddande och hjärtstyrd. Hem, nära relationer och känslomässig äkthet är dina grundpelare." },
-            moon: { en: "The Moon is at home in Cancer! Psychic sensitivity, rich emotional memory, and profound empathy for others.", sv: "Månen är hemma i Kräftan! Stark intuition, rikt känslominne och djup empati för andra." },
-            rising: { en: "Gentle, approachable, and nurturing aura. People naturally feel safe opening up to you.", sv: "Mjuk, varm och omhändertagande utstrålning. Människor känner sig naturligt trygga att öppna sig för dig." },
-            mercury: { en: "Intuitive, empathetic communicator who remembers how words felt rather than just literal facts.", sv: "Intuitiv och empatisk kommunikatör som minns hur ord kändes lika mycket som vad som sades." },
-            venus: { en: "Devoted, tender, and protective in love. You seek soul-deep emotional safety and love caring for your partner.", sv: "Hängiven, öm och beskyddande i kärlek. Du söker djup känslomässig trygghet och älskar att ta hand om din partner." },
-            mars: { en: "You fight fiercely to protect loved ones and boundaries, though your energy rises and falls with lunar tides.", sv: "Du kämpar hängivet för att skydda dina nära och dina gränser, och din energi följer månens faser." }
+            sun: { en: "Deeply intuitive, protective, and heart-led.", sv: "Djupt intuitiv, beskyddande och hjärtstyrd." },
+            moon: { en: "The Moon is at home in Cancer! Psychic sensitivity and profound empathy.", sv: "Månen är hemma i Kräftan! Stark intuition och djup empati." },
+            rising: { en: "Gentle, approachable, and nurturing aura.", sv: "Mjuk, varm och omhändertagande utstrålning." },
+            mercury: { en: "Intuitive, empathetic communicator.", sv: "Intuitiv och empatisk kommunikatör." },
+            venus: { en: "Devoted, tender, and protective in love.", sv: "Hängiven, öm och beskyddande i kärlek." },
+            mars: { en: "You fight fiercely to protect loved ones and boundaries.", sv: "Du kämpar hängivet för att skydda dina nära och dina gränser." }
         }
     },
     {
         id: "leo", name: { en: "Leo", sv: "Lejonet" }, symbol: "♌", dates: { en: "Jul 23 – Aug 22", sv: "23 jul – 22 aug" }, element: "Fire", modality: { en: "Fixed", sv: "Fast" }, ruler: "Sun",
         keywords: { en: "Radiance, creativity, heart-centered leadership, generosity, pride", sv: "Utstrålning, kreativitet, hjärtstyrt ledarskap, generositet, stolthet" },
-        overview: { en: "Fixed Fire ruled by the Sun—the radiant heart of the zodiac. Leo brings warmth, creative courage, loyalty, and theatrical joy wherever they go.", sv: "Fast eld styrd av Solen – zodiakens strålande hjärta. Lejonet sprider värme, kreativt mod, lojalitet och livsglädje." },
-        shadow: { en: "Pride, seeking external validation, drama when feeling unseen.", sv: "Stolthet, behov av yttre bekräftelse, dramatik när man känner sig osedd." },
+        overview: { en: "Fixed Fire ruled by the Sun—the radiant heart of the zodiac.", sv: "Fast eld styrd av Solen – zodiakens strålande hjärta." },
+        shadow: { en: "Pride, seeking external validation.", sv: "Stolthet, behov av yttre bekräftelse." },
         planets: {
-            sun: { en: "The Sun is at home in Leo! Warm, generous, creative, and naturally magnetic—you shine brightest when expressing your authentic heart.", sv: "Solen är hemma i Lejonet! Varm, generös, kreativ och naturligt magnetisk – du lyser starkast när du uttrycker ditt hjärta." },
-            moon: { en: "Warm-hearted, proud, and deeply loyal. You need appreciation, creative expression, and romance to feel emotionally nourished.", sv: "Varmhjärtad, stolt och djupt lojal. Du behöver uppskattning, kreativt uttryck och romantik för att må bra." },
-            rising: { en: "Commanding, sunlit, and charismatic presence. You naturally draw eyes when you walk into a room.", sv: "Solig, karismatisk och uttrycksfull närvaro. Du drar naturligt blickarna till dig i ett rum." },
-            mercury: { en: "Expressive, passionate, and inspiring speaker who tells stories with warmth and conviction.", sv: "Uttrycksfull, passionerad och inspirerande talare som berättar med värme och övertygelse." },
-            venus: { en: "Grand romantic gestures, fierce loyalty, and playfulness! You love boldly and want a partner proud to stand beside you.", sv: "Stora romantiska gester, stark lojalitet och lekfullhet! Du älskar helhjärtat och vill ha en partner som är stolt över dig." },
-            mars: { en: "Creative, passionate, and driven by pride and heart. You pour dramatic dedication into your goals.", sv: "Kreativ, passionerad och driven av hjärta och stolthet. Du lägger stor hängivenhet i dina mål." }
+            sun: { en: "The Sun is at home in Leo! Warm, generous, and naturally magnetic.", sv: "Solen är hemma i Lejonet! Varm, generös och naturligt magnetisk." },
+            moon: { en: "Warm-hearted, proud, and deeply loyal.", sv: "Varmhjärtad, stolt och djupt lojal." },
+            rising: { en: "Commanding, sunlit, and charismatic presence.", sv: "Solig, karismatisk och uttrycksfull närvaro." },
+            mercury: { en: "Expressive, passionate, and inspiring speaker.", sv: "Uttrycksfull, passionerad och inspirerande talare." },
+            venus: { en: "Grand romantic gestures, fierce loyalty, and playfulness.", sv: "Stora romantiska gester, stark lojalitet och lekfullhet." },
+            mars: { en: "Creative, passionate, and driven by pride and heart.", sv: "Kreativ, passionerad och driven av hjärta och stolthet." }
         }
     },
     {
         id: "virgo", name: { en: "Virgo", sv: "Jungfrun" }, symbol: "♍", dates: { en: "Aug 23 – Sep 22", sv: "23 aug – 22 sep" }, element: "Earth", modality: { en: "Mutable", sv: "Rörlig" }, ruler: "Mercury",
         keywords: { en: "Discernment, sacred craft, healing, devotion, clarity", sv: "Urskiljning, hantverk, läkning, hängivenhet, klarhet" },
-        overview: { en: "Mutable Earth ruled by Mercury—the sacred alchemist and healer of daily life. Virgo refines chaos into harmony through mindfulness and devotion.", sv: "Rörlig jord styrd av Merkurius – vardagens alkemist och helare. Jungfrun förvandlar kaos till harmoni genom omsorg och skärpa." },
-        shadow: { en: "Perfectionism, over-criticism (especially of self), anxiety over small details.", sv: "Perfektionism, självkritik, oro över små detaljer." },
+        overview: { en: "Mutable Earth ruled by Mercury—the sacred alchemist of daily life.", sv: "Rörlig jord styrd av Merkurius – vardagens alkemist och helare." },
+        shadow: { en: "Perfectionism, over-criticism, anxiety over details.", sv: "Perfektionism, självkritik, oro över små detaljer." },
         planets: {
-            sun: { en: "Observant, helpful, and deeply dedicated to mastery. You show love through practical care and thoughtful attention to detail.", sv: "Observant, hjälpsam och hängiven ditt hantverk. Du visar kärlek genom praktisk omtanke och öga för detaljer." },
-            moon: { en: "Emotional peace comes from order, rituals, wellness, and feeling useful. You soothe anxiety by organizing your environment.", sv: "Känslomässigt lugn kommer ur ordning, rutiner, välmående och att känna sig meningsfull." },
-            rising: { en: "Polished, attentive, and perceptive demeanor. You notice details everyone else misses.", sv: "Vårdad, uppmärksam och skarpsynt utstrålning. Du lägger märke till detaljer som alla andra missar." },
-            mercury: { en: "Mercury is at home & exalted in Virgo! Analytical brilliance, precision, and gift for research, healing, and organization.", sv: "Merkurius är hemma och upphöjd i Jungfrun! Analytisk skärpa, precision och gåva för kunskap och struktur." },
-            venus: { en: "Thoughtful, devoted, and understated in love. You show affection through acts of service and remembering the little things.", sv: "Omtänksam och hängiven i kärlek. Du visar ömhet genom handlingar och att komma ihåg de små detaljerna." },
-            mars: { en: "Methodical, disciplined, and tireless worker. You channel energy into perfecting your craft.", sv: "Metodisk, disciplinerad och uthållig. Du riktar din energi mot att förfina det du gör." }
+            sun: { en: "Observant, helpful, and deeply dedicated to mastery.", sv: "Observant, hjälpsam och hängiven ditt hantverk." },
+            moon: { en: "Emotional peace comes from order, rituals, and wellness.", sv: "Känslomässigt lugn kommer ur ordning, rutiner och välmående." },
+            rising: { en: "Polished, attentive, and perceptive demeanor.", sv: "Vårdad, uppmärksam och skarpsynt utstrålning." },
+            mercury: { en: "Mercury is at home & exalted in Virgo! Analytical brilliance.", sv: "Merkurius är hemma och upphöjd i Jungfrun! Analytisk skärpa." },
+            venus: { en: "Thoughtful, devoted, and understated in love.", sv: "Omtänksam och hängiven i kärlek." },
+            mars: { en: "Methodical, disciplined, and tireless worker.", sv: "Metodisk, disciplinerad och uthållig." }
         }
     },
     {
         id: "libra", name: { en: "Libra", sv: "Vågen" }, symbol: "♎", dates: { en: "Sep 23 – Oct 22", sv: "23 sep – 22 okt" }, element: "Air", modality: { en: "Cardinal", sv: "Kardinal" }, ruler: "Venus",
         keywords: { en: "Harmony, justice, partnership, aesthetics, diplomacy", sv: "Harmoni, rättvisa, partnerskap, estetik, diplomati" },
-        overview: { en: "Cardinal Air ruled by Venus—the artist and peacemaker of the zodiac. Libra seeks beauty, fairness, reciprocity, and intellectual harmony.", sv: "Kardinal luft styrd av Venus – zodiakens konstnär och fredsmäklare. Vågen söker skönhet, rättvisa, balans och harmoni." },
-        shadow: { en: "Indecision, people-pleasing, avoiding necessary conflict.", sv: "Beslutsångest, att vilja vara alla till lags, att undvika nödvändiga konflikter." },
+        overview: { en: "Cardinal Air ruled by Venus—the artist and peacemaker of the zodiac.", sv: "Kardinal luft styrd av Venus – zodiakens konstnär och fredsmäklare." },
+        shadow: { en: "Indecision, people-pleasing.", sv: "Beslutsångest, att vilja vara alla till lags." },
         planets: {
-            sun: { en: "Charming, fair-minded, and relationship-oriented. You thrive when creating beauty, balance, and meaningful partnerships.", sv: "Charmig, rättvis och relationsinriktad. Du blomstrar när du skapar skönhet, balans och meningsfulla möten." },
-            moon: { en: "Emotional equilibrium depends on harmonious surroundings and peaceful connections. Conflict feels deeply unsettling to your heart.", sv: "Känslomässig balans beror på harmoniska miljöer och fredliga relationer." },
-            rising: { en: "Graceful, magnetic, and diplomatic aura. Others experience you as refined, welcoming, and easy to talk to.", sv: "Graciös, magnetisk och diplomatisk utstrålning. Andra upplever dig som välkomnande och lätt att prata med." },
-            mercury: { en: "Balanced, diplomatic, and persuasive communicator who naturally sees both sides of every story.", sv: "Balanserad och diplomatisk kommunikatör som naturligt ser båda sidor av varje fråga." },
-            venus: { en: "Venus is at home in Libra! Romantic, charming, and devoted to true partnership, beauty, and mutual devotion.", sv: "Venus är hemma i Vågen! Romantisk, charmig och hängiven äkta partnerskap, skönhet och ömsesidighet." },
-            mars: { en: "You fight for fairness and justice, though you prefer strategic diplomacy over brute force.", sv: "Du kämpar för rättvisa och balans, men föredrar smart diplomati framför rå kraft." }
+            sun: { en: "Charming, fair-minded, and relationship-oriented.", sv: "Charmig, rättvis och relationsinriktad." },
+            moon: { en: "Emotional equilibrium depends on harmonious surroundings.", sv: "Känslomässig balans beror på harmoniska miljöer." },
+            rising: { en: "Graceful, magnetic, and diplomatic aura.", sv: "Graciös, magnetisk och diplomatisk utstrålning." },
+            mercury: { en: "Balanced, diplomatic, and persuasive communicator.", sv: "Balanserad och diplomatisk kommunikatör." },
+            venus: { en: "Venus is at home in Libra! Romantic, charming, and devoted to true partnership.", sv: "Venus är hemma i Vågen! Romantisk, charmig och hängiven äkta partnerskap." },
+            mars: { en: "You fight for fairness and justice.", sv: "Du kämpar för rättvisa och balans." }
         }
     },
     {
         id: "scorpio", name: { en: "Scorpio", sv: "Skorpionen" }, symbol: "♏", dates: { en: "Oct 23 – Nov 21", sv: "23 okt – 21 nov" }, element: "Water", modality: { en: "Fixed", sv: "Fast" }, ruler: "Pluto & Mars",
         keywords: { en: "Transformation, depth, psychic intuition, intensity, rebirth", sv: "Transformation, djup, intuition, intensitet, pånyttfödelse" },
-        overview: { en: "Fixed Water ruled by Mars and Pluto—the alchemist of shadow and rebirth. Scorpio sees beneath every surface and loves with fearless intensity.", sv: "Fast vatten styrt av Mars och Pluto – skuggans och pånyttfödelsens alkemist. Skorpionen ser under ytan och älskar med orädd intensitet." },
-        shadow: { en: "Secrecy, jealousy, power struggles, holding onto resentment.", sv: "Slutenhet, svartsjuka, maktkamper, att hålla fast vid gammalt groll." },
+        overview: { en: "Fixed Water ruled by Mars and Pluto—the alchemist of shadow and rebirth.", sv: "Fast vatten styrt av Mars och Pluto – skuggans och pånyttfödelsens alkemist." },
+        shadow: { en: "Secrecy, jealousy, power struggles.", sv: "Slutenhet, svartsjuka, maktkamper." },
         planets: {
-            sun: { en: "Intense, perceptive, and resilient. You are unafraid of life's mysteries and constantly evolve through deep transformation.", sv: "Intensiv, skarpsynt och uthållig. Du räds inte livets mysterier och utvecklas ständigt genom djup transformation." },
-            moon: { en: "Profound emotional depth and piercing intuition. You feel everything at 100% intensity and guard your vulnerability carefully.", sv: "Djupt känsloliv och knivskarp intuition. Du känner allt till 100 % och vaktar din sårbarhet noga." },
-            rising: { en: "Mysterious, magnetic, and penetrating presence. People feel your depth before you even speak a word.", sv: "Mystisk, magnetisk och intensiv utstrålning. Människor känner ditt djup innan du ens sagt ett ord." },
-            mercury: { en: "Investigative, psychological, and perceptive mind. You read between every line and uncover hidden truths.", sv: "Utforskande, psykologiskt och skarpsynt sinne. Du läser mellan raderna och ser dolda sanningar." },
-            venus: { en: "One of the most iconic placements! All-or-nothing devotion, magnetic passion, soul-deep intimacy, and fierce loyalty—no superficial romance.", sv: "En av de mest omtalade placeringarna! Allt-eller-inget-hängivenhet, magnetisk passion, själslig närhet och stark lojalitet." },
-            mars: { en: "Mars is at home in Scorpio! Unstoppable willpower, strategic focus, and magnetic intensity when pursuing a desire.", sv: "Mars är hemma i Skorpionen! Ostoppbar viljekraft, strategiskt fokus och magnetisk intensitet." }
+            sun: { en: "Intense, perceptive, and resilient.", sv: "Intensiv, skarpsynt och uthållig." },
+            moon: { en: "Profound emotional depth and piercing intuition.", sv: "Djupt känsloliv och knivskarp intuition." },
+            rising: { en: "Mysterious, magnetic, and penetrating presence.", sv: "Mystisk, magnetisk och intensiv utstrålning." },
+            mercury: { en: "Investigative, psychological, and perceptive mind.", sv: "Undersökande, psykologiskt och skarpsynt sinne." },
+            venus: { en: "All-or-nothing devotion, magnetic passion, and fierce loyalty.", sv: "Allt-eller-inget-hängivenhet, magnetisk passion och stark lojalitet." },
+            mars: { en: "Mars is at home in Scorpio! Unstoppable willpower.", sv: "Mars är hemma i Skorpionen! Ostoppbar viljekraft." }
         }
     },
     {
         id: "sagittarius", name: { en: "Sagittarius", sv: "Skytten" }, symbol: "♐", dates: { en: "Nov 22 – Dec 21", sv: "22 nov – 21 dec" }, element: "Fire", modality: { en: "Mutable", sv: "Rörlig" }, ruler: "Jupiter",
         keywords: { en: "Wisdom, adventure, freedom, philosophy, optimism", sv: "Visdom, äventyr, frihet, filosofi, optimism" },
-        overview: { en: "Mutable Fire ruled by Jupiter—the cosmic archer and truth-seeker. Sagittarius expands horizons through travel, philosophy, and untamed optimism.", sv: "Rörlig eld styrd av Jupiter – den kosmiska bågskytten och sanningssökaren. Skytten vidgar vyer genom resor, filosofi och optimism." },
-        shadow: { en: "Bluntness, restlessness, overpromising, fear of feeling caged.", sv: "Alltför rakt språk, rastlöshet, att lova mer än man hinner." },
+        overview: { en: "Mutable Fire ruled by Jupiter—the cosmic archer and truth-seeker.", sv: "Rörlig eld styrd av Jupiter – den kosmiska bågskytten och sanningssökaren." },
+        shadow: { en: "Bluntness, restlessness, overpromising.", sv: "Alltför rakt språk, rastlöshet." },
         planets: {
-            sun: { en: "Adventurous, philosophical, and freedom-loving. You thrive when exploring new cultures, spiritual truths, and bold horizons.", sv: "Äventyrlig, filosofisk och frihetsälskande. Du blomstrar när du utforskar nya vyer, andlig visdom och idéer." },
-            moon: { en: "Emotional freedom and optimism fuel your spirit. Space, humor, and big-picture perspective lift you out of heavy moods.", sv: "Känslomässig frihet och optimism ger dig näring. Utrymme, humor och helhetsperspektiv lyfter dig." },
-            rising: { en: "Open, enthusiastic, and adventurous aura. You radiate warmth, humor, and a love for life.", sv: "Öppen, entusiastisk och äventyrlig utstrålning. Du sprider värme, humor och livsglädje." },
-            mercury: { en: "Big-picture thinker, storyteller, and truth-speaker who loves philosophy, humor, and inspiring ideas.", sv: "Helhetstänkare och berättare som älskar filosofi, humor och inspirerande idéer." },
-            venus: { en: "Playful, adventurous, and generous in love. You crave a partner who is also your best friend and fellow explorer.", sv: "Lekfull, äventyrlig och generös i kärlek. Du vill ha en partner som också är din bästa vän och medupptäckare." },
-            mars: { en: "Driven by ideals, adventure, and freedom. You leap boldly toward whatever inspires your spirit.", sv: "Driven av ideal, äventyr och frihet. Du kastar dig djärvt mot det som inspirerar din själ." }
+            sun: { en: "Adventurous, philosophical, and freedom-loving.", sv: "Äventyrlig, filosofisk och frihetsälskande." },
+            moon: { en: "Emotional freedom and optimism fuel your spirit.", sv: "Känslomässig frihet och optimism ger dig näring." },
+            rising: { en: "Open, enthusiastic, and adventurous aura.", sv: "Öppen, entusiastisk och äventyrlig utstrålning." },
+            mercury: { en: "Big-picture thinker, storyteller, and truth-speaker.", sv: "Helhetstänkare och berättare." },
+            venus: { en: "Playful, adventurous, and generous in love.", sv: "Lekfull, äventyrlig och generös i kärlek." },
+            mars: { en: "Driven by ideals, adventure, and freedom.", sv: "Driven av ideal, äventyr och frihet." }
         }
     },
     {
         id: "capricorn", name: { en: "Capricorn", sv: "Stenbocken" }, symbol: "♑", dates: { en: "Dec 22 – Jan 19", sv: "22 dec – 19 jan" }, element: "Earth", modality: { en: "Cardinal", sv: "Kardinal" }, ruler: "Saturn",
         keywords: { en: "Mastery, ambition, resilience, wisdom, legacy", sv: "Mästerskap, ambition, uthållighet, visdom, långsiktighet" },
-        overview: { en: "Cardinal Earth ruled by Saturn—the mountain-climber and master architect. Capricorn builds enduring legacy through discipline, integrity, and quiet grit.", sv: "Kardinal jord styrd av Saturnus – bergsklättraren och arkitekten. Stenbocken bygger hållbara resultat genom disciplin och integritet." },
-        shadow: { en: "Workaholism, emotional guardedness, harsh self-judgment.", sv: "Överarbete, känslomässig slutenhet, hård självkritik." },
+        overview: { en: "Cardinal Earth ruled by Saturn—the mountain-climber and master architect.", sv: "Kardinal jord styrd av Saturnus – bergsklättraren och arkitekten." },
+        shadow: { en: "Workaholism, emotional guardedness.", sv: "Överarbete, känslomässig slutenhet." },
         planets: {
-            sun: { en: "Ambitious, grounded, and wise beyond your years. You respect earned mastery and steadily climb every peak you set your sights on.", sv: "Ambitiös, jordad och vis. Du respekterar äkta kunskap och bestiger stadigt varje berg du siktar mot." },
-            moon: { en: "Self-reliant and composed emotionally. You show care through dependability and feel safest when your life is structured.", sv: "Självständig och samlad känslomässigt. Du visar omsorg genom pålitlighet och trivs när livet har struktur." },
-            rising: { en: "Dignified, capable, and composed presence. Others naturally respect your maturity and calm authority.", sv: "Värdig, kapabel och samlad närvaro. Andra respekterar naturligt din mognad och lugna auktoritet." },
-            mercury: { en: "Strategic, pragmatic, and concise mind. You value facts, long-term planning, and dry wit.", sv: "Strategiskt, pragmatiskt och skarpt sinne. Du värdesätter fakta, långsiktig planering och torr humor." },
-            venus: { en: "Loyal, timeless, and selective in love. You don't waste time on flings—you invest in relationships built to last a lifetime.", sv: "Lojal, tidlös och selektiv i kärlek. Du investerar i relationer som är byggda för att hålla." },
-            mars: { en: "Mars is exalted in Capricorn! Unmatched discipline, strategic ambition, and relentless endurance.", sv: "Mars är upphöjd i Stenbocken! Oöverträffad disciplin, strategisk ambition och uthållighet." }
+            sun: { en: "Ambitious, grounded, and wise beyond your years.", sv: "Ambitiös, jordad och vis." },
+            moon: { en: "Self-reliant and composed emotionally.", sv: "Självständig och samlad känslomässigt." },
+            rising: { en: "Dignified, capable, and composed presence.", sv: "Värdig, kapabel och samlad närvaro." },
+            mercury: { en: "Strategic, pragmatic, and concise mind.", sv: "Strategiskt, pragmatiskt och skarpt sinne." },
+            venus: { en: "Loyal, timeless, and selective in love.", sv: "Lojal, tidlös och selektiv i kärlek." },
+            mars: { en: "Mars is exalted in Capricorn! Unmatched discipline.", sv: "Mars är upphöjd i Stenbocken! Oöverträffad disciplin." }
         }
     },
     {
         id: "aquarius", name: { en: "Aquarius", sv: "Vattumannen" }, symbol: "♒", dates: { en: "Jan 20 – Feb 18", sv: "20 jan – 18 feb" }, element: "Air", modality: { en: "Fixed", sv: "Fast" }, ruler: "Uranus & Saturn",
         keywords: { en: "Innovation, individuality, vision, humanitarian spirit, rebellion", sv: "Innovation, originalitet, framtidsvision, frihet, nytänkande" },
-        overview: { en: "Fixed Air ruled by Saturn and Uranus—the visionary rebel and star-seed of the zodiac. Aquarius champions authenticity, future vision, and collective freedom.", sv: "Fast luft styrd av Saturnus och Uranus – zodiakens visionär och rebell. Vattumannen står för autenticitet, framtidstro och frihet." },
-        shadow: { en: "Emotional detachment, stubborn idealism, feeling like an outsider.", sv: "Känslomässig distans, envis idealism, att känna sig som en outsider." },
+        overview: { en: "Fixed Air ruled by Saturn and Uranus—the visionary rebel.", sv: "Fast luft styrd av Saturnus och Uranus – zodiakens visionär och rebell." },
+        shadow: { en: "Emotional detachment, stubborn idealism.", sv: "Känslomässig distans, envis idealism." },
         planets: {
-            sun: { en: "Original, visionary, and fiercely independent. You march to the beat of your own cosmic drum and value authenticity above conformity.", sv: "Originell, visionär och starkt självständig. Du går din egen väg och värdesätter äkthet framför konformitet." },
-            moon: { en: "You observe emotions objectively and need intellectual freedom and space to recharge your spirit.", sv: "Du betraktar känslor med visst perspektiv och behöver intellektuell frihet och eget utrymme för att ladda om." },
-            rising: { en: "Unique, intriguing, and forward-thinking presence. People immediately recognize your originality.", sv: "Unik, spännande och nytänkande utstrålning. Människor märker direkt din originalitet." },
-            mercury: { en: "Innovative, unconventional, and sharp thinker who sees patterns and future possibilities ahead of the crowd.", sv: "Innovativ och okonventionell tänkare som ser mönster och framtidens möjligheter före andra." },
-            venus: { en: "Unconventional, loyal, and friendship-based in love. You cherish mental connection, mutual freedom, and celebrating each other's quirks.", sv: "Okonventionell, lojal och vänskapsbaserad i kärlek. Du värdesätter mental kontakt och ömsesidig frihet." },
-            mars: { en: "Driven by ideals, originality, and breaking outdated rules. You act unpredictably and independently.", sv: "Driven av ideal, originalitet och att bryta förlegade regler." }
+            sun: { en: "Original, visionary, and fiercely independent.", sv: "Originell, visionär och starkt självständig." },
+            moon: { en: "You observe emotions objectively and need intellectual freedom.", sv: "Du betraktar känslor med perspektiv och behöver intellektuell frihet." },
+            rising: { en: "Unique, intriguing, and forward-thinking presence.", sv: "Unik, spännande och nytänkande utstrålning." },
+            mercury: { en: "Innovative, unconventional, and sharp thinker.", sv: "Innovativ och okonventionell tänkare." },
+            venus: { en: "Unconventional, loyal, and friendship-based in love.", sv: "Okonventionell, lojal och vänskapsbaserad i kärlek." },
+            mars: { en: "Driven by ideals, originality, and breaking outdated rules.", sv: "Driven av ideal, originalitet och att bryta förlegade regler." }
         }
     },
     {
         id: "pisces", name: { en: "Pisces", sv: "Fiskarna" }, symbol: "♓", dates: { en: "Feb 19 – Mar 20", sv: "19 feb – 20 mar" }, element: "Water", modality: { en: "Mutable", sv: "Rörlig" }, ruler: "Neptune & Jupiter",
         keywords: { en: "Mysticism, empathy, dreams, creativity, spiritual union", sv: "Mystik, empati, drömmar, kreativitet, andlig samhörighet" },
-        overview: { en: "Mutable Water ruled by Jupiter and Neptune—the mystic dreamer and poet of the zodiac. Pisces dissolves boundaries between earth and spirit.", sv: "Rörligt vatten styrt av Jupiter och Neptunus – zodiakens mystiker och drömmare. Fiskarna suddar ut gränsen mellan jord och ande." },
-        shadow: { en: "Escapism, porous boundaries, absorbing others' moods.", sv: "Verklighetsflykt, vaga gränser, att suga upp andras sinnesstämningar." },
+        overview: { en: "Mutable Water ruled by Jupiter and Neptune—the mystic dreamer.", sv: "Rörligt vatten styrt av Jupiter och Neptunus – zodiakens mystiker och drömmare." },
+        shadow: { en: "Escapism, porous boundaries.", sv: "Verklighetsflykt, vaga gränser." },
         planets: {
-            sun: { en: "Compassionate, artistic, and deeply mystical. You navigate life through intuition, dreams, and boundless empathy.", sv: "Medkännande, konstnärlig och djupt mystisk. Du navigerar livet genom intuition, drömmar och empati." },
-            moon: { en: "Psychic sponge with a vast, poetic inner ocean. Music, water, and solitude restore your sensitive spirit.", sv: "Stark intuition med ett djupt, poetiskt inre hav. Musik, vatten och stillhet återställer din känsliga själ." },
-            rising: { en: "Dreamy, gentle, and enchanting aura. Others sense your artistic soul and compassionate gaze.", sv: "Drömsk, mjuk och förtrollande utstrålning. Andra känner av din konstnärliga själ och empati." },
-            mercury: { en: "Poetic, visual, and intuitive communicator who thinks in symbols, metaphors, and feelings.", sv: "Poetisk, visuell och intuitiv kommunikatör som tänker i symboler, bilder och känslor." },
-            venus: { en: "Venus is exalted in Pisces! Unconditional, dreamy, soul-mate romance filled with poetry, tenderness, and devotion.", sv: "Venus är upphöjd i Fiskarna! Villkorslös, drömsk och själslig romantik fylld av poesi och ömhet." },
-            mars: { en: "Guided by intuition, creativity, and compassion rather than aggression. You flow around obstacles like water.", sv: "Styrd av intuition, kreativitet och medkänsla. Du flödar runt hinder likt vatten." }
+            sun: { en: "Compassionate, artistic, and deeply mystical.", sv: "Medkännande, konstnärlig och djupt mystisk." },
+            moon: { en: "Psychic sponge with a vast, poetic inner ocean.", sv: "Stark intuition med ett djupt, poetiskt inre hav." },
+            rising: { en: "Dreamy, gentle, and enchanting aura.", sv: "Drömsk, mjuk och förtrollande utstrålning." },
+            mercury: { en: "Poetic, visual, and intuitive communicator.", sv: "Poetisk, visuell och intuitiv kommunikatör." },
+            venus: { en: "Venus is exalted in Pisces! Unconditional, dreamy romance.", sv: "Venus är upphöjd i Fiskarna! Villkorslös, drömsk romantik." },
+            mars: { en: "Guided by intuition, creativity, and compassion.", sv: "Styrd av intuition, kreativitet och medkänsla." }
         }
     }
 ];
 
 const LIFE_PATH_NUMBERS = [
-    { num: "1", title: { en: "The Pioneer & Leader", sv: "Pionjären & Ledaren" }, keywords: { en: "Independence, originality, willpower, initiation", sv: "Självständighet, originalitet, viljekraft, nystart" }, desc: { en: "A natural trailblazer meant to lead, innovate, and trust your own vision without waiting for permission.", sv: "En naturlig banbrytare som är menad att leda, skapa nytt och lita på sin egen vision utan att vänta på tillåtelse." } },
-    { num: "2", title: { en: "The Peacemaker & Intuitive", sv: "Fredsmäklaren & Intuitiven" }, keywords: { en: "Harmony, empathy, partnership, diplomacy", sv: "Harmoni, empati, partnerskap, diplomati" }, desc: { en: "Deeply attuned to subtle energies and relationships—a natural mediator, healer, and intuitive listener.", sv: "Djupt lyhörd för subtila energier och relationer – en naturlig medlare, helare och intuitiv lyssnare." } },
-    { num: "3", title: { en: "The Creator & Communicator", sv: "Skaparen & Kommunikatören" }, keywords: { en: "Self-expression, joy, artistry, magnetism", sv: "Självuttryck, glädje, konstnärlighet, magnetism" }, desc: { en: "Here to uplift, create, and express truth through words, art, humor, and radiant social energy.", sv: "Här för att lyfta andra, skapa och uttrycka sanning genom ord, konst, humor och strålande energi." } },
-    { num: "4", title: { en: "The Builder & Guardian", sv: "Byggaren & Väktaren" }, keywords: { en: "Stability, devotion, structure, earthly mastery", sv: "Stabilitet, hängivenhet, struktur, jordnära mästerskap" }, desc: { en: "The sacred architect who turns dreams into tangible reality through patience, loyalty, and grounded craft.", sv: "Den heliga arkitekten som förvandlar drömmar till verklighet genom tålamod, lojalitet och hantverk." } },
-    { num: "5", title: { en: "The Free Spirit & Catalyst", sv: "Fria Själen & Katalysatorn" }, keywords: { en: "Freedom, adventure, adaptability, transformation", sv: "Frihet, äventyr, anpassningsförmåga, transformation" }, desc: { en: "A dynamic explorer who thrives on change, curiosity, travel, and liberating others from stagnation.", sv: "En dynamisk upptäckare som blomstrar i förändring, nyfikenhet, resor och att bryta stagnation." } },
-    { num: "6", title: { en: "The Nurturer & Alchemist", sv: "Vårdaren & Alkemisten" }, keywords: { en: "Love, sanctuary, responsibility, healing", sv: "Kärlek, hemfrid, omtanke, läkning" }, desc: { en: "The heart-centered caretaker drawn to beauty, domestic harmony, community healing, and devotion.", sv: "Den hjärtstyrda omsorgsgivaren som dras till skönhet, harmoni i hemmet, läkning och hängivenhet." } },
-    { num: "7", title: { en: "The Mystic & Seeker", sv: "Mystikern & Sökaren" }, keywords: { en: "Wisdom, intuition, introspection, spiritual truth", sv: "Visdom, intuition, reflektion, andlig sanning" }, desc: { en: "The classic witch and philosopher number—drawn to tarot, occult study, solitude, and uncovering hidden truths.", sv: "Det klassiska häx- och filosofnumret – dras till tarot, esoteriska studier, stillhet och dolda sanningar." } },
-    { num: "8", title: { en: "The Manifestor & Sovereign", sv: "Manifestören & Suveränen" }, keywords: { en: "Abundance, personal power, karma, mastery", sv: "Överflöd, personlig kraft, karma, mästerskap" }, desc: { en: "Here to master the material and spiritual balance—stepping into leadership, prosperity, and integrity.", sv: "Här för att bemästra balansen mellan det andliga och materiella – ledarskap, överflöd och integritet." } },
-    { num: "9", title: { en: "The Humanitarian & Old Soul", sv: "Humanisten & Gamla Själen" }, keywords: { en: "Compassion, completion, wisdom, universal love", sv: "Medkänsla, fullbordan, visdom, universell kärlek" }, desc: { en: "Carries the wisdom of all numbers before it—generous, artistic, and devoted to collective healing.", sv: "Bär visdomen från alla tidigare tal – generös, konstnärlig och hängiven kollektiv läkning." } },
-    { num: "11", title: { en: "Master Number 11 • The Spiritual Illuminator", sv: "Mästartal 11 • Den Andlige Upplysaren" }, keywords: { en: "Heightened intuition, psychic vision, inspiration", sv: "Förhöjd intuition, klarsyn, inspiration" }, desc: { en: "A Master Number carrying amplified 2 energy—channeling spiritual insight, prophetic dreams, and inspiration.", sv: "Ett Mästartal med förstärkt 2-energi – kanaliserar andlig insikt, sanndrömmar och inspiration." } },
-    { num: "22", title: { en: "Master Number 22 • The Master Builder", sv: "Mästartal 22 • Mästerbyggaren" }, keywords: { en: "Grand manifestation, legacy, visionary architecture", sv: "Stor manifestation, arv, visionärt byggande" }, desc: { en: "Unites the spiritual vision of 11 with the practical power of 4 to build lasting positive impact in the world.", sv: "Förenar 11:ans andliga vision med 4:ans praktiska kraft för att skapa bestående positiv förändring." } },
-    { num: "33", title: { en: "Master Number 33 • The Master Teacher", sv: "Mästartal 33 • Mästerläraren" }, keywords: { en: "Unconditional love, creative healing, devotion", sv: "Villkorslös kärlek, kreativ läkning, hängivenhet" }, desc: { en: "Rare Master Number blending 3 and 6—radiating compassionate wisdom, artistic healing, and selfless upliftment.", sv: "Sällsynt Mästartal som förenar 3 och 6 – utstrålar medkännande visdom och läkande kreativitet." } }
+    { num: "1", title: { en: "The Pioneer & Leader", sv: "Pionjären & Ledaren" }, keywords: { en: "Independence, originality, willpower, initiation", sv: "Självständighet, originalitet, viljekraft, nystart" }, desc: { en: "A natural trailblazer meant to lead, innovate, and trust your own vision.", sv: "En naturlig banbrytare som är menad att leda, skapa nytt och lita på sin egen vision." } },
+    { num: "2", title: { en: "The Peacemaker & Intuitive", sv: "Fredsmäklaren & Intuitiven" }, keywords: { en: "Harmony, empathy, partnership, diplomacy", sv: "Harmoni, empati, partnerskap, diplomati" }, desc: { en: "Deeply attuned to subtle energies and relationships.", sv: "Djupt lyhörd för subtila energier och relationer." } },
+    { num: "3", title: { en: "The Creator & Communicator", sv: "Skaparen & Kommunikatören" }, keywords: { en: "Self-expression, joy, artistry, magnetism", sv: "Självuttryck, glädje, konstnärlighet, magnetism" }, desc: { en: "Here to uplift, create, and express truth through words and art.", sv: "Här för att lyfta andra, skapa och uttrycka sanning genom ord och konst." } },
+    { num: "4", title: { en: "The Builder & Guardian", sv: "Byggaren & Väktaren" }, keywords: { en: "Stability, devotion, structure, earthly mastery", sv: "Stabilitet, hängivenhet, struktur, jordnära mästerskap" }, desc: { en: "The sacred architect who turns dreams into tangible reality.", sv: "Den heliga arkitekten som förvandlar drömmar till verklighet." } },
+    { num: "5", title: { en: "The Free Spirit & Catalyst", sv: "Fria Själen & Katalysatorn" }, keywords: { en: "Freedom, adventure, adaptability, transformation", sv: "Frihet, äventyr, anpassningsförmåga, transformation" }, desc: { en: "A dynamic explorer who thrives on change and curiosity.", sv: "En dynamisk upptäckare som blomstrar i förändring och nyfikenhet." } },
+    { num: "6", title: { en: "The Nurturer & Alchemist", sv: "Vårdaren & Alkemisten" }, keywords: { en: "Love, sanctuary, responsibility, healing", sv: "Kärlek, hemfrid, omtanke, läkning" }, desc: { en: "The heart-centered caretaker drawn to beauty and domestic harmony.", sv: "Den hjärtstyrda omsorgsgivaren som dras till skönhet och harmoni i hemmet." } },
+    { num: "7", title: { en: "The Mystic & Seeker", sv: "Mystikern & Sökaren" }, keywords: { en: "Wisdom, intuition, introspection, spiritual truth", sv: "Visdom, intuition, reflektion, andlig sanning" }, desc: { en: "The classic witch and philosopher number—drawn to tarot and occult study.", sv: "Det klassiska häx- och filosofnumret – dras till tarot och esoteriska studier." } },
+    { num: "8", title: { en: "The Manifestor & Sovereign", sv: "Manifestören & Suveränen" }, keywords: { en: "Abundance, personal power, karma, mastery", sv: "Överflöd, personlig kraft, karma, mästerskap" }, desc: { en: "Here to master the material and spiritual balance.", sv: "Här för att bemästra balansen mellan det andliga och materiella." } },
+    { num: "9", title: { en: "The Humanitarian & Old Soul", sv: "Humanisten & Gamla Själen" }, keywords: { en: "Compassion, completion, wisdom, universal love", sv: "Medkänsla, fullbordan, visdom, universell kärlek" }, desc: { en: "Carries the wisdom of all numbers before it.", sv: "Bär visdomen från alla tidigare tal." } },
+    { num: "11", title: { en: "Master Number 11 • The Spiritual Illuminator", sv: "Mästartal 11 • Den Andlige Upplysaren" }, keywords: { en: "Heightened intuition, psychic vision, inspiration", sv: "Förhöjd intuition, klarsyn, inspiration" }, desc: { en: "A Master Number carrying amplified 2 energy.", sv: "Ett Mästartal med förstärkt 2-energi." } },
+    { num: "22", title: { en: "Master Number 22 • The Master Builder", sv: "Mästartal 22 • Mästerbyggaren" }, keywords: { en: "Grand manifestation, legacy, visionary architecture", sv: "Stor manifestation, arv, visionärt byggande" }, desc: { en: "Unites the spiritual vision of 11 with the practical power of 4.", sv: "Förenar 11:ans andliga vision med 4:ans praktiska kraft." } },
+    { num: "33", title: { en: "Master Number 33 • The Master Teacher", sv: "Mästartal 33 • Mästerläraren" }, keywords: { en: "Unconditional love, creative healing, devotion", sv: "Villkorslös kärlek, kreativ läkning, hängivenhet" }, desc: { en: "Rare Master Number blending 3 and 6.", sv: "Sällsynt Mästartal som förenar 3 och 6." } }
 ];
 
 const ANGEL_NUMBERS = [
-    { num: "111", meaning: { en: "New beginnings, manifestation portal & alignment—watch your thoughts, as your intentions are taking root quickly.", sv: "Nystart, manifestationsportal & samklang – var uppmärksam på dina tankar, dina intentioner slår rot snabbt." } },
-    { num: "222", meaning: { en: "Divine timing, harmony & trust—everything is aligning behind the scenes; stay patient and balanced.", sv: "Gudomlig tajming, harmoni & tillit – allt faller på plats bakom kulisserna; ha tålamod." } },
-    { num: "333", meaning: { en: "Creative expansion & spirit guide support—your guides, deities, or ancestors are standing beside you.", sv: "Kreativ expansion & stöd från guider – dina guider, gudomar eller förfäder står vid din sida." } },
-    { num: "444", meaning: { en: "Fierce protection & grounded stability—you are safe, supported, and building on solid foundations.", sv: "Starkt beskydd & jordad stabilitet – du är trygg, beskyddad och bygger på stabil grund." } },
-    { num: "555", meaning: { en: "Major transformation & breakthroughs—release the old, because a positive shift is already underway.", sv: "Stor transformation & genombrott – släpp det gamla, en positiv förändring är redan på väg." } },
-    { num: "666", meaning: { en: "Sacred pause & self-care check-in—rebalance your energy between earthly worries and spiritual peace.", sv: "Helig paus & återhämtning – återställ balansen mellan vardagsbekymmer och inre frid." } },
-    { num: "777", meaning: { en: "Spiritual awakening, luck & synchronicity—your intuition is spot-on and blessings are flowing toward you.", sv: "Andligt uppvaknande, tur & synkronicitet – din intuition stämmer och välsignelser flödar mot dig." } },
-    { num: "888", meaning: { en: "Infinite abundance & karmic harvest—financial, creative, and energetic prosperity is circulating back to you.", sv: "Oändligt överflöd & karmisk skörd – ekonomiskt och kreativt välstånd cirkulerar tillbaka till dig." } },
-    { num: "999", meaning: { en: "Sacred completion—a chapter is closing gracefully so you can step into a higher cycle.", sv: "Helig fullbordan – ett kapitel avslutas värdigt så att du kan kliva in i en ny cykel." } },
-    { num: "1111", meaning: { en: "Awakening gateway—a powerful confirmation from the universe to make a wish and trust your spiritual path.", sv: "Uppvaknandets port – en stark bekräftelse från universum att önska dig något och lita på din väg." } }
+    { num: "111", meaning: { en: "New beginnings, manifestation portal & alignment.", sv: "Nystart, manifestationsportal & samklang." } },
+    { num: "222", meaning: { en: "Divine timing, harmony & trust.", sv: "Gudomlig tajming, harmoni & tillit." } },
+    { num: "333", meaning: { en: "Creative expansion & spirit guide support.", sv: "Kreativ expansion & stöd från guider." } },
+    { num: "444", meaning: { en: "Fierce protection & grounded stability.", sv: "Starkt beskydd & jordad stabilitet." } },
+    { num: "555", meaning: { en: "Major transformation & breakthroughs.", sv: "Stor transformation & genombrott." } },
+    { num: "666", meaning: { en: "Sacred pause & self-care check-in.", sv: "Helig paus & återhämtning." } },
+    { num: "777", meaning: { en: "Spiritual awakening, luck & synchronicity.", sv: "Andligt uppvaknande, tur & synkronicitet." } },
+    { num: "888", meaning: { en: "Infinite abundance & karmic harvest.", sv: "Oändligt överflöd & karmisk skörd." } },
+    { num: "999", meaning: { en: "Sacred completion.", sv: "Helig fullbordan." } },
+    { num: "1111", meaning: { en: "Awakening gateway—make a wish.", sv: "Uppvaknandets port – önska dig något." } }
 ];
 
 const BIRTH_CITIES = [
