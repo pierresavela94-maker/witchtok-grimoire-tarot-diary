@@ -65,7 +65,7 @@
                     <div class="min-w-0">
                         <h1 class="font-serif text-lg sm:text-2xl font-bold text-mystic-goldLight tracking-wide truncate">WitchTok Grimoire</h1>
                         <p id="sync-status" class="text-xs text-slate-400 flex items-center gap-1.5 truncate">
-                            <span id="sync-dot" class="text-mystic-gold shrink-0">✦</span>
+                            <span id="sync-dot" class="inline-flex items-center justify-center shrink-0"></span>
                             <span id="sync-text" class="truncate">Loading lunar cycle...</span>
                         </p>
                     </div>
@@ -2366,24 +2366,25 @@
             if (!dot || !label) return;
             label.textContent = text;
             if (state === 'syncing') {
-                dot.textContent = "";
+                dot.innerHTML = "";
                 dot.className = "w-2 h-2 rounded-full shrink-0 bg-amber-400 animate-pulse";
             } else if (state === 'error') {
-                dot.textContent = "";
+                dot.innerHTML = "";
                 dot.className = "w-2 h-2 rounded-full shrink-0 bg-rose-500";
             } else if (state === 'cloud-ok') {
-                dot.textContent = "";
+                dot.innerHTML = "";
                 dot.className = "w-2 h-2 rounded-full shrink-0 bg-emerald-400";
             } else {
-                dot.textContent = "✦";
-                dot.className = "text-mystic-gold text-xs shrink-0";
+                const info = getMoonPhaseInfo(new Date());
+                dot.className = "inline-flex items-center justify-center shrink-0";
+                dot.innerHTML = renderMoonSvg(info.fraction, 15, currentHemisphere);
             }
         }
 
         function updateHeaderLunarSubtitle() {
             if (getSheetsUrl()) return;
             const info = getMoonPhaseInfo(new Date());
-            setSyncStatus('ambient', `${info.phaseName} (${info.illumination}%) • Sacred Companion`);
+            setSyncStatus('ambient', `${info.phaseName} • ${info.illumination}%`);
         }
 
         function toggleMobileMenu(forceState) {
@@ -4351,6 +4352,7 @@
                     : "px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200";
             }
 
+            updateHeaderLunarSubtitle();
             renderMoonView();
         }
 
