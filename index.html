@@ -473,20 +473,51 @@
                         <span data-i18n="cosmic_calc_badge" class="text-[11px] uppercase tracking-wider text-mystic-gold font-semibold">Birth Chart Calculator</span>
                         <h3 data-i18n="cosmic_calc_title" class="font-serif text-lg font-bold text-white">Calculate Your Sun, Moon, Rising & Inner Planets</h3>
                         <p data-i18n="cosmic_calc_desc" class="text-xs text-slate-400 leading-relaxed">
-                            Enter your birth date (and birth time if you know it for your Rising sign) to reveal your Big 6 placements—such as <em>Venus in Scorpio</em> or <em>Moon in Taurus</em>—and what they mean.
+                            Enter your birth date, birth time, and birth city (essential for accurate Local Sidereal Time & Rising sign!) to reveal your Big 6 placements—such as <em>Venus in Scorpio</em> or <em>Moon in Taurus</em>.
                         </p>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label data-i18n="cosmic_birthdate" class="block text-xs text-slate-300 font-medium mb-1">Birth Date</label>
                             <input type="date" id="cosmic-birthdate" class="w-full bg-mystic-950 border border-mystic-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-mystic-gold">
                         </div>
                         <div>
-                            <label data-i18n="cosmic_birthtime" class="block text-xs text-slate-300 font-medium mb-1">Birth Time (Optional for Rising)</label>
+                            <label data-i18n="cosmic_birthtime" class="block text-xs text-slate-300 font-medium mb-1">Birth Time (Local Time at Birth City)</label>
                             <input type="time" id="cosmic-birthtime" value="12:00" class="w-full bg-mystic-950 border border-mystic-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-mystic-gold">
                         </div>
-                        <button type="button" onclick="calculateCosmicProfile()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-mystic-goldDark to-mystic-gold text-mystic-950 font-semibold text-sm shadow-lg hover:brightness-110 transition">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+                        <div>
+                            <label data-i18n="cosmic_birthcity_search" class="block text-xs text-slate-300 font-medium mb-1">Filter Birth City / Country</label>
+                            <input type="text" id="cosmic-city-search" oninput="filterBirthCities(this.value)" placeholder="Search city (e.g., Stockholm, London, New York, Sydney)..." class="w-full bg-mystic-950 border border-mystic-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-mystic-gold">
+                        </div>
+                        <div>
+                            <label data-i18n="cosmic_birthcity_select" class="block text-xs text-slate-300 font-medium mb-1">Select Birth Location</label>
+                            <select id="cosmic-birthcity" onchange="onBirthCityChange()" class="w-full bg-mystic-950 border border-mystic-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-mystic-gold">
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Optional Custom Coordinates (Shown when "Custom Coordinates" is selected) -->
+                    <div id="custom-coords-box" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-xl bg-mystic-950 border border-mystic-800">
+                        <div>
+                            <label class="block text-[11px] text-slate-400 mb-1">Latitude (°N / -°S)</label>
+                            <input type="number" step="0.01" id="custom-lat" value="59.33" class="w-full bg-mystic-900 border border-mystic-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-mystic-gold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-400 mb-1">Longitude (°E / -°W)</label>
+                            <input type="number" step="0.01" id="custom-lon" value="18.07" class="w-full bg-mystic-900 border border-mystic-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-mystic-gold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-400 mb-1">UTC Offset (hours)</label>
+                            <input type="number" step="0.5" id="custom-tz" value="1" class="w-full bg-mystic-900 border border-mystic-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-mystic-gold">
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="button" onclick="calculateCosmicProfile()" class="w-full sm:w-auto py-2.5 px-6 rounded-xl bg-gradient-to-r from-mystic-goldDark to-mystic-gold text-mystic-950 font-semibold text-sm shadow-lg hover:brightness-110 transition">
                             <span data-i18n="cosmic_btn_calc">Reveal My Placements</span>
                         </button>
                     </div>
@@ -2264,9 +2295,11 @@
                 cosmic_tab_num: "Numerology & Angels",
                 cosmic_calc_badge: "Birth Chart Calculator",
                 cosmic_calc_title: "Calculate Your Sun, Moon, Rising & Inner Planets",
-                cosmic_calc_desc: "Enter your birth date (and birth time if you know it for your Rising sign) to reveal your Big 6 placements—such as Venus in Scorpio or Moon in Taurus—and what they mean.",
+                cosmic_calc_desc: "Enter your birth date, birth time, and birth location (essential for accurate Rising sign!) to reveal your Big 6 placements—such as Venus in Scorpio or Moon in Taurus.",
                 cosmic_birthdate: "Birth Date",
-                cosmic_birthtime: "Birth Time (Optional for Rising)",
+                cosmic_birthtime: "Birth Time (Local Time at Birth City)",
+                cosmic_birthcity_search: "Search Birth City / Country",
+                cosmic_birthcity_select: "Birth Location (for Rising Sign)",
                 cosmic_btn_calc: "Reveal My Placements",
                 combo_badge: "Astrology Decoder",
                 combo_title: "Explore Any 'Planet in Sign' Placement",
@@ -2375,9 +2408,11 @@
                 cosmic_tab_num: "Numerologi & Änglatal",
                 cosmic_calc_badge: "Födelsekarta & Placeringar",
                 cosmic_calc_title: "Räkna ut Sol, Måne, Ascendent & Inre Planeter",
-                cosmic_calc_desc: "Fyll i ditt födelsedatum (och födelsetid om du vet den för Ascendenten) för att se dina Big 6-placeringar – som Venus i Skorpionen eller Månen i Oxen.",
+                cosmic_calc_desc: "Fyll i födelsedatum, födelsetid och födelseort (krävs för exakt Ascendent!) för att se dina Big 6-placeringar – som Venus i Skorpionen eller Månen i Oxen.",
                 cosmic_birthdate: "Födelsedatum",
-                cosmic_birthtime: "Födelsetid (Valfritt för Ascendent)",
+                cosmic_birthtime: "Födelsetid (Lokal tid på födelseorten)",
+                cosmic_birthcity_search: "Sök födelseort / land",
+                cosmic_birthcity_select: "Välj födelseort (för exakt Ascendent)",
                 cosmic_btn_calc: "Visa mina placeringar",
                 combo_badge: "Astrologi-avkodare",
                 combo_title: "Utforska valfri 'Planet i Tecken'-placering",
@@ -2486,9 +2521,11 @@
                 cosmic_tab_num: "Numerología y Ángeles",
                 cosmic_calc_badge: "Calculadora Astral",
                 cosmic_calc_title: "Calcula tu Sol, Luna, Ascendente y Planetas",
-                cosmic_calc_desc: "Ingresa tu fecha de nacimiento (y hora opcional para el Ascendente) para descubrir tus posiciones planetarias.",
+                cosmic_calc_desc: "Ingresa tu fecha, hora y lugar de nacimiento (necesario para un Ascendente exacto) para descubrir tus posiciones.",
                 cosmic_birthdate: "Fecha de Nacimiento",
-                cosmic_birthtime: "Hora de Nacimiento (Opcional)",
+                cosmic_birthtime: "Hora de Nacimiento (Hora Local)",
+                cosmic_birthcity_search: "Buscar ciudad / país",
+                cosmic_birthcity_select: "Lugar de Nacimiento",
                 cosmic_btn_calc: "Revelar Posiciones",
                 combo_badge: "Decodificador Astrológico",
                 combo_title: "Explora cualquier 'Planeta en Signo'",
@@ -2597,9 +2634,11 @@
                 cosmic_tab_num: "Numérologie & Anges",
                 cosmic_calc_badge: "Calculateur Astral",
                 cosmic_calc_title: "Calculez Soleil, Lune, Ascendant & Planètes",
-                cosmic_calc_desc: "Entrez votre date de naissance (et l'heure en option pour l'Ascendant).",
+                cosmic_calc_desc: "Entrez votre date, heure et lieu de naissance (indispensable pour un Ascendant exact).",
                 cosmic_birthdate: "Date de Naissance",
-                cosmic_birthtime: "Heure de Naissance (Optionnel)",
+                cosmic_birthtime: "Heure de Naissance (Heure Locale)",
+                cosmic_birthcity_search: "Rechercher une ville / pays",
+                cosmic_birthcity_select: "Lieu de Naissance",
                 cosmic_btn_calc: "Révéler Mes Placements",
                 combo_badge: "Décodeur Astrologique",
                 combo_title: "Explorer 'Planète en Signe'",
@@ -2708,9 +2747,11 @@
                 cosmic_tab_num: "Numerologie & Engel",
                 cosmic_calc_badge: "Geburtshoroskop-Rechner",
                 cosmic_calc_title: "Sonne, Mond, Aszendent & Planeten berechnen",
-                cosmic_calc_desc: "Gib dein Geburtsdatum (und optional die Geburtszeit für den Aszendenten) ein.",
+                cosmic_calc_desc: "Gib Geburtsdatum, Geburtszeit und Geburtsort ein (wichtig für einen genauen Aszendenten).",
                 cosmic_birthdate: "Geburtsdatum",
-                cosmic_birthtime: "Geburtszeit (Optional)",
+                cosmic_birthtime: "Geburtszeit (Ortszeit)",
+                cosmic_birthcity_search: "Geburtsort / Land suchen",
+                cosmic_birthcity_select: "Geburtsort wählen",
                 cosmic_btn_calc: "Platzierungen anzeigen",
                 combo_badge: "Astrologie-Decoder",
                 combo_title: "Beliebige 'Planet im Zeichen'-Platzierung erkunden",
@@ -2819,9 +2860,11 @@
                 cosmic_tab_num: "Numerologia e Anjos",
                 cosmic_calc_badge: "Calculadora Astral",
                 cosmic_calc_title: "Calcule Sol, Lua, Ascendente e Planetas",
-                cosmic_calc_desc: "Insira sua data de nascimento (e hora opcional para o Ascendente).",
+                cosmic_calc_desc: "Insira sua data, hora e local de nascimento (essencial para calcular o Ascendente corretamente).",
                 cosmic_birthdate: "Data de Nascimento",
-                cosmic_birthtime: "Hora de Nascimento (Opcional)",
+                cosmic_birthtime: "Hora de Nascimento (Hora Local)",
+                cosmic_birthcity_search: "Buscar cidade / país",
+                cosmic_birthcity_select: "Local de Nascimento",
                 cosmic_btn_calc: "Revelar Posições",
                 combo_badge: "Decodificador Astrológico",
                 combo_title: "Explorar 'Planeta em Signo'",
@@ -3383,6 +3426,74 @@
         let activeCosmicSubTab = "chart";
         let activeZodiacElement = "All";
 
+        const BIRTH_CITIES = [
+            { id: "stockholm", name: "Stockholm, Sweden", lat: 59.33, lon: 18.07, tz: 1 },
+            { id: "gothenburg", name: "Gothenburg, Sweden", lat: 57.71, lon: 11.97, tz: 1 },
+            { id: "malmo", name: "Malmö, Sweden", lat: 55.60, lon: 13.00, tz: 1 },
+            { id: "eskilstuna", name: "Eskilstuna, Sweden", lat: 59.37, lon: 16.51, tz: 1 },
+            { id: "uppsala", name: "Uppsala, Sweden", lat: 59.86, lon: 17.64, tz: 1 },
+            { id: "oslo", name: "Oslo, Norway", lat: 59.91, lon: 10.75, tz: 1 },
+            { id: "copenhagen", name: "Copenhagen, Denmark", lat: 55.68, lon: 12.57, tz: 1 },
+            { id: "helsinki", name: "Helsinki, Finland", lat: 60.17, lon: 24.94, tz: 2 },
+            { id: "london", name: "London, United Kingdom", lat: 51.51, lon: -0.13, tz: 0 },
+            { id: "edinburgh", name: "Edinburgh, Scotland", lat: 55.95, lon: -3.19, tz: 0 },
+            { id: "dublin", name: "Dublin, Ireland", lat: 53.35, lon: -6.26, tz: 0 },
+            { id: "paris", name: "Paris, France", lat: 48.86, lon: 2.35, tz: 1 },
+            { id: "berlin", name: "Berlin, Germany", lat: 52.52, lon: 13.40, tz: 1 },
+            { id: "amsterdam", name: "Amsterdam, Netherlands", lat: 52.37, lon: 4.90, tz: 1 },
+            { id: "madrid", name: "Madrid, Spain", lat: 40.42, lon: -3.70, tz: 1 },
+            { id: "barcelona", name: "Barcelona, Spain", lat: 41.39, lon: 2.17, tz: 1 },
+            { id: "lisbon", name: "Lisbon, Portugal", lat: 38.72, lon: -9.14, tz: 0 },
+            { id: "rome", name: "Rome, Italy", lat: 41.90, lon: 12.50, tz: 1 },
+            { id: "athens", name: "Athens, Greece", lat: 37.98, lon: 23.73, tz: 2 },
+            { id: "warsaw", name: "Warsaw, Poland", lat: 52.23, lon: 21.01, tz: 1 },
+            { id: "istanbul", name: "Istanbul, Turkey", lat: 41.01, lon: 28.98, tz: 3 },
+            { id: "cairo", name: "Cairo, Egypt", lat: 30.04, lon: 31.24, tz: 2 },
+            { id: "newyork", name: "New York, USA (EST)", lat: 40.71, lon: -74.01, tz: -5 },
+            { id: "losangeles", name: "Los Angeles, USA (PST)", lat: 34.05, lon: -118.24, tz: -8 },
+            { id: "chicago", name: "Chicago, USA (CST)", lat: 41.88, lon: -87.63, tz: -6 },
+            { id: "denver", name: "Denver, USA (MST)", lat: 39.74, lon: -104.99, tz: -7 },
+            { id: "miami", name: "Miami, USA (EST)", lat: 25.76, lon: -80.19, tz: -5 },
+            { id: "salem", name: "Salem, Massachusetts, USA", lat: 42.52, lon: -70.90, tz: -5 },
+            { id: "neworleans", name: "New Orleans, USA", lat: 29.95, lon: -90.07, tz: -6 },
+            { id: "toronto", name: "Toronto, Canada", lat: 43.65, lon: -79.38, tz: -5 },
+            { id: "vancouver", name: "Vancouver, Canada", lat: 49.28, lon: -123.12, tz: -8 },
+            { id: "mexicocity", name: "Mexico City, Mexico", lat: 19.43, lon: -99.13, tz: -6 },
+            { id: "saopaulo", name: "São Paulo, Brazil", lat: -23.55, lon: -46.63, tz: -3 },
+            { id: "buenosaires", name: "Buenos Aires, Argentina", lat: -34.60, lon: -58.38, tz: -3 },
+            { id: "tokyo", name: "Tokyo, Japan", lat: 35.68, lon: 139.65, tz: 9 },
+            { id: "seoul", name: "Seoul, South Korea", lat: 37.57, lon: 126.98, tz: 9 },
+            { id: "mumbai", name: "Mumbai, India", lat: 19.08, lon: 72.88, tz: 5.5 },
+            { id: "manila", name: "Manila, Philippines", lat: 14.60, lon: 120.98, tz: 8 },
+            { id: "sydney", name: "Sydney, Australia", lat: -33.87, lon: 151.21, tz: 10 },
+            { id: "melbourne", name: "Melbourne, Australia", lat: -37.81, lon: 144.96, tz: 10 },
+            { id: "auckland", name: "Auckland, New Zealand", lat: -36.85, lon: 174.76, tz: 12 },
+            { id: "johannesburg", name: "Johannesburg, South Africa", lat: -26.20, lon: 28.05, tz: 2 },
+            { id: "custom", name: "Custom Coordinates (Lat / Lon / UTC)...", lat: 59.33, lon: 18.07, tz: 1 }
+        ];
+
+        function filterBirthCities(searchText) {
+            const select = document.getElementById('cosmic-birthcity');
+            if (!select) return;
+            const q = (searchText || "").toLowerCase().trim();
+            const currentVal = select.value;
+            const filtered = BIRTH_CITIES.filter(c => c.id === "custom" || c.name.toLowerCase().includes(q));
+            select.innerHTML = filtered.map(c =>
+                `<option value="${c.id}" ${c.id === currentVal ? 'selected' : ''}>${escapeHtml(c.name)}</option>`
+            ).join('');
+            if (filtered.length === 2 && filtered[0].id !== "custom") {
+                select.value = filtered[0].id;
+            }
+            onBirthCityChange();
+        }
+
+        function onBirthCityChange() {
+            const select = document.getElementById('cosmic-birthcity');
+            const customBox = document.getElementById('custom-coords-box');
+            if (!select || !customBox) return;
+            customBox.classList.toggle('hidden', select.value !== "custom");
+        }
+
         function setCosmicSubTab(sub) {
             activeCosmicSubTab = sub;
             ['chart', 'signs', 'numerology'].forEach(id => {
@@ -3410,6 +3521,12 @@
         }
 
         function initCosmicView() {
+            const citySelect = document.getElementById('cosmic-birthcity');
+            if (citySelect && citySelect.options.length === 0) {
+                citySelect.innerHTML = BIRTH_CITIES.map(c =>
+                    `<option value="${c.id}" ${c.id === 'stockholm' ? 'selected' : ''}>${escapeHtml(c.name)}</option>`
+                ).join('');
+            }
             const signSelect = document.getElementById('combo-sign-select');
             if (signSelect && signSelect.options.length === 0) {
                 signSelect.innerHTML = ZODIAC_SIGNS.map(s =>
@@ -3427,11 +3544,12 @@
             return ZODIAC_SIGNS[index];
         }
 
-        function computeAstronomicalPlacements(dateStr, timeStr) {
+        function computeAstronomicalPlacements(dateStr, timeStr, coords) {
             const [y, m, d] = dateStr.split('-').map(Number);
             const [hh, mm] = (timeStr || "12:00").split(':').map(Number);
-            const utcDate = new Date(Date.UTC(y, m - 1, d, hh || 12, mm || 0, 0));
-            const jd = utcDate.getTime() / 86400000 + 2440587.5;
+            const tzOffsetHours = Number(coords.tz) || 0;
+            const utcMs = Date.UTC(y, m - 1, d, (hh || 12), (mm || 0), 0) - (tzOffsetHours * 3600000);
+            const jd = utcMs / 86400000 + 2440587.5;
             const n = jd - 2451545.0;
 
             const L_sun = (280.460 + 0.9856474 * n) % 360;
@@ -3460,10 +3578,11 @@
             const y_ma = r_mar * Math.sin(L_mar) - Math.sin(sunLon * Math.PI / 180);
             const marLon = Math.atan2(y_ma, x_ma) * 180 / Math.PI;
 
+            // Local Sidereal Time (LST) adjusted for exact birth longitude
             const gmst = (18.697374558 + 24.06570982441908 * n) % 24;
-            const lstDeg = ((gmst * 15) + 360) % 360;
+            const lstDeg = ((gmst * 15) + (Number(coords.lon) || 0) + 360) % 360;
             const eps = 23.439 * Math.PI / 180;
-            const lat = 45 * Math.PI / 180;
+            const lat = (Number(coords.lat) || 0) * Math.PI / 180;
             const ramc = lstDeg * Math.PI / 180;
             const ascRad = Math.atan2(Math.cos(ramc), -Math.sin(ramc) * Math.cos(eps) - Math.tan(lat) * Math.sin(eps));
             const risingLon = ascRad * 180 / Math.PI;
@@ -3481,13 +3600,24 @@
         function calculateCosmicProfile() {
             const dateVal = document.getElementById('cosmic-birthdate')?.value;
             const timeVal = document.getElementById('cosmic-birthtime')?.value || "12:00";
+            const cityId = document.getElementById('cosmic-birthcity')?.value || "stockholm";
             const resultsEl = document.getElementById('cosmic-chart-results');
             if (!dateVal || !resultsEl) {
                 showToast("Please select your birth date first.");
                 return;
             }
 
-            const p = computeAstronomicalPlacements(dateVal, timeVal);
+            let coords = BIRTH_CITIES.find(c => c.id === cityId) || BIRTH_CITIES[0];
+            let locationLabel = coords.name;
+            if (cityId === "custom") {
+                const cLat = parseFloat(document.getElementById('custom-lat')?.value) || 0;
+                const cLon = parseFloat(document.getElementById('custom-lon')?.value) || 0;
+                const cTz = parseFloat(document.getElementById('custom-tz')?.value) || 0;
+                coords = { lat: cLat, lon: cLon, tz: cTz };
+                locationLabel = `${cLat.toFixed(2)}°, ${cLon.toFixed(2)}° (UTC${cTz >= 0 ? '+' : ''}${cTz})`;
+            }
+
+            const p = computeAstronomicalPlacements(dateVal, timeVal, coords);
             const inWord = t('planet_in_label');
             const items = [
                 { role: "Sun", subtitle: "Core Identity", sign: p.sun, text: p.sun.planets.sun },
@@ -3500,6 +3630,10 @@
 
             resultsEl.classList.remove('hidden');
             resultsEl.innerHTML = `
+                <div class="text-xs text-slate-400 flex flex-wrap items-center justify-between gap-2 pb-1">
+                    <span>Location: <strong class="text-mystic-goldLight">${escapeHtml(locationLabel)}</strong> • ${escapeHtml(timeVal)}</span>
+                    <span class="text-[11px] text-slate-500">Tropical Zodiac</span>
+                </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     ${items.map(it => `
                         <div class="p-4 rounded-xl bg-mystic-950 border border-mystic-800 space-y-1.5">
