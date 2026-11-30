@@ -83,18 +83,18 @@ function setLanguage(lang) {
         if (key) el.textContent = t(key);
     });
 
-    const userNotesEl = document.getElementById('user-notes');
-    if (userNotesEl) userNotesEl.placeholder = t('step2_ph');
-    const afterNotesEl = document.getElementById('after-notes');
-    if (afterNotesEl) afterNotesEl.placeholder = t('reflection_ph');
-    const citySearchEl = document.getElementById('cosmic-city-search');
-    if (citySearchEl) citySearchEl.placeholder = t('cosmic_birthcity_ph');
-    const crystalSearchEl = document.getElementById('crystal-search');
-    if (crystalSearchEl) crystalSearchEl.placeholder = t('crystal_search_ph');
-    const spellSearchEl = document.getElementById('spell-search');
-    if (spellSearchEl) spellSearchEl.placeholder = t('spell_search_ph');
-    const deitySearchEl = document.getElementById('deity-search');
-    if (deitySearchEl) deitySearchEl.placeholder = t('deity_search_ph');
+    const placeholders = [
+        ['user-notes', 'step2_ph'],
+        ['after-notes', 'reflection_ph'],
+        ['cosmic-city-search', 'cosmic_birthcity_ph'],
+        ['crystal-search', 'crystal_search_ph'],
+        ['spell-search', 'spell_search_ph'],
+        ['deity-search', 'deity_search_ph']
+    ];
+    placeholders.forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        if (el) el.placeholder = t(key);
+    });
 
     updateHeaderLunarSubtitle();
     updateStep1Heading();
@@ -196,17 +196,6 @@ function switchTab(tab) {
 function getLocalTodayString() {
     const now = new Date();
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-}
-
-function normalizeDateString(val) {
-    if (!val) return getLocalTodayString();
-    const str = String(val).trim();
-    if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
-    const parsed = new Date(str);
-    if (!isNaN(parsed.getTime())) {
-        return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, '0')}-${String(parsed.getDate()).padStart(2, '0')}`;
-    }
-    return str;
 }
 
 function setTodayDate() {
@@ -787,7 +776,7 @@ function renderHistory() {
 
     const entries = journalEntries.filter(entry => {
         if (activeHistoryFilter === "all") return true;
-        let type = entry.spreadType || "single";
+        const type = entry.spreadType || "single";
         return type === activeHistoryFilter;
     });
 
@@ -992,15 +981,15 @@ function escapeHtml(unsafe) {
         .replace(/'/g, "&#039;");
 }
 
-// ==========================================
-// MOON VIEW, RITUALS, COSMIC, CRYSTALS, SPELLS & DEITIES RENDERERS
-// ==========================================
-
 function getLocalizedField(field) {
     if (!field) return "";
     if (typeof field === "string") return field;
     return field[currentLang] || field.en || field.sv || "";
 }
+
+// ==========================================
+// MOON PHASE ENGINE & RITUALS
+// ==========================================
 
 function getMoonPhaseInfo(dateObj) {
     const synodicMonth = 29.53058867;
@@ -1190,7 +1179,10 @@ function renderMoonRituals() {
     }).join('');
 }
 
-// --- COSMIC (ZODIAC, PLACEMENTS & NUMEROLOGY) ---
+// ==========================================
+// COSMIC (ZODIAC, PLACEMENTS & NUMEROLOGY)
+// ==========================================
+
 function filterBirthCities(searchText) {
     const select = document.getElementById('cosmic-birthcity');
     if (!select || typeof BIRTH_CITIES === "undefined") return;
@@ -1516,7 +1508,127 @@ function renderNumerologyGuides() {
     }
 }
 
-// --- SPELLS ---
+// ==========================================
+// CRYSTALS (44 STONES, FILTERS & CARE)
+// ==========================================
+
+function renderCrystalCareAndFilters() {
+    const careBox = document.getElementById('crystal-care-cards');
+    const filterBox = document.getElementById('crystal-filters');
+    const colorBox = document.getElementById('crystal-color-filters');
+    const isSv = currentLang === "sv";
+
+    if (careBox) {
+        careBox.innerHTML = isSv ? `
+            <div class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 space-y-2 shadow-xl">
+                <h3 class="font-serif text-base font-semibold text-mystic-goldLight">Rening (Cleansing)</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">Rena stenar med rökelse (rosmarin/palo santo), Selenitplatta eller ljud. Kontrollera alltid om stenen tål vatten (t.ex. tål Selenit, Malakit och Pyrit aldrig vatten).</p>
+            </div>
+            <div class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 space-y-2 shadow-xl">
+                <h3 class="font-serif text-base font-semibold text-mystic-goldLight">Uppladdning (Charging)</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">Ladda dina kristaller i fullmåneljus på fönsterbrädan över natten, i jordkontakt eller tillsammans med Bergkristall och en tydlig intention.</p>
+            </div>
+        ` : `
+            <div class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 space-y-2 shadow-xl">
+                <h3 class="font-serif text-base font-semibold text-mystic-goldLight">Cleansing Methods</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">Cleanse crystals with herbal smoke (rosemary/palo santo), a Selenite slab, or sound. Always check water safety first (Selenite, Malachite, and Pyrite are never water-safe).</p>
+            </div>
+            <div class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 space-y-2 shadow-xl">
+                <h3 class="font-serif text-base font-semibold text-mystic-goldLight">Charging Methods</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">Charge crystals in moonlight on a windowsill overnight, on earth/soil, or alongside Clear Quartz while holding a focused intention.</p>
+            </div>
+        `;
+    }
+
+    if (filterBox) {
+        const cats = [
+            { id: "All", label: isSv ? "Alla" : "All" },
+            { id: "Calm & Sleep", label: isSv ? "Lugn & Sömn" : "Calm & Sleep" },
+            { id: "Love & Heart", label: isSv ? "Kärlek & Hjärta" : "Love & Heart" },
+            { id: "Protection & Grounding", label: isSv ? "Skydd & Jordning" : "Protection & Grounding" },
+            { id: "Energy & Courage", label: isSv ? "Energi & Mod" : "Energy & Courage" },
+            { id: "Intuition & Clarity", label: isSv ? "Intuition & Klarhet" : "Intuition & Clarity" }
+        ];
+        filterBox.innerHTML = cats.map(c => `<button type="button" onclick="setCrystalFilter('${c.id}')" class="px-3 py-1 rounded-full text-xs font-medium ${activeCrystalCategory === c.id ? 'bg-mystic-700 text-mystic-goldLight border border-mystic-gold/40' : 'bg-mystic-950 text-slate-400 border border-mystic-700 hover:text-slate-200'}">${escapeHtml(c.label)}</button>`).join('');
+    }
+
+    if (colorBox) {
+        const cols = [
+            { id: "All", label: isSv ? "Alla färger" : "All Colors", hex: null },
+            { id: "Purple", label: isSv ? "Lila" : "Purple", hex: "#a855f7" },
+            { id: "Pink", label: isSv ? "Rosa" : "Pink", hex: "#f472b6" },
+            { id: "Blue", label: isSv ? "Blå" : "Blue", hex: "#38bdf8" },
+            { id: "Green", label: isSv ? "Grön" : "Green", hex: "#10b981" },
+            { id: "Yellow & Orange", label: isSv ? "Gul & Orange" : "Yellow & Orange", hex: "#facc15" },
+            { id: "Red & Brown", label: isSv ? "Röd & Brun" : "Red & Brown", hex: "#b91c1c" },
+            { id: "Black & Grey", label: isSv ? "Svart & Grå" : "Black & Grey", hex: "#475569" },
+            { id: "White & Clear", label: isSv ? "Vit & Klar" : "White & Clear", hex: "#f8fafc" }
+        ];
+        colorBox.innerHTML = cols.map(c => `
+            <button type="button" onclick="setCrystalColorFilter('${c.id}')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${activeCrystalColor === c.id ? 'bg-mystic-700 text-mystic-goldLight border border-mystic-gold/40' : 'bg-mystic-950 text-slate-400 border border-mystic-700 hover:text-slate-200'}">
+                ${c.hex ? `<span class="w-2.5 h-2.5 rounded-full border border-white/25 shrink-0" style="background:${c.hex}"></span>` : ''}
+                <span>${escapeHtml(c.label)}</span>
+            </button>
+        `).join('');
+    }
+}
+
+function setCrystalFilter(cat) { activeCrystalCategory = cat; renderCrystalCareAndFilters(); renderCrystals(); }
+function setCrystalColorFilter(col) { activeCrystalColor = col; renderCrystalCareAndFilters(); renderCrystals(); }
+
+function renderCrystals() {
+    const listEl = document.getElementById('crystals-list');
+    if (!listEl || typeof CRYSTAL_GUIDE === "undefined") return;
+    const query = (document.getElementById('crystal-search')?.value || "").toLowerCase().trim();
+    const isSv = currentLang === "sv";
+
+    const filtered = CRYSTAL_GUIDE.filter(cr => {
+        const matchesCat = activeCrystalCategory === "All" || cr.category === activeCrystalCategory;
+        const matchesCol = activeCrystalColor === "All" || (Array.isArray(cr.colors) && cr.colors.includes(activeCrystalColor));
+        const matchesQ = !query || [cr.name, cr.nameSv, cr.category, cr.chakra, cr.keywords, cr.keywordsSv, cr.purpose, cr.purposeSv]
+            .filter(Boolean).some(s => String(s).toLowerCase().includes(query));
+        return matchesCat && matchesCol && matchesQ;
+    });
+
+    if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="bg-mystic-900/60 border border-dashed border-mystic-700 rounded-2xl p-8 text-center space-y-2"><h3 class="font-serif text-base font-semibold text-mystic-goldLight">${escapeHtml(t('crystal_empty_title'))}</h3><p class="text-xs text-slate-400">${escapeHtml(t('crystal_empty_desc'))}</p></div>`;
+        return;
+    }
+
+    listEl.innerHTML = filtered.map(cr => `
+        <article class="bg-mystic-900 border border-mystic-700/60 rounded-2xl p-5 sm:p-6 shadow-lg space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-mystic-800 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="w-5 h-5 rounded-full border border-white/25 shrink-0 shadow" style="background:${cr.colorHex}"></span>
+                    <div>
+                        <h3 class="font-serif text-lg font-bold text-white">${escapeHtml(isSv ? cr.nameSv : cr.name)}</h3>
+                        <p class="text-[11px] text-mystic-gold">${escapeHtml(cr.category)} • ${escapeHtml(cr.chakra)}</p>
+                    </div>
+                </div>
+                <span class="self-start sm:self-center text-[11px] px-2.5 py-0.5 rounded-full bg-mystic-950 ${cr.waterSafe ? 'text-sky-300 border border-sky-500/30' : 'text-rose-300 border border-rose-500/30'}">
+                    ${cr.waterSafe ? escapeHtml(t('water_safe_yes')) : escapeHtml(t('water_safe_no'))}
+                </span>
+            </div>
+            <p class="text-xs font-medium text-mystic-goldLight">${escapeHtml(isSv ? cr.keywordsSv : cr.keywords)}</p>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(isSv ? cr.purposeSv : cr.purpose)}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs">
+                <div class="p-3 rounded-xl bg-mystic-950 border border-mystic-800">
+                    <span class="uppercase tracking-wider text-mystic-gold font-semibold block mb-0.5">${escapeHtml(t('crystal_cleanse_label'))}</span>
+                    <p class="text-slate-300 leading-relaxed">${escapeHtml(isSv ? cr.cleanseSv : cr.cleanse)}</p>
+                </div>
+                <div class="p-3 rounded-xl bg-mystic-950 border border-mystic-800">
+                    <span class="uppercase tracking-wider text-mystic-gold font-semibold block mb-0.5">${escapeHtml(t('crystal_charge_label'))}</span>
+                    <p class="text-slate-300 leading-relaxed">${escapeHtml(isSv ? cr.chargeSv : cr.charge)}</p>
+                </div>
+            </div>
+        </article>
+    `).join('');
+}
+
+// ==========================================
+// SPELLS
+// ==========================================
+
 function renderSpellsSectionUI() {
     const box = document.getElementById('spells-foundations-box');
     const filterBox = document.getElementById('spell-filters');
@@ -1604,7 +1716,10 @@ function renderSpells() {
     }).join('');
 }
 
-// --- DEITIES ---
+// ==========================================
+// DEITIES
+// ==========================================
+
 function getDeitySvg(deityId) {
     const wrap = (inner) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-mystic-gold">${inner}</svg>`;
     const icons = {
