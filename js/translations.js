@@ -47,7 +47,16 @@ window.TRANSLATIONS = {
       title: "Månkalender",
       illumination: "Belysning",
       ritualTip: "Fokus för denna månfas",
-      cycleDay: "Dag i måncykeln"
+      cycleDay: "Dag i måncykeln",
+      nextPhase: "Nästa månfas",
+      timeLeft: "Kvar till skifte",
+      nextFullMoon: "Nästa fullmåne",
+      nextNewMoon: "Nästa nymåne",
+      waxing: "Tilltagande ljus",
+      waning: "Avtagande ljus",
+      daysShort: "d",
+      hoursShort: "tim",
+      minsShort: "min"
     },
     guides: {
       title: "Guider & Kosmos",
@@ -122,7 +131,16 @@ window.TRANSLATIONS = {
       title: "Moon Calendar",
       illumination: "Illumination",
       ritualTip: "Focus for this moon phase",
-      cycleDay: "Day of lunar cycle"
+      cycleDay: "Day of lunar cycle",
+      nextPhase: "Next Moon Phase",
+      timeLeft: "Time remaining",
+      nextFullMoon: "Next Full Moon",
+      nextNewMoon: "Next New Moon",
+      waxing: "Waxing Light",
+      waning: "Waning Light",
+      daysShort: "d",
+      hoursShort: "h",
+      minsShort: "m"
     },
     guides: {
       title: "Guides & Cosmos",
