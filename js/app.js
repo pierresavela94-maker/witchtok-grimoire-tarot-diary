@@ -31,14 +31,23 @@
       if (label && tr.nav[tab]) label.textContent = tr.nav[tab];
 
       const isActive = tab === state.activeTab;
-      btn.classList.toggle("text-gold-400", isActive);
+      btn.classList.toggle("is-active", isActive);
       btn.classList.toggle("font-semibold", isActive);
-      btn.classList.toggle("text-purple-300/60", !isActive);
-      btn.classList.toggle("hover:text-gold-300", !isActive);
     });
   }
 
   // --- Månfas + nedräkning till nästa fas, fullmåne & nymåne ---
+  const PHASE_ORDER = [
+    { key: "new_moon", ratio: 0 },
+    { key: "waxing_crescent", ratio: 0.125 },
+    { key: "first_quarter", ratio: 0.25 },
+    { key: "waxing_gibbous", ratio: 0.375 },
+    { key: "full_moon", ratio: 0.5 },
+    { key: "waning_gibbous", ratio: 0.625 },
+    { key: "last_quarter", ratio: 0.75 },
+    { key: "waning_crescent", ratio: 0.875 }
+  ];
+
   function daysToDuration(daysFloat) {
     const totalMinutes = Math.max(0, Math.round(daysFloat * 24 * 60));
     const days = Math.floor(totalMinutes / (24 * 60));
@@ -95,6 +104,7 @@
 
     return {
       cycleDay: cycleDay.toFixed(1),
+      phaseRatio,
       illumination,
       isWaxing,
       phaseKey: current.key,
@@ -106,87 +116,94 @@
     };
   }
 
-  // --- SVG Månspira (fylls i takt med belysningen 0–100%) ---
-  function getMoonSpireSVG(illumination) {
-    const pct = Math.max(0, Math.min(100, illumination));
-    const chamberTop = 76;
-    const chamberBottom = 204;
-    const chamberHeight = chamberBottom - chamberTop; // 128px
-    const fillHeight = (pct / 100) * chamberHeight;
-    const fillY = chamberBottom - fillHeight;
-    const crownGlow = (0.25 + (pct / 100) * 0.75).toFixed(2);
+  // --- Gemensam SVG-geometri för exakt månfas (norra halvklotet) ---
+  function buildMoonLitPath(cx, cy, r, phaseRatio) {
+    const p = ((phaseRatio % 1) + 1) % 1;
+    if (p < 0.015 || p > 0.985) return ""; // Nymåne
+    if (p > 0.485 && p < 0.515) {
+      return `M ${cx} ${cy - r} A ${r} ${r} 0 1 1 ${cx} ${cy + r} A ${r} ${r} 0 1 1 ${cx} ${cy - r} Z`;
+    }
+
+    const cosVal = Math.cos(p * 2 * Math.PI);
+    const rx = Math.max(0.1, Math.abs(cosVal) * r);
+    const isWaxing = p < 0.5;
+    const outerSweep = isWaxing ? 1 : 0;
+    const innerSweep = isWaxing
+      ? (cosVal > 0 ? 0 : 1)
+      : (cosVal < 0 ? 0 : 1);
+
+    return `M ${cx} ${cy - r} A ${r} ${r} 0 0 ${outerSweep} ${cx} ${cy + r} A ${rx.toFixed(2)} ${r} 0 0 ${innerSweep} ${cx} ${cy - r} Z`;
+  }
+
+  // --- Stor ornaterad SVG-måne i samma stil som tarotkorten ---
+  function getMoonOrbSVG(phaseRatio, illumination) {
+    const litPath = buildMoonLitPath(90, 90, 50, phaseRatio);
+    const glowOpacity = (0.18 + (illumination / 100) * 0.48).toFixed(2);
 
     return `
-      <svg viewBox="0 0 140 245" class="w-32 sm:w-36 h-auto mx-auto select-none drop-shadow-[0_0_24px_rgba(212,175,55,0.28)]" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 180 180" class="w-40 sm:w-44 h-auto mx-auto select-none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="spireGoldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fff0b3"/>
+          <radialGradient id="moonHaloGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fde047" stop-opacity="${glowOpacity}"/>
+            <stop offset="55%" stop-color="#d4af37" stop-opacity="${(glowOpacity * 0.4).toFixed(2)}"/>
+            <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="moonLitGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+            <stop offset="0%" stop-color="#fff8d6"/>
+            <stop offset="45%" stop-color="#f5df98"/>
+            <stop offset="100%" stop-color="#c99e28"/>
+          </linearGradient>
+          <linearGradient id="moonRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fde047"/>
             <stop offset="50%" stop-color="#d4af37"/>
             <stop offset="100%" stop-color="#8c6716"/>
           </linearGradient>
-
-          <linearGradient id="spireLightFill" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#fff8d6"/>
-            <stop offset="28%" stop-color="#f5df98"/>
-            <stop offset="70%" stop-color="#d4af37"/>
-            <stop offset="100%" stop-color="#8f6514"/>
-          </linearGradient>
-
-          <radialGradient id="spireOrbGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fff7cc" stop-opacity="${crownGlow}"/>
-            <stop offset="55%" stop-color="#d4af37" stop-opacity="${(crownGlow * 0.45).toFixed(2)}"/>
-            <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
-          </radialGradient>
-
-          <!-- Kammarens kristallform -->
-          <clipPath id="moon-spire-clip">
-            <polygon points="70,76 86,98 81,190 70,204 59,190 54,98"/>
-          </clipPath>
         </defs>
 
-        <!-- Mjukt sken bakom spiran -->
-        <circle cx="70" cy="40" r="34" fill="url(#spireOrbGlow)"/>
+        <!-- Mjukt guldsken -->
+        <circle cx="90" cy="90" r="82" fill="url(#moonHaloGrad)"/>
 
-        <!-- Krön: Halvmåne + stjärna längst upp -->
-        <path d="M52 38 A18 18 0 1 0 88 38 A13.5 13.5 0 1 1 52 38 Z" fill="url(#spireGoldStroke)"/>
-        <circle cx="70" cy="34" r="7.5" fill="#1c0f33" stroke="url(#spireGoldStroke)" stroke-width="1.4"/>
-        <circle cx="70" cy="34" r="5" fill="#f5df98" opacity="${crownGlow}"/>
-        <polygon points="70,8 72.2,15 79,17 72.2,19 70,26 67.8,19 61,17 67.8,15" fill="#f5df98" opacity="0.9"/>
+        <!-- Yttre tarot-inspirerade celesta ringar -->
+        <circle cx="90" cy="90" r="76" fill="none" stroke="url(#moonRingGrad)" stroke-width="0.9" opacity="0.55"/>
+        <circle cx="90" cy="90" r="68" fill="none" stroke="#d4af37" stroke-width="0.7" stroke-dasharray="2.5 4" opacity="0.5"/>
 
-        <!-- Ornament-vingar mellan krön och spira -->
-        <path d="M70 56 V76" stroke="url(#spireGoldStroke)" stroke-width="2.2"/>
-        <path d="M40 66 Q55 58 70 68 Q85 58 100 66 Q84 72 70 72 Q56 72 40 66 Z" fill="#1c0f33" stroke="url(#spireGoldStroke)" stroke-width="1.3"/>
-        <circle cx="44" cy="66" r="2" fill="#f5df98"/>
-        <circle cx="96" cy="66" r="2" fill="#f5df98"/>
+        <!-- Kompassmarkeringar & stjärnor runt månen -->
+        <path d="M90 8v10 M90 162v10 M8 90h10 M162 90h10" stroke="#e6c365" stroke-width="1.2" stroke-linecap="round" opacity="0.75"/>
+        <polygon points="32,32 34,37 39,39 34,41 32,46 30,41 25,39 30,37" fill="#f5df98" opacity="0.8"/>
+        <polygon points="148,32 150,37 155,39 150,41 148,46 146,41 141,39 146,37" fill="#f5df98" opacity="0.8"/>
+        <circle cx="34" cy="146" r="1.8" fill="#fde047" opacity="0.75"/>
+        <circle cx="146" cy="146" r="1.8" fill="#fde047" opacity="0.75"/>
 
-        <!-- Mörk bakgrund i spirans kammare -->
-        <polygon points="70,76 86,98 81,190 70,204 59,190 54,98" fill="#120821" stroke="url(#spireGoldStroke)" stroke-width="1.8"/>
+        <!-- Månens mörka grundskiva -->
+        <circle cx="90" cy="90" r="50" fill="#120821" stroke="url(#moonRingGrad)" stroke-width="1.8"/>
 
-        <!-- Dynamisk gyllene fyllning som följer belysningen -->
-        <g clip-path="url(#moon-spire-clip)">
-          <rect x="50" y="${fillY.toFixed(1)}" width="40" height="${fillHeight.toFixed(1)}" fill="url(#spireLightFill)"/>
-          ${pct > 0 && pct < 100 ? `
-            <line x1="50" y1="${fillY.toFixed(1)}" x2="90" y2="${fillY.toFixed(1)}" stroke="#fffbe6" stroke-width="2" opacity="0.95"/>
-          ` : ""}
-          <!-- Subtila ljusgnistor i kammaren -->
-          <circle cx="66" cy="176" r="1.3" fill="#fffbe6" opacity="0.75"/>
-          <circle cx="75" cy="148" r="1.1" fill="#fffbe6" opacity="0.7"/>
-          <circle cx="68" cy="118" r="1.2" fill="#fffbe6" opacity="0.65"/>
-        </g>
+        <!-- Belyst del av månen -->
+        ${litPath ? `<path d="${litPath}" fill="url(#moonLitGrad)"/>` : ""}
 
-        <!-- Facettlinjer & 25/50/75%-markeringar på utsidan -->
-        <line x1="70" y1="76" x2="70" y2="204" stroke="#fff0b3" stroke-width="0.6" opacity="0.35"/>
-        <line x1="48" y1="108" x2="53" y2="108" stroke="#d4af37" stroke-width="1" opacity="0.55"/>
-        <line x1="87" y1="108" x2="92" y2="108" stroke="#d4af37" stroke-width="1" opacity="0.55"/>
-        <line x1="46" y1="140" x2="53" y2="140" stroke="#f5df98" stroke-width="1.3" opacity="0.8"/>
-        <line x1="87" y1="140" x2="94" y2="140" stroke="#f5df98" stroke-width="1.3" opacity="0.8"/>
-        <line x1="48" y1="172" x2="54" y2="172" stroke="#d4af37" stroke-width="1" opacity="0.55"/>
-        <line x1="86" y1="172" x2="92" y2="172" stroke="#d4af37" stroke-width="1" opacity="0.55"/>
+        <!-- Subtila celesta linjer & kratrar i kortstil -->
+        <circle cx="90" cy="90" r="46" fill="none" stroke="#f5df98" stroke-width="0.5" opacity="0.35"/>
+        <circle cx="74" cy="74" r="7" fill="none" stroke="#b38b22" stroke-width="0.7" opacity="0.35"/>
+        <circle cx="106" cy="82" r="4.5" fill="none" stroke="#b38b22" stroke-width="0.7" opacity="0.32"/>
+        <circle cx="84" cy="108" r="5.5" fill="none" stroke="#b38b22" stroke-width="0.7" opacity="0.32"/>
+        <circle cx="102" cy="106" r="2.5" fill="none" stroke="#b38b22" stroke-width="0.7" opacity="0.3"/>
 
-        <!-- Ornaterad fot / spets längst ned -->
-        <path d="M58 206 H82 L75 216 H65 Z" fill="#1c0f33" stroke="url(#spireGoldStroke)" stroke-width="1.3"/>
-        <polygon points="70,216 74,234 70,242 66,234" fill="url(#spireGoldStroke)"/>
-        <circle cx="70" cy="211" r="2.2" fill="#f5df98"/>
+        <!-- Skarp yttre guldkant -->
+        <circle cx="90" cy="90" r="50" fill="none" stroke="url(#moonRingGrad)" stroke-width="1.8"/>
+      </svg>
+    `;
+  }
+
+  // --- Kompakt guldig SVG-ikon för valfri månfas (ersätter emojis) ---
+  function getMoonPhaseIconSVG(phaseKey, sizeClass = "w-6 h-6") {
+    const found = PHASE_ORDER.find((p) => p.key === phaseKey) || PHASE_ORDER[0];
+    const litPath = buildMoonLitPath(16, 16, 11.5, found.ratio);
+
+    return `
+      <svg viewBox="0 0 32 32" class="${sizeClass} inline-block align-middle shrink-0" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="16" r="14" fill="none" stroke="#d4af37" stroke-width="0.6" opacity="0.4"/>
+        <circle cx="16" cy="16" r="11.5" fill="#120821" stroke="#e6c365" stroke-width="1.2"/>
+        ${litPath ? `<path d="${litPath}" fill="#f5df98"/>` : `<circle cx="16" cy="16" r="7.5" fill="none" stroke="#d4af37" stroke-width="0.6" stroke-dasharray="1.8 2" opacity="0.5"/>`}
+        <circle cx="16" cy="16" r="11.5" fill="none" stroke="#e6c365" stroke-width="1.2"/>
       </svg>
     `;
   }
@@ -221,7 +238,7 @@
     return { lifePath, birthday, personalYear, currentYear };
   }
 
-  // --- KORTDRAGNING (Mindre kort + riktig 3D-flipp + guldglöd) ---
+  // --- KORTDRAGNING ---
   function renderCardCaption(item, idx) {
     const tr = t().draw;
     const tapHint = state.lang === "sv" ? "Tryck för att vända" : "Tap to reveal";
@@ -347,7 +364,7 @@
             <button id="draw-1-btn" class="gold-btn px-3.5 py-2 text-xs sm:text-sm rounded-lg">${tr.auto1}</button>
             <button id="draw-3-btn" class="px-3.5 py-2 text-xs sm:text-sm rounded-lg bg-plum-900 hover:bg-plum-800 border border-gold-500/40 text-gold-300 font-medium transition">${tr.auto3}</button>
             ${hasUnflipped ? `
-              <button id="flip-all-btn" class="px-3 py-2 text-xs sm:text-sm rounded-lg bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/50 text-gold-300 transition">
+              <button id="flip-all-btn" class="px-3 py-2 text-xs sm:text-sm rounded-lg bg-yellow-400/15 hover:bg-yellow-400/25 border border-yellow-400/50 text-yellow-300 transition">
                 ${flipAllLabel}
               </button>
             ` : ""}
@@ -534,19 +551,17 @@
     document.getElementById("close-card-modal-btn").onclick = close;
   }
 
-  // --- VY: MÅNE (SVG Månspira + nedräkning) ---
+  // --- VY: MÅNE (SVG-måne i kortstil + tidslinje med 8 faser, inga emojis) ---
   function renderMoonView() {
     const tr = t().moon;
     const moon = getMoonInfo();
     const phases = window.COSMIC_DATA?.moonPhases || {};
 
     const phaseData = phases[moon.phaseKey] || {
-      icon: "🌙",
       name: { sv: moon.phaseKey, en: moon.phaseKey },
       focus: { sv: "", en: "" }
     };
     const nextPhaseData = phases[moon.nextPhaseKey] || {
-      icon: "🌙",
       name: { sv: moon.nextPhaseKey, en: moon.nextPhaseKey }
     };
 
@@ -554,49 +569,74 @@
     const nextDateStr = moon.nextPhaseDate.toLocaleDateString(locale, {
       weekday: "short", day: "numeric", month: "short"
     });
+    const timelineTitle = state.lang === "sv" ? "Måncykelns 8 faser" : "8 Phases of the Lunar Cycle";
+    const nowLabel = state.lang === "sv" ? "Nu" : "Now";
+
+    const timelineHtml = PHASE_ORDER.map((item) => {
+      const isCurrent = item.key === moon.phaseKey;
+      const pName = phases[item.key]?.name?.[state.lang] || item.key;
+      return `
+        <div class="relative rounded-xl p-2.5 flex flex-col items-center text-center gap-1.5 transition ${
+          isCurrent
+            ? "bg-yellow-400/15 border border-yellow-400/75 shadow-[0_0_16px_rgba(250,204,21,0.22)]"
+            : "bg-plum-950/75 border border-gold-500/20 opacity-80"
+        }">
+          ${isCurrent ? `
+            <span class="absolute -top-2 px-1.5 py-0.5 rounded-full bg-yellow-400 text-plum-950 text-[9px] font-bold uppercase tracking-wider">
+              ${nowLabel}
+            </span>
+          ` : ""}
+          ${getMoonPhaseIconSVG(item.key, "w-8 h-8")}
+          <span class="font-display text-[10px] leading-tight ${isCurrent ? "text-yellow-300 font-semibold" : "text-purple-200/80"}">
+            ${pName}
+          </span>
+        </div>
+      `;
+    }).join("");
 
     return `
       <section class="space-y-5">
         <h2 class="font-display text-xl font-semibold text-gold-300 tracking-wide">${tr.title}</h2>
 
-        <!-- Huvudkort med SVG Månspira -->
+        <!-- Huvudkort med ornaterad SVG-måne -->
         <div class="gold-card rounded-2xl p-5 sm:p-7 space-y-5">
           <div class="flex flex-col sm:flex-row items-center gap-6">
             <div class="flex flex-col items-center shrink-0">
-              ${getMoonSpireSVG(moon.illumination)}
-              <span class="mt-2 text-xs uppercase tracking-widest text-gold-300 font-semibold">
+              ${getMoonOrbSVG(moon.phaseRatio, moon.illumination)}
+              <span class="mt-2 text-xs uppercase tracking-widest text-yellow-300 font-semibold">
                 ${moon.illumination}% • ${moon.isWaxing ? tr.waxing : tr.waning}
               </span>
             </div>
 
             <div class="flex-1 text-center sm:text-left space-y-3 w-full">
-              <div>
-                <span class="text-2xl mr-1.5">${phaseData.icon}</span>
-                <h3 class="inline font-display text-2xl font-semibold text-gold-300 align-middle">
+              <div class="flex items-center justify-center sm:justify-start gap-2.5">
+                ${getMoonPhaseIconSVG(moon.phaseKey, "w-7 h-7")}
+                <h3 class="font-display text-2xl font-semibold text-gold-300">
                   ${phaseData.name[state.lang]}
                 </h3>
               </div>
 
               <div class="flex flex-wrap justify-center sm:justify-start gap-2 text-xs">
                 <span class="px-2.5 py-1 rounded-full bg-plum-950/90 border border-gold-500/30 text-purple-200">
-                  ${tr.illumination}: <strong class="text-gold-300">${moon.illumination}%</strong>
+                  ${tr.illumination}: <strong class="text-yellow-300">${moon.illumination}%</strong>
                 </span>
                 <span class="px-2.5 py-1 rounded-full bg-plum-950/90 border border-gold-500/30 text-purple-200">
-                  ${tr.cycleDay}: <strong class="text-gold-300">${moon.cycleDay} / 29.5</strong>
+                  ${tr.cycleDay}: <strong class="text-yellow-300">${moon.cycleDay} / 29.5</strong>
                 </span>
               </div>
 
               <!-- Nedräkning till nästa månfas -->
-              <div class="p-3.5 rounded-xl bg-plum-950/85 border border-gold-500/35 space-y-1">
+              <div class="p-3.5 rounded-xl bg-plum-950/85 border border-gold-500/35 space-y-1.5">
                 <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-gold-400">
                   <span>${tr.nextPhase}</span>
                   <span>${nextDateStr}</span>
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-0.5">
-                  <span class="font-display text-sm sm:text-base text-purple-50">
-                    ${nextPhaseData.icon} ${nextPhaseData.name[state.lang]}
+                  <span class="flex items-center gap-2 font-display text-sm sm:text-base text-purple-50">
+                    ${getMoonPhaseIconSVG(moon.nextPhaseKey, "w-5 h-5")}
+                    <span>${nextPhaseData.name[state.lang]}</span>
                   </span>
-                  <span class="font-display text-sm sm:text-base font-semibold text-gold-300">
+                  <span class="font-display text-sm sm:text-base font-semibold text-yellow-300">
                     ${formatDuration(moon.nextPhaseDur)}
                   </span>
                 </div>
@@ -606,23 +646,41 @@
 
           <!-- Snabbräknare: Nästa Fullmåne & Nästa Nymåne -->
           <div class="grid grid-cols-2 gap-3 pt-1">
-            <div class="p-3 rounded-xl bg-plum-950/70 border border-gold-500/20 text-center">
-              <span class="block text-[11px] uppercase tracking-wider text-purple-300/80">🌕 ${tr.nextFullMoon}</span>
-              <span class="font-display text-sm sm:text-base font-semibold text-gold-300 mt-0.5 block">
+            <div class="p-3 rounded-xl bg-plum-950/75 border border-gold-500/25 flex flex-col items-center gap-1">
+              <div class="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-purple-200/85">
+                ${getMoonPhaseIconSVG("full_moon", "w-4 h-4")}
+                <span>${tr.nextFullMoon}</span>
+              </div>
+              <span class="font-display text-sm sm:text-base font-semibold text-yellow-300">
                 ${formatDuration(moon.nextFullDur)}
               </span>
             </div>
-            <div class="p-3 rounded-xl bg-plum-950/70 border border-gold-500/20 text-center">
-              <span class="block text-[11px] uppercase tracking-wider text-purple-300/80">🌑 ${tr.nextNewMoon}</span>
-              <span class="font-display text-sm sm:text-base font-semibold text-gold-300 mt-0.5 block">
+            <div class="p-3 rounded-xl bg-plum-950/75 border border-gold-500/25 flex flex-col items-center gap-1">
+              <div class="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-purple-200/85">
+                ${getMoonPhaseIconSVG("new_moon", "w-4 h-4")}
+                <span>${tr.nextNewMoon}</span>
+              </div>
+              <span class="font-display text-sm sm:text-base font-semibold text-yellow-300">
                 ${formatDuration(moon.nextNewDur)}
               </span>
             </div>
           </div>
 
+          <!-- Ritualfokus -->
           <div class="pt-4 border-t border-gold-500/20 text-left">
             <h4 class="font-display text-xs uppercase tracking-widest text-gold-400 mb-1.5">${tr.ritualTip}</h4>
             <p class="text-sm text-purple-100/85 leading-relaxed">${phaseData.focus[state.lang]}</p>
+          </div>
+        </div>
+
+        <!-- Månkalendertidslinje: Alla 8 faser -->
+        <div class="gold-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-sm uppercase tracking-widest text-gold-300">${timelineTitle}</h3>
+            <span class="text-[11px] text-purple-300/70">29.5 ${tr.daysShort}</span>
+          </div>
+          <div class="grid grid-cols-4 sm:grid-cols-8 gap-2 pt-1">
+            ${timelineHtml}
           </div>
         </div>
       </section>
