@@ -57,14 +57,41 @@
     }
 
     .gold-btn {
-      background: linear-gradient(135deg, #d4af37 0%, #b38b22 100%);
+      background: linear-gradient(135deg, #f5df98 0%, #d4af37 55%, #b38b22 100%);
       color: #120921;
       font-weight: 600;
-      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.25);
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.28);
       transition: transform 0.15s ease, filter 0.15s ease;
     }
     .gold-btn:hover { filter: brightness(1.08); }
     .gold-btn:active { transform: scale(0.98); }
+
+    /* Bottenmeny med gula/guldiga accenter */
+    .nav-btn {
+      position: relative;
+      color: rgba(230, 195, 101, 0.52);
+    }
+    .nav-btn:hover {
+      color: #f5df98;
+    }
+    .nav-btn.is-active {
+      color: #facc15;
+      background: linear-gradient(180deg, rgba(250, 204, 21, 0.16) 0%, rgba(212, 175, 55, 0.03) 100%);
+    }
+    .nav-btn.is-active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16%;
+      right: 16%;
+      height: 2.5px;
+      border-radius: 0 0 999px 999px;
+      background: linear-gradient(90deg, #d4af37, #fde047, #d4af37);
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.85);
+    }
+    .nav-btn.is-active svg {
+      filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.55));
+    }
 
     /* 3D Flip-animation för tarotkort */
     .tarot-scene {
@@ -119,19 +146,6 @@
     .tarot-scene.is-animating {
       animation: flipLift 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    /* Aktiv flik i bottenmenyn med gul/guldig accent */
-    .nav-btn.is-active {
-      color: #f5df98;
-      background: linear-gradient(180deg, rgba(212, 175, 55, 0.16) 0%, rgba(212, 175, 55, 0.02) 100%);
-    }
-    .nav-btn.is-active .nav-indicator {
-      opacity: 1;
-      transform: scaleX(1);
-    }
-    .nav-btn.is-active svg {
-      filter: drop-shadow(0 0 6px rgba(245, 223, 152, 0.55));
-    }
   </style>
 </head>
 <body class="text-purple-50 min-h-screen flex flex-col font-sans antialiased selection:bg-gold-500/30 selection:text-gold-300">
@@ -140,7 +154,7 @@
   <header class="fixed top-0 inset-x-0 z-30 bg-plum-950 border-b border-gold-500/35 shadow-lg shadow-black/40">
     <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <svg class="w-6 h-6 text-yellow-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
           <path d="M19 3v4M17 5h4" stroke-linecap="round"/>
         </svg>
@@ -150,7 +164,7 @@
         <button id="lang-toggle" class="text-xs px-2.5 py-1.5 rounded-lg bg-plum-900 hover:bg-plum-800 border border-gold-500/35 text-gold-300 font-medium transition">
           SV / EN
         </button>
-        <button id="backup-btn" class="text-xs px-2.5 py-1.5 rounded-lg bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/45 text-gold-300 font-medium transition">
+        <button id="backup-btn" class="text-xs px-2.5 py-1.5 rounded-lg bg-yellow-400/15 hover:bg-yellow-400/25 border border-yellow-400/45 text-yellow-300 font-medium transition">
           Backup
         </button>
       </div>
@@ -163,48 +177,39 @@
   </main>
 
   <!-- Kompakt mobilvänlig bottenmeny med gula/guldiga accenter -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 bg-plum-950 border-t border-gold-500/45 shadow-[0_-6px_24px_rgba(0,0,0,0.6)]">
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-plum-950 border-t border-yellow-400/45 shadow-[0_-6px_24px_rgba(0,0,0,0.65)]">
     <div class="max-w-3xl mx-auto grid grid-cols-5 h-16">
-      <button data-tab="draw" class="nav-btn relative flex flex-col items-center justify-center gap-1 text-[10px] sm:text-[11px] transition">
-        <span class="nav-indicator absolute top-0 inset-x-3 h-[2.5px] rounded-b-full bg-gold-400 shadow-[0_0_10px_#e6c365] opacity-0 scale-x-50 transition-all duration-200"></span>
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <button data-tab="draw" class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] sm:text-[11px] transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
           <rect x="6" y="3" width="12" height="18" rx="2"/>
           <path d="M12 8l1.5 3 3 .5-2.2 2 .6 3-2.9-1.5L9.1 16.5l.6-3-2.2-2 3-.5L12 8z"/>
         </svg>
         <span class="nav-label">Dra kort</span>
       </button>
-
-      <button data-tab="journal" class="nav-btn relative flex flex-col items-center justify-center gap-1 text-[10px] sm:text-[11px] transition">
-        <span class="nav-indicator absolute top-0 inset-x-3 h-[2.5px] rounded-b-full bg-gold-400 shadow-[0_0_10px_#e6c365] opacity-0 scale-x-50 transition-all duration-200"></span>
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <button data-tab="journal" class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] sm:text-[11px] transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
           <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
           <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
           <path d="M9 7h6M9 11h6"/>
         </svg>
         <span class="nav-label">Dagbok</span>
       </button>
-
-      <button data-tab="deck" class="nav-btn relative flex flex-col items-center justify-center gap-1 text-[10px] sm:text-[11px] transition">
-        <span class="nav-indicator absolute top-0 inset-x-3 h-[2.5px] rounded-b-full bg-gold-400 shadow-[0_0_10px_#e6c365] opacity-0 scale-x-50 transition-all duration-200"></span>
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <button data-tab="deck" class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] sm:text-[11px] transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
           <rect x="3" y="4" width="11" height="16" rx="2"/>
           <path d="M14 7h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9"/>
         </svg>
-        <span class="nav-label">Kort</span>
+        <span class="nav-label">Kompendium</span>
       </button>
-
-      <button data-tab="moon" class="nav-btn relative flex flex-col items-center justify-center gap-1 text-[10px] sm:text-[11px] transition">
-        <span class="nav-indicator absolute top-0 inset-x-3 h-[2.5px] rounded-b-full bg-gold-400 shadow-[0_0_10px_#e6c365] opacity-0 scale-x-50 transition-all duration-200"></span>
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <button data-tab="moon" class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] sm:text-[11px] transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
           <circle cx="12" cy="12" r="9"/>
-          <path d="M12 3a7 7 0 0 0 0 18 9 9 0 0 0 0-18z" fill="currentColor" fill-opacity="0.25"/>
+          <path d="M12 3a7 7 0 0 0 0 18 9 9 0 0 0 0-18z" fill="currentColor" fill-opacity="0.28"/>
         </svg>
         <span class="nav-label">Måne</span>
       </button>
-
-      <button data-tab="guides" class="nav-btn relative flex flex-col items-center justify-center gap-1 text-[10px] sm:text-[11px] transition">
-        <span class="nav-indicator absolute top-0 inset-x-3 h-[2.5px] rounded-b-full bg-gold-400 shadow-[0_0_10px_#e6c365] opacity-0 scale-x-50 transition-all duration-200"></span>
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <button data-tab="guides" class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] sm:text-[11px] transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
           <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/>
         </svg>
         <span class="nav-label">Guider</span>
