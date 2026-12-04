@@ -2,47 +2,174 @@
 <html lang="sv" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Tarotdagboken</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
 
-  <!-- Toppbar -->
-  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-20">
-    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
-      <h1 class="text-xl font-semibold tracking-wide text-purple-300">Tarotdagboken</h1>
+  <!-- Typsnitt: Cinzel (rubriker/mystik) & Inter (brödtext) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0b0614',
+            plum: {
+              950: '#120921',
+              900: '#1c0f33',
+              800: '#2a184a',
+              700: '#3d2469',
+            },
+            gold: {
+              300: '#f5df98',
+              400: '#e6c365',
+              500: '#d4af37',
+              600: '#b38b22',
+              700: '#856414',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0b0614;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(109, 40, 217, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.10) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(76, 29, 149, 0.25) 0%, transparent 55%);
+      background-attachment: fixed;
+    }
+
+    .gold-card {
+      background: linear-gradient(160deg, rgba(28, 15, 51, 0.92), rgba(14, 7, 26, 0.96));
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(245, 223, 152, 0.12);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #d4af37 0%, #b38b22 100%);
+      color: #120921;
+      font-weight: 600;
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.25);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .gold-btn:hover { filter: brightness(1.08); }
+    .gold-btn:active { transform: scale(0.98); }
+
+    /* 3D Flip-animation för tarotkort */
+    .tarot-scene {
+      perspective: 1100px;
+    }
+    .tarot-inner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .tarot-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .tarot-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 0.9rem;
+      overflow: hidden;
+    }
+    .tarot-front {
+      transform: rotateY(180deg);
+      background: linear-gradient(165deg, #1d1036 0%, #0d0719 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 18px rgba(212, 175, 55, 0.14);
+    }
+    .tarot-back {
+      background: radial-gradient(circle at center, #28154a 0%, #120821 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+    }
+  </style>
+</head>
+<body class="text-purple-50 min-h-screen flex flex-col font-sans antialiased selection:bg-gold-500/30 selection:text-gold-300">
+
+  <!-- Fast, ogenomskinlig toppmeny -->
+  <header class="fixed top-0 inset-x-0 z-30 bg-plum-950 border-b border-gold-500/30 shadow-lg shadow-black/40">
+    <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          <path d="M19 3v4M17 5h4" stroke-linecap="round"/>
+        </svg>
+        <h1 class="font-display text-lg sm:text-xl font-semibold tracking-wider text-gold-300">Tarotdagboken</h1>
+      </div>
       <div class="flex items-center gap-2">
-        <button id="lang-toggle" class="text-xs px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700">
+        <button id="lang-toggle" class="text-xs px-2.5 py-1.5 rounded-lg bg-plum-900 hover:bg-plum-800 border border-gold-500/30 text-gold-300 font-medium transition">
           SV / EN
         </button>
-        <button id="backup-btn" class="text-xs px-2.5 py-1 rounded bg-purple-900/60 hover:bg-purple-800 border border-purple-700">
+        <button id="backup-btn" class="text-xs px-2.5 py-1.5 rounded-lg bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/40 text-gold-300 font-medium transition">
           Backup
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Huvudinnehåll (renderas dynamiskt av app.js) -->
-  <main id="app-content" class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 pb-24">
-    <!-- Vyerna för Dagbok, Kortdragning, Månkalender och Guider injiceras här -->
+  <!-- Huvudinnehåll (med plats för fast topp- och bottenmeny) -->
+  <main id="app-content" class="flex-1 max-w-3xl w-full mx-auto px-4 pt-20 pb-24">
+    <!-- Renderas dynamiskt av js/app.js -->
   </main>
 
-  <!-- Mobilvänlig bottennavigering -->
-  <nav class="fixed bottom-0 inset-x-0 border-t border-slate-800 bg-slate-900/95 backdrop-blur z-20">
-    <div class="max-w-3xl mx-auto grid grid-cols-4 text-xs text-center">
-      <button data-tab="draw" class="nav-btn py-3 text-purple-300 font-medium">Dra kort</button>
-      <button data-tab="journal" class="nav-btn py-3 text-slate-400 hover:text-slate-200">Dagbok</button>
-      <button data-tab="moon" class="nav-btn py-3 text-slate-400 hover:text-slate-200">Måne</button>
-      <button data-tab="guides" class="nav-btn py-3 text-slate-400 hover:text-slate-200">Guider</button>
+  <!-- Kompakt mobilvänlig bottenmeny -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-plum-950 border-t border-gold-500/30 shadow-[0_-4px_20px_rgba(0,0,0,0.5)]">
+    <div class="max-w-3xl mx-auto grid grid-cols-4 h-16">
+      <button data-tab="draw" class="nav-btn flex flex-col items-center justify-center gap-1 text-[11px] transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <rect x="6" y="3" width="12" height="18" rx="2"/>
+          <path d="M12 8l1.5 3 3 .5-2.2 2 .6 3-2.9-1.5L9.1 16.5l.6-3-2.2-2 3-.5L12 8z"/>
+        </svg>
+        <span class="nav-label">Dra kort</span>
+      </button>
+      <button data-tab="journal" class="nav-btn flex flex-col items-center justify-center gap-1 text-[11px] transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          <path d="M9 7h6M9 11h6"/>
+        </svg>
+        <span class="nav-label">Dagbok</span>
+      </button>
+      <button data-tab="moon" class="nav-btn flex flex-col items-center justify-center gap-1 text-[11px] transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 3a7 7 0 0 0 0 18 9 9 0 0 0 0-18z" fill="currentColor" fill-opacity="0.25"/>
+        </svg>
+        <span class="nav-label">Måne</span>
+      </button>
+      <button data-tab="guides" class="nav-btn flex flex-col items-center justify-center gap-1 text-[11px] transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/>
+        </svg>
+        <span class="nav-label">Guider</span>
+      </button>
     </div>
   </nav>
 
-  <!-- Moduler laddas i beroendeordning -->
+  <!-- Moduler i rätt laddningsordning -->
   <script src="js/translations.js"></script>
   <script src="js/tarot-data.js"></script>
   <script src="js/crystals-spells.js"></script>
   <script src="js/deities-cosmic.js"></script>
+  <script src="js/card-svg.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
