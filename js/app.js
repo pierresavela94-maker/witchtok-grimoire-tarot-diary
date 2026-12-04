@@ -6,14 +6,13 @@
     lang: localStorage.getItem(LANG_KEY) || "sv",
     activeTab: "draw",
     activeGuideSubtab: "crystals",
-    currentDraw: [], // { card, reversed }
+    currentDraw: [], // { card, reversed, flipped }
     entries: JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")
   };
 
   const t = () => window.TRANSLATIONS[state.lang];
   const getDeck = () => window.TAROT_DECK || [];
 
-  // --- Hjälpfunktioner ---
   function saveEntries() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state.entries));
   }
@@ -26,15 +25,17 @@
 
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       const tab = btn.dataset.tab;
-      btn.textContent = tr.nav[tab];
+      const label = btn.querySelector(".nav-label");
+      if (label) label.textContent = tr.nav[tab];
+
       const isActive = tab === state.activeTab;
-      btn.classList.toggle("text-purple-300", isActive);
-      btn.classList.toggle("font-medium", isActive);
-      btn.classList.toggle("text-slate-400", !isActive);
+      btn.classList.toggle("text-gold-400", isActive);
+      btn.classList.toggle("font-semibold", isActive);
+      btn.classList.toggle("text-purple-300/60", !isActive);
+      btn.classList.toggle("hover:text-gold-300", !isActive);
     });
   }
 
-  // Beräknar aktuell månfas baserat på synodisk månad (29.53058867 dagar)
   function getMoonInfo(date = new Date()) {
     const synodicMonth = 29.53058867;
     const knownNewMoon = new Date(Date.UTC(2000, 0, 6, 18, 14, 0));
@@ -66,74 +67,114 @@
     return sum;
   }
 
-  // --- Vyer ---
+  // --- VY: DRA KORT ---
   function renderDrawView() {
     const tr = t().draw;
     const deck = getDeck();
-
     if (!deck.length) {
-      return `<p class="text-slate-400 text-sm">${tr.emptyDeck}</p>`;
+      return `<p class="text-purple-300/70 text-sm">${tr.emptyDeck}</p>`;
     }
 
     const optionsHtml = deck
-      .map((c) => `<option value="${c.id}">${c.name[state.lang]}</option>`)
+      .map((c) => `<option value="${c.id}" class="bg-plum-950">${c.name[state.lang]}</option>`)
       .join("");
+
+    const hasUnflipped = state.currentDraw.some((item) => !item.flipped);
+    const flipAllLabel = state.lang === "sv" ? "Vänd alla kort" : "Reveal All Cards";
+    const tapHint = state.lang === "sv" ? "Tryck för att vända" : "Tap to reveal";
 
     const cardsHtml = state.currentDraw
       .map((item, idx) => {
+        const cardName = item.card.name[state.lang];
         const meaning = item.reversed ? item.card.reversed[state.lang] : item.card.upright[state.lang];
+        const frontSvg = window.getCardFrontSVG ? window.getCardFrontSVG(item.card.id, cardName) : "";
+        const backSvg = window.getCardBackSVG ? window.getCardBackSVG() : "";
+
         return `
-          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="font-semibold text-purple-300">
-                ${item.card.name[state.lang]}
-                <span class="text-xs px-2 py-0.5 ml-1 rounded bg-slate-800 text-slate-300">
-                  ${item.reversed ? tr.reversed : tr.upright}
-                </span>
-              </h3>
-              <button data-remove-card="${idx}" class="text-xs text-slate-400 hover:text-red-400">✕</button>
+          <div class="flex flex-col items-center space-y-3">
+            <div class="tarot-scene w-full max-w-[200px] mx-auto">
+              <div data-flip-card="${idx}" class="tarot-inner ${item.flipped ? "is-flipped" : ""}">
+                <div class="tarot-face tarot-back flex items-center justify-center p-1">
+                  ${backSvg}
+                </div>
+                <div class="tarot-face tarot-front flex items-center justify-center p-1">
+                  <div class="w-full h-full ${item.reversed ? "rotate-180" : ""}">
+                    ${frontSvg}
+                  </div>
+                </div>
+              </div>
             </div>
-            <p class="text-sm text-slate-300">${meaning}</p>
+
+            <div class="w-full gold-card rounded-xl p-3.5 space-y-1.5 text-center">
+              ${item.flipped ? `
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-display text-sm font-semibold text-gold-300 truncate">${cardName}</span>
+                  <button data-remove-card="${idx}" class="text-xs text-purple-300/50 hover:text-red-400 px-1">✕</button>
+                </div>
+                <div class="flex justify-start">
+                  <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-500/15 border border-gold-500/35 text-gold-300">
+                    ${item.reversed ? tr.reversed : tr.upright}
+                  </span>
+                </div>
+                <p class="text-xs text-purple-100/85 text-left leading-relaxed pt-1">${meaning}</p>
+              ` : `
+                <div class="flex items-center justify-between">
+                  <span class="text-xs text-gold-300/80 italic">${tapHint}</span>
+                  <button data-remove-card="${idx}" class="text-xs text-purple-300/50 hover:text-red-400 px-1">✕</button>
+                </div>
+              `}
+            </div>
           </div>
         `;
       })
       .join("");
 
+    const gridCols = state.currentDraw.length === 1
+      ? "grid-cols-1 max-w-xs mx-auto"
+      : state.currentDraw.length === 2
+        ? "grid-cols-1 sm:grid-cols-2"
+        : "grid-cols-1 sm:grid-cols-3";
+
     return `
       <section class="space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="text-lg font-semibold text-purple-200">${tr.title}</h2>
-          <div class="flex gap-2">
-            <button id="draw-1-btn" class="px-3 py-2 text-sm rounded-lg bg-purple-700 hover:bg-purple-600 font-medium">${tr.auto1}</button>
-            <button id="draw-3-btn" class="px-3 py-2 text-sm rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">${tr.auto3}</button>
+          <h2 class="font-display text-xl font-semibold text-gold-300 tracking-wide">${tr.title}</h2>
+          <div class="flex flex-wrap gap-2">
+            <button id="draw-1-btn" class="gold-btn px-3.5 py-2 text-xs sm:text-sm rounded-lg">${tr.auto1}</button>
+            <button id="draw-3-btn" class="px-3.5 py-2 text-xs sm:text-sm rounded-lg bg-plum-900 hover:bg-plum-800 border border-gold-500/40 text-gold-300 font-medium transition">${tr.auto3}</button>
+            ${hasUnflipped ? `
+              <button id="flip-all-btn" class="px-3 py-2 text-xs sm:text-sm rounded-lg bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/50 text-gold-300 transition">
+                ${flipAllLabel}
+              </button>
+            ` : ""}
           </div>
         </div>
 
-        <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-3">
-          <label class="block text-xs text-slate-400">${tr.manualLabel}</label>
-          <div class="flex flex-wrap gap-2">
-            <select id="manual-card-select" class="flex-1 min-w-[180px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+        <div class="gold-card rounded-2xl p-4 space-y-3">
+          <label class="block text-xs uppercase tracking-wider text-gold-300/80">${tr.manualLabel}</label>
+          <div class="flex flex-wrap gap-2.5 items-center">
+            <select id="manual-card-select" class="flex-1 min-w-[180px] bg-plum-950 border border-gold-500/35 rounded-lg px-3 py-2 text-sm text-purple-50 focus:outline-none focus:border-gold-400">
               ${optionsHtml}
             </select>
-            <label class="flex items-center gap-1.5 text-xs text-slate-300 px-2">
-              <input type="checkbox" id="manual-reversed" class="accent-purple-500" />
+            <label class="flex items-center gap-1.5 text-xs text-purple-200 px-1 cursor-pointer">
+              <input type="checkbox" id="manual-reversed" class="accent-gold-500" />
               ${tr.reversed}
             </label>
-            <button id="manual-add-btn" class="px-3 py-2 text-sm rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">
+            <button id="manual-add-btn" class="px-3.5 py-2 text-sm rounded-lg bg-plum-800 hover:bg-plum-700 border border-gold-500/40 text-gold-300 font-medium transition">
               ${tr.manualAdd}
             </button>
           </div>
         </div>
 
-        <div class="space-y-3">${cardsHtml}</div>
+        ${state.currentDraw.length ? `<div class="grid ${gridCols} gap-5">${cardsHtml}</div>` : ""}
 
         ${state.currentDraw.length ? `
-          <form id="save-reading-form" class="p-4 rounded-xl bg-slate-900 border border-purple-900/50 space-y-3">
+          <form id="save-reading-form" class="gold-card rounded-2xl p-5 space-y-3.5">
             <input id="reading-question" type="text" placeholder="${tr.questionPlaceholder}"
-              class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+              class="w-full bg-plum-950/90 border border-gold-500/30 rounded-lg px-3.5 py-2.5 text-sm text-purple-50 placeholder:text-purple-300/40 focus:outline-none focus:border-gold-400" />
             <textarea id="reading-notes" rows="4" placeholder="${tr.notesPlaceholder}"
-              class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm"></textarea>
-            <button type="submit" class="w-full py-2.5 rounded-lg bg-purple-700 hover:bg-purple-600 font-medium text-sm">
+              class="w-full bg-plum-950/90 border border-gold-500/30 rounded-lg px-3.5 py-2.5 text-sm text-purple-50 placeholder:text-purple-300/40 focus:outline-none focus:border-gold-400"></textarea>
+            <button type="submit" class="gold-btn w-full py-2.5 rounded-lg text-sm tracking-wide">
               ${tr.saveBtn}
             </button>
           </form>
@@ -142,13 +183,14 @@
     `;
   }
 
+  // --- VY: DAGBOK ---
   function renderJournalView() {
     const tr = t().journal;
     if (!state.entries.length) {
       return `
         <section class="space-y-4">
-          <h2 class="text-lg font-semibold text-purple-200">${tr.title}</h2>
-          <p class="text-sm text-slate-400">${tr.empty}</p>
+          <h2 class="font-display text-xl font-semibold text-gold-300 tracking-wide">${tr.title}</h2>
+          <div class="gold-card rounded-2xl p-8 text-center text-sm text-purple-200/70">${tr.empty}</div>
         </section>
       `;
     }
@@ -159,20 +201,23 @@
           year: "numeric", month: "short", day: "numeric"
         });
         const cardBadges = entry.cards
-          .map((c) => `<span class="text-xs px-2 py-0.5 rounded bg-purple-950 border border-purple-800 text-purple-200">${c.name}${c.reversed ? " ↓" : ""}</span>`)
-          .join(" ");
+          .map((c) => `
+            <span class="text-xs px-2.5 py-1 rounded-full bg-plum-800/80 border border-gold-500/35 text-gold-300 font-medium">
+              ${c.name}${c.reversed ? " ↓" : ""}
+            </span>
+          `).join(" ");
 
         return `
-          <article class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+          <article class="gold-card rounded-2xl p-4 sm:p-5 space-y-2.5">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <span class="text-xs text-slate-400">${dateLabel}</span>
-                ${entry.question ? `<h3 class="font-medium text-slate-100">${entry.question}</h3>` : ""}
+                <span class="text-[11px] uppercase tracking-wider text-gold-400/80">${dateLabel}</span>
+                ${entry.question ? `<h3 class="font-display text-base text-purple-50 mt-0.5">${entry.question}</h3>` : ""}
               </div>
-              <button data-delete-entry="${entry.id}" class="text-xs text-slate-500 hover:text-red-400">${tr.delete}</button>
+              <button data-delete-entry="${entry.id}" class="text-xs text-purple-300/50 hover:text-red-400 transition">${tr.delete}</button>
             </div>
             <div class="flex flex-wrap gap-1.5">${cardBadges}</div>
-            ${entry.notes ? `<p class="text-sm text-slate-300 whitespace-pre-line pt-1">${entry.notes}</p>` : ""}
+            ${entry.notes ? `<p class="text-sm text-purple-100/85 whitespace-pre-line pt-1 leading-relaxed">${entry.notes}</p>` : ""}
           </article>
         `;
       })
@@ -180,12 +225,13 @@
 
     return `
       <section class="space-y-4">
-        <h2 class="text-lg font-semibold text-purple-200">${tr.title}</h2>
-        <div class="space-y-3">${listHtml}</div>
+        <h2 class="font-display text-xl font-semibold text-gold-300 tracking-wide">${tr.title}</h2>
+        <div class="space-y-3.5">${listHtml}</div>
       </section>
     `;
   }
 
+  // --- VY: MÅNE ---
   function renderMoonView() {
     const tr = t().moon;
     const moon = getMoonInfo();
@@ -193,28 +239,29 @@
     const phaseData = phases[moon.phaseKey] || {
       icon: "🌙",
       name: { sv: moon.phaseKey, en: moon.phaseKey },
-      focus: { sv: "Lägg till js/deities-cosmic.js för fullständig månguide.", en: "Add js/deities-cosmic.js for full moon guide." }
+      focus: { sv: "", en: "" }
     };
 
     return `
-      <section class="space-y-6">
-        <h2 class="text-lg font-semibold text-purple-200">${tr.title}</h2>
-        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center space-y-3">
-          <div class="text-6xl">${phaseData.icon}</div>
-          <h3 class="text-xl font-semibold text-purple-200">${phaseData.name[state.lang]}</h3>
-          <div class="flex justify-center gap-4 text-xs text-slate-400">
-            <span>${tr.illumination}: <strong class="text-slate-200">${moon.illumination}%</strong></span>
-            <span>${tr.cycleDay}: <strong class="text-slate-200">${moon.cycleDay} / 29.5</strong></span>
+      <section class="space-y-5">
+        <h2 class="font-display text-xl font-semibold text-gold-300 tracking-wide">${tr.title}</h2>
+        <div class="gold-card rounded-2xl p-6 sm:p-8 text-center space-y-4">
+          <div class="text-6xl drop-shadow-[0_0_20px_rgba(245,223,152,0.35)]">${phaseData.icon}</div>
+          <h3 class="font-display text-2xl font-semibold text-gold-300">${phaseData.name[state.lang]}</h3>
+          <div class="flex justify-center gap-6 text-xs text-purple-200/80">
+            <span>${tr.illumination}: <strong class="text-gold-300">${moon.illumination}%</strong></span>
+            <span>${tr.cycleDay}: <strong class="text-gold-300">${moon.cycleDay} / 29.5</strong></span>
           </div>
-          <div class="pt-3 border-t border-slate-800 text-left">
-            <h4 class="text-xs uppercase tracking-wider text-purple-400 mb-1">${tr.ritualTip}</h4>
-            <p class="text-sm text-slate-300">${phaseData.focus[state.lang]}</p>
+          <div class="pt-4 border-t border-gold-500/20 text-left">
+            <h4 class="font-display text-xs uppercase tracking-widest text-gold-400 mb-1.5">${tr.ritualTip}</h4>
+            <p class="text-sm text-purple-100/85 leading-relaxed">${phaseData.focus[state.lang]}</p>
           </div>
         </div>
       </section>
     `;
   }
 
+  // --- VY: GUIDER ---
   function renderGuidesView() {
     const tr = t().guides;
     const sub = state.activeGuideSubtab;
@@ -223,73 +270,73 @@
 
     let bodyHtml = "";
     if (sub === "crystals") {
-      bodyHtml = crystals.length
-        ? crystals.map((c) => `
-            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-              <h3 class="font-semibold text-purple-300">${c.name[state.lang]}</h3>
-              <p class="text-xs text-slate-400">${c.keywords[state.lang]}</p>
-              <p class="text-sm text-slate-300 pt-1">${c.description[state.lang]}</p>
-            </div>
-          `).join("")
-        : `<p class="text-sm text-slate-400">Lägg till js/crystals-spells.js för kristallguiden.</p>`;
+      bodyHtml = crystals.map((c) => `
+        <div class="gold-card rounded-2xl p-4 space-y-1.5">
+          <h3 class="font-display text-base font-semibold text-gold-300">${c.name[state.lang]}</h3>
+          <p class="text-[11px] uppercase tracking-wider text-purple-300/80">${c.keywords[state.lang]}</p>
+          <p class="text-sm text-purple-100/85 pt-1 leading-relaxed">${c.description[state.lang]}</p>
+        </div>
+      `).join("");
     } else if (sub === "rituals") {
-      bodyHtml = rituals.length
-        ? rituals.map((r) => `
-            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
-              <div class="flex justify-between items-center">
-                <h3 class="font-semibold text-purple-300">${r.title[state.lang]}</h3>
-                <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300">${r.moonPhase[state.lang]}</span>
-              </div>
-              <p class="text-sm text-slate-300">${r.steps[state.lang]}</p>
-            </div>
-          `).join("")
-        : `<p class="text-sm text-slate-400">Lägg till js/crystals-spells.js för ritualguiden.</p>`;
+      bodyHtml = rituals.map((r) => `
+        <div class="gold-card rounded-2xl p-4 space-y-2">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <h3 class="font-display text-base font-semibold text-gold-300">${r.title[state.lang]}</h3>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-gold-500/15 border border-gold-500/35 text-gold-300">${r.moonPhase[state.lang]}</span>
+          </div>
+          <p class="text-sm text-purple-100/85 leading-relaxed">${r.steps[state.lang]}</p>
+        </div>
+      `).join("");
     } else {
       bodyHtml = `
-        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
-          <label class="block text-sm text-slate-300">${tr.birthDateLabel}</label>
-          <div class="flex gap-2">
-            <input id="birth-date-input" type="date" class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
-            <button id="calc-lifepath-btn" class="px-4 py-2 rounded-lg bg-purple-700 hover:bg-purple-600 text-sm font-medium">${tr.calcBtn}</button>
+        <div class="gold-card rounded-2xl p-5 space-y-3.5">
+          <label class="block text-sm text-purple-100">${tr.birthDateLabel}</label>
+          <div class="flex flex-wrap gap-2.5">
+            <input id="birth-date-input" type="date" class="flex-1 min-w-[160px] bg-plum-950 border border-gold-500/35 rounded-lg px-3 py-2 text-sm text-purple-50 focus:outline-none focus:border-gold-400" />
+            <button id="calc-lifepath-btn" class="gold-btn px-4 py-2 rounded-lg text-sm">${tr.calcBtn}</button>
           </div>
-          <div id="lifepath-output" class="text-sm text-slate-300 pt-2"></div>
+          <div id="lifepath-output" class="text-sm text-purple-100/90 pt-2"></div>
         </div>
       `;
     }
 
     return `
-      <section class="space-y-4">
-        <h2 class="text-lg font-semibold text-purple-200">${tr.title}</h2>
-        <div class="flex gap-2 border-b border-slate-800 pb-2">
+      <section class="space-y-5">
+        <h2 class="font-display text-xl font-semibold text-gold-300 tracking-wide">${tr.title}</h2>
+        <div class="flex gap-2 border-b border-gold-500/20 pb-3">
           ${["crystals", "rituals", "numerology"].map((key) => `
-            <button data-subtab="${key}" class="px-3 py-1.5 rounded-lg text-xs font-medium ${sub === key ? "bg-purple-800 text-white" : "bg-slate-900 text-slate-400 hover:text-slate-200"}">
+            <button data-subtab="${key}" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition ${
+              sub === key
+                ? "gold-btn"
+                : "bg-plum-900/80 text-purple-200/75 border border-gold-500/25 hover:text-gold-300"
+            }">
               ${tr[key]}
             </button>
           `).join("")}
         </div>
-        <div class="space-y-3">${bodyHtml}</div>
+        <div class="space-y-3.5">${bodyHtml}</div>
       </section>
     `;
   }
 
-  // --- Backup-modal ---
+  // --- BACKUP MODAL ---
   function openBackupModal() {
     const tr = t().backupModal;
     const modal = document.createElement("div");
     modal.id = "backup-modal";
-    modal.className = "fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50";
+    modal.className = "fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50";
     modal.innerHTML = `
-      <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-5 space-y-4">
-        <h3 class="text-lg font-semibold text-purple-200">${tr.title}</h3>
-        <p class="text-sm text-slate-400">${tr.desc}</p>
-        <div class="space-y-2">
-          <button id="export-json-btn" class="w-full py-2 rounded-lg bg-purple-700 hover:bg-purple-600 text-sm font-medium">${tr.exportBtn}</button>
-          <label class="block w-full py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-center text-sm cursor-pointer border border-slate-700">
+      <div class="gold-card rounded-2xl max-w-sm w-full p-5 space-y-4">
+        <h3 class="font-display text-lg font-semibold text-gold-300">${tr.title}</h3>
+        <p class="text-sm text-purple-200/80">${tr.desc}</p>
+        <div class="space-y-2.5">
+          <button id="export-json-btn" class="gold-btn w-full py-2.5 rounded-lg text-sm">${tr.exportBtn}</button>
+          <label class="block w-full py-2.5 rounded-lg bg-plum-900 hover:bg-plum-800 text-center text-sm text-gold-300 cursor-pointer border border-gold-500/35 transition">
             ${tr.importBtn}
             <input id="import-json-input" type="file" accept=".json" class="hidden" />
           </label>
         </div>
-        <button id="close-backup-modal" class="w-full py-1.5 text-xs text-slate-400 hover:text-slate-200">${tr.close}</button>
+        <button id="close-backup-modal" class="w-full py-1.5 text-xs text-purple-300/60 hover:text-gold-300">${tr.close}</button>
       </div>
     `;
     document.body.appendChild(modal);
@@ -325,14 +372,14 @@
     };
   }
 
-  // --- Rendera & koppla händelser ---
+  // --- KORTDRAGNING & RENDERING ---
   function drawRandom(count) {
     const deck = [...getDeck()];
     state.currentDraw = [];
     for (let i = 0; i < count && deck.length; i++) {
       const idx = Math.floor(Math.random() * deck.length);
       const [card] = deck.splice(idx, 1);
-      state.currentDraw.push({ card, reversed: Math.random() < 0.3 });
+      state.currentDraw.push({ card, reversed: Math.random() < 0.3, flipped: false });
     }
     render();
   }
@@ -352,8 +399,24 @@
   function bindDynamicEvents() {
     const draw1 = document.getElementById("draw-1-btn");
     const draw3 = document.getElementById("draw-3-btn");
+    const flipAll = document.getElementById("flip-all-btn");
+
     if (draw1) draw1.onclick = () => drawRandom(1);
     if (draw3) draw3.onclick = () => drawRandom(3);
+    if (flipAll) {
+      flipAll.onclick = () => {
+        state.currentDraw.forEach((c) => (c.flipped = true));
+        render();
+      };
+    }
+
+    document.querySelectorAll("[data-flip-card]").forEach((el) => {
+      el.onclick = () => {
+        const idx = Number(el.dataset.flipCard);
+        state.currentDraw[idx].flipped = !state.currentDraw[idx].flipped;
+        render();
+      };
+    });
 
     const manualAdd = document.getElementById("manual-add-btn");
     if (manualAdd) {
@@ -362,14 +425,15 @@
         const reversed = document.getElementById("manual-reversed").checked;
         const card = getDeck().find((c) => c.id === id);
         if (card) {
-          state.currentDraw.push({ card, reversed });
+          state.currentDraw.push({ card, reversed, flipped: true });
           render();
         }
       };
     }
 
     document.querySelectorAll("[data-remove-card]").forEach((btn) => {
-      btn.onclick = () => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
         state.currentDraw.splice(Number(btn.dataset.removeCard), 1);
         render();
       };
@@ -422,12 +486,11 @@
         const out = document.getElementById("lifepath-output");
         if (!num) return;
         const meaning = window.COSMIC_DATA?.numerology?.[num]?.[state.lang] || "";
-        out.innerHTML = `<p class="font-semibold text-purple-300">${t().guides.lifePathResult}: ${num}</p><p class="mt-1">${meaning}</p>`;
+        out.innerHTML = `<p class="font-display text-base text-gold-300">${t().guides.lifePathResult}: ${num}</p><p class="mt-1.5 text-purple-100/85">${meaning}</p>`;
       };
     }
   }
 
-  // --- Init ---
   document.getElementById("lang-toggle").onclick = () => {
     state.lang = state.lang === "sv" ? "en" : "sv";
     localStorage.setItem(LANG_KEY, state.lang);
