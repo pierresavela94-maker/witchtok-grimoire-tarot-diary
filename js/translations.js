@@ -5,6 +5,7 @@ window.TRANSLATIONS = {
     nav: {
       draw: "Dra kort",
       journal: "Dagbok",
+      deck: "Kompendium",
       moon: "Måne",
       guides: "Guider"
     },
@@ -28,6 +29,20 @@ window.TRANSLATIONS = {
       deleteConfirm: "Vill du ta bort det här inlägget?",
       delete: "Ta bort"
     },
+    deck: {
+      title: "Kortkompendium (78 kort)",
+      searchPlaceholder: "Sök kort eller nyckelord...",
+      all: "Alla",
+      maj: "Stora arkanan",
+      wan: "Stavar",
+      cup: "Bägare",
+      swo: "Svärd",
+      pen: "Mynt",
+      empty: "Inga kort matchade din sökning.",
+      uprightLabel: "Rättvänt",
+      reversedLabel: "Upp-och-ned",
+      close: "Stäng"
+    },
     moon: {
       title: "Månkalender",
       illumination: "Belysning",
@@ -39,9 +54,15 @@ window.TRANSLATIONS = {
       crystals: "Kristaller",
       rituals: "Ritualer",
       numerology: "Numerologi",
-      birthDateLabel: "Födelsedatum (för livsvägstal):",
-      calcBtn: "Beräkna livsvägstal",
-      lifePathResult: "Ditt livsvägstal är"
+      birthDateLabel: "Födelsedatum:",
+      calcBtn: "Beräkna profil",
+      lifePathTitle: "Livsvägstal",
+      birthdayTitle: "Födelsedagstal",
+      personalYearTitle: "Personligt år",
+      strengths: "Styrkor",
+      challenges: "Utmaningar",
+      tarotLink: "Kopplat tarotkort",
+      advice: "Råd på vägen"
     },
     backupModal: {
       title: "Säkerhetskopia (JSON)",
@@ -59,6 +80,7 @@ window.TRANSLATIONS = {
     nav: {
       draw: "Draw",
       journal: "Journal",
+      deck: "Compendium",
       moon: "Moon",
       guides: "Guides"
     },
@@ -82,6 +104,20 @@ window.TRANSLATIONS = {
       deleteConfirm: "Delete this journal entry?",
       delete: "Delete"
     },
+    deck: {
+      title: "Card Compendium (78 Cards)",
+      searchPlaceholder: "Search card or keyword...",
+      all: "All",
+      maj: "Major Arcana",
+      wan: "Wands",
+      cup: "Cups",
+      swo: "Swords",
+      pen: "Pentacles",
+      empty: "No cards matched your search.",
+      uprightLabel: "Upright",
+      reversedLabel: "Reversed",
+      close: "Close"
+    },
     moon: {
       title: "Moon Calendar",
       illumination: "Illumination",
@@ -93,9 +129,15 @@ window.TRANSLATIONS = {
       crystals: "Crystals",
       rituals: "Rituals",
       numerology: "Numerology",
-      birthDateLabel: "Birth date (for Life Path number):",
-      calcBtn: "Calculate Life Path",
-      lifePathResult: "Your Life Path number is"
+      birthDateLabel: "Birth date:",
+      calcBtn: "Calculate Profile",
+      lifePathTitle: "Life Path Number",
+      birthdayTitle: "Birthday Number",
+      personalYearTitle: "Personal Year",
+      strengths: "Strengths",
+      challenges: "Challenges",
+      tarotLink: "Associated Tarot Card",
+      advice: "Guidance"
     },
     backupModal: {
       title: "Local Backup (JSON)",
