@@ -100,6 +100,25 @@
       border: 1.5px solid rgba(212, 175, 55, 0.55);
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
     }
+
+    /* Lyft + guldglöd när kortet vänds */
+    @keyframes flipLift {
+      0% {
+        transform: scale(1) translateY(0);
+        filter: drop-shadow(0 0 0 rgba(212, 175, 55, 0));
+      }
+      45% {
+        transform: scale(1.07) translateY(-8px);
+        filter: drop-shadow(0 0 22px rgba(245, 223, 152, 0.75));
+      }
+      100% {
+        transform: scale(1) translateY(0);
+        filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.2));
+      }
+    }
+    .tarot-scene.is-animating {
+      animation: flipLift 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
   </style>
 </head>
 <body class="text-purple-50 min-h-screen flex flex-col font-sans antialiased selection:bg-gold-500/30 selection:text-gold-300">
@@ -130,17 +149,17 @@
     <!-- Renderas dynamiskt av js/app.js -->
   </main>
 
-  <!-- Kompakt mobilvänlig bottenmeny -->
+  <!-- Kompakt mobilvänlig bottenmeny (5 flikar) -->
   <nav class="fixed bottom-0 inset-x-0 z-30 bg-plum-950 border-t border-gold-500/30 shadow-[0_-4px_20px_rgba(0,0,0,0.5)]">
-    <div class="max-w-3xl mx-auto grid grid-cols-4 h-16">
-      <button data-tab="draw" class="nav-btn flex flex-col items-center justify-center gap-1 text-[11px] transition">
+    <div class="max-w-3xl mx-auto grid grid-cols-5 h-16">
+      <button data-tab="draw" class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] sm:text-[11px] transition">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
           <rect x="6" y="3" width="12" height="18" rx="2"/>
           <path d="M12 8l1.5 3 3 .5-2.2 2 .6 3-2.9-1.5L9.1 16.5l.6-3-2.2-2 3-.5L12 8z"/>
         </svg>
         <span class="nav-label">Dra kort</span>
       </button>
-      <button data-tab="journal" class="nav-btn flex flex-col items-center justify-center gap-1 text-[11px] transition">
+      <button data-tab="journal" class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] sm:text-[11px] transition">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
           <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
           <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
@@ -148,14 +167,21 @@
         </svg>
         <span class="nav-label">Dagbok</span>
       </button>
-      <button data-tab="moon" class="nav-btn flex flex-col items-center justify-center gap-1 text-[11px] transition">
+      <button data-tab="deck" class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] sm:text-[11px] transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <rect x="3" y="4" width="11" height="16" rx="2"/>
+          <path d="M14 7h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9"/>
+        </svg>
+        <span class="nav-label">Kort</span>
+      </button>
+      <button data-tab="moon" class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] sm:text-[11px] transition">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
           <circle cx="12" cy="12" r="9"/>
           <path d="M12 3a7 7 0 0 0 0 18 9 9 0 0 0 0-18z" fill="currentColor" fill-opacity="0.25"/>
         </svg>
         <span class="nav-label">Måne</span>
       </button>
-      <button data-tab="guides" class="nav-btn flex flex-col items-center justify-center gap-1 text-[11px] transition">
+      <button data-tab="guides" class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] sm:text-[11px] transition">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
           <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/>
         </svg>
