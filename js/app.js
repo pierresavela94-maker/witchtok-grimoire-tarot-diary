@@ -6,6 +6,8 @@
     lang: localStorage.getItem(LANG_KEY) || "sv",
     activeTab: "draw",
     activeGuideSubtab: "crystals",
+    deckFilter: "all",
+    deckSearch: "",
     currentDraw: [], // { card, reversed, flipped }
     entries: JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")
   };
@@ -26,7 +28,7 @@
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       const tab = btn.dataset.tab;
       const label = btn.querySelector(".nav-label");
-      if (label) label.textContent = tr.nav[tab];
+      if (label && tr.nav[tab]) label.textContent = tr.nav[tab];
 
       const isActive = tab === state.activeTab;
       btn.classList.toggle("text-gold-400", isActive);
@@ -36,6 +38,7 @@
     });
   }
 
+  // --- Månfas ---
   function getMoonInfo(date = new Date()) {
     const synodicMonth = 29.53058867;
     const knownNewMoon = new Date(Date.UTC(2000, 0, 6, 18, 14, 0));
@@ -57,17 +60,106 @@
     return { cycleDay: cycleDay.toFixed(1), illumination, phaseKey };
   }
 
-  function calculateLifePath(dateStr) {
-    const digits = dateStr.replace(/\D/g, "").split("").map(Number);
-    if (!digits.length) return null;
-    let sum = digits.reduce((a, b) => a + b, 0);
-    while (sum > 9 && ![11, 22, 33].includes(sum)) {
-      sum = String(sum).split("").map(Number).reduce((a, b) => a + b, 0);
+  // --- Numerologi-beräkningar ---
+  function reduceNumber(num, keepMaster = true) {
+    let n = Number(num);
+    while (n > 9 && !(keepMaster && [11, 22, 33].includes(n))) {
+      n = String(n).split("").map(Number).reduce((a, b) => a + b, 0);
     }
-    return sum;
+    return n;
   }
 
-  // --- VY: DRA KORT ---
+  function calculateNumerologyProfile(dateStr) {
+    if (!dateStr || !dateStr.includes("-")) return null;
+    const [yearStr, monthStr, dayStr] = dateStr.split("-");
+    const year = Number(yearStr);
+    const month = Number(monthStr);
+    const day = Number(dayStr);
+
+    const lifePath = reduceNumber(
+      reduceNumber(year, true) + reduceNumber(month, true) + reduceNumber(day, true),
+      true
+    );
+    const birthday = reduceNumber(day, true);
+    const currentYear = new Date().getFullYear();
+    const personalYear = reduceNumber(
+      reduceNumber(currentYear, false) + reduceNumber(month, false) + reduceNumber(day, false),
+      true
+    );
+
+    return { lifePath, birthday, personalYear, currentYear };
+  }
+
+  // --- KORTDRAGNING (Mindre kort + riktig 3D-flipp + guldglöd) ---
+  function renderCardCaption(item, idx) {
+    const tr = t().draw;
+    const tapHint = state.lang === "sv" ? "Tryck för att vända" : "Tap to reveal";
+    const cardName = item.card.name[state.lang];
+    const meaning = item.reversed ? item.card.reversed[state.lang] : item.card.upright[state.lang];
+
+    if (!item.flipped) {
+      return `
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] text-gold-300/80 italic">${tapHint}</span>
+          <button data-remove-card="${idx}" class="text-xs text-purple-300/50 hover:text-red-400 px-1">✕</button>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="flex items-center justify-between gap-1.5">
+        <span class="font-display text-xs sm:text-sm font-semibold text-gold-300 truncate">${cardName}</span>
+        <button data-remove-card="${idx}" class="text-xs text-purple-300/50 hover:text-red-400 px-1">✕</button>
+      </div>
+      <div class="flex justify-start">
+        <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-500/15 border border-gold-500/35 text-gold-300">
+          ${item.reversed ? tr.reversed : tr.upright}
+        </span>
+      </div>
+      <p class="text-xs text-purple-100/85 text-left leading-relaxed pt-0.5">${meaning}</p>
+    `;
+  }
+
+  function flipCardDOM(idx, forceOpen = false) {
+    const item = state.currentDraw[idx];
+    if (!item) return;
+    if (forceOpen && item.flipped) return;
+
+    item.flipped = forceOpen ? true : !item.flipped;
+
+    const cardEl = document.querySelector(`[data-flip-card="${idx}"]`);
+    const sceneEl = cardEl?.closest(".tarot-scene");
+
+    if (cardEl) {
+      cardEl.classList.toggle("is-flipped", item.flipped);
+    }
+    if (sceneEl) {
+      sceneEl.classList.remove("is-animating");
+      void sceneEl.offsetWidth; // Triggar om animationen snyggt
+      sceneEl.classList.add("is-animating");
+      setTimeout(() => sceneEl.classList.remove("is-animating"), 760);
+    }
+
+    const captionEl = document.querySelector(`[data-card-caption="${idx}"]`);
+    if (captionEl) {
+      captionEl.innerHTML = renderCardCaption(item, idx);
+      const removeBtn = captionEl.querySelector("[data-remove-card]");
+      if (removeBtn) {
+        removeBtn.onclick = (e) => {
+          e.stopPropagation();
+          state.currentDraw.splice(idx, 1);
+          render();
+        };
+      }
+    }
+
+    // Dölj "Vänd alla"-knappen när alla kort är vända
+    const flipAllBtn = document.getElementById("flip-all-btn");
+    if (flipAllBtn && state.currentDraw.every((c) => c.flipped)) {
+      flipAllBtn.remove();
+    }
+  }
+
   function renderDrawView() {
     const tr = t().draw;
     const deck = getDeck();
@@ -81,18 +173,16 @@
 
     const hasUnflipped = state.currentDraw.some((item) => !item.flipped);
     const flipAllLabel = state.lang === "sv" ? "Vänd alla kort" : "Reveal All Cards";
-    const tapHint = state.lang === "sv" ? "Tryck för att vända" : "Tap to reveal";
 
     const cardsHtml = state.currentDraw
       .map((item, idx) => {
         const cardName = item.card.name[state.lang];
-        const meaning = item.reversed ? item.card.reversed[state.lang] : item.card.upright[state.lang];
         const frontSvg = window.getCardFrontSVG ? window.getCardFrontSVG(item.card.id, cardName) : "";
         const backSvg = window.getCardBackSVG ? window.getCardBackSVG() : "";
 
         return `
-          <div class="flex flex-col items-center space-y-3">
-            <div class="tarot-scene w-full max-w-[200px] mx-auto">
+          <div class="flex flex-col items-center space-y-2.5">
+            <div class="tarot-scene w-full max-w-[138px] sm:max-w-[155px] mx-auto">
               <div data-flip-card="${idx}" class="tarot-inner ${item.flipped ? "is-flipped" : ""}">
                 <div class="tarot-face tarot-back flex items-center justify-center p-1">
                   ${backSvg}
@@ -105,24 +195,8 @@
               </div>
             </div>
 
-            <div class="w-full gold-card rounded-xl p-3.5 space-y-1.5 text-center">
-              ${item.flipped ? `
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-display text-sm font-semibold text-gold-300 truncate">${cardName}</span>
-                  <button data-remove-card="${idx}" class="text-xs text-purple-300/50 hover:text-red-400 px-1">✕</button>
-                </div>
-                <div class="flex justify-start">
-                  <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-500/15 border border-gold-500/35 text-gold-300">
-                    ${item.reversed ? tr.reversed : tr.upright}
-                  </span>
-                </div>
-                <p class="text-xs text-purple-100/85 text-left leading-relaxed pt-1">${meaning}</p>
-              ` : `
-                <div class="flex items-center justify-between">
-                  <span class="text-xs text-gold-300/80 italic">${tapHint}</span>
-                  <button data-remove-card="${idx}" class="text-xs text-purple-300/50 hover:text-red-400 px-1">✕</button>
-                </div>
-              `}
+            <div data-card-caption="${idx}" class="w-full gold-card rounded-xl p-3 space-y-1.5 text-center">
+              ${renderCardCaption(item, idx)}
             </div>
           </div>
         `;
@@ -130,10 +204,10 @@
       .join("");
 
     const gridCols = state.currentDraw.length === 1
-      ? "grid-cols-1 max-w-xs mx-auto"
+      ? "grid-cols-1 max-w-[260px] mx-auto"
       : state.currentDraw.length === 2
-        ? "grid-cols-1 sm:grid-cols-2"
-        : "grid-cols-1 sm:grid-cols-3";
+        ? "grid-cols-2 max-w-lg mx-auto"
+        : "grid-cols-2 sm:grid-cols-3";
 
     return `
       <section class="space-y-6">
@@ -166,7 +240,7 @@
           </div>
         </div>
 
-        ${state.currentDraw.length ? `<div class="grid ${gridCols} gap-5">${cardsHtml}</div>` : ""}
+        ${state.currentDraw.length ? `<div class="grid ${gridCols} gap-4">${cardsHtml}</div>` : ""}
 
         ${state.currentDraw.length ? `
           <form id="save-reading-form" class="gold-card rounded-2xl p-5 space-y-3.5">
@@ -231,6 +305,105 @@
     `;
   }
 
+  // --- VY: KOMPENDIUM (Alla 78 kort) ---
+  function renderDeckGridItems() {
+    const tr = t().deck;
+    const query = state.deckSearch.trim().toLowerCase();
+    const filtered = getDeck().filter((card) => {
+      const matchesSuit = state.deckFilter === "all" || card.id.startsWith(state.deckFilter + "-");
+      if (!matchesSuit) return false;
+      if (!query) return true;
+      const hay = `${card.name.sv} ${card.name.en} ${card.upright[state.lang]} ${card.reversed[state.lang]}`.toLowerCase();
+      return hay.includes(query);
+    });
+
+    if (!filtered.length) {
+      return `<p class="col-span-full text-center text-sm text-purple-300/70 py-8">${tr.empty}</p>`;
+    }
+
+    return filtered.map((card) => {
+      const cardName = card.name[state.lang];
+      const svg = window.getCardFrontSVG ? window.getCardFrontSVG(card.id, cardName) : "";
+      return `
+        <button data-inspect-card="${card.id}" class="group gold-card rounded-xl p-2 flex flex-col items-center gap-1.5 hover:border-gold-400/70 hover:-translate-y-0.5 transition text-center">
+          <div class="w-full aspect-[2/3] rounded-lg overflow-hidden bg-plum-950/80 border border-gold-500/25">
+            ${svg}
+          </div>
+          <span class="font-display text-[11px] text-gold-300 group-hover:text-gold-400 leading-tight line-clamp-1">${cardName}</span>
+        </button>
+      `;
+    }).join("");
+  }
+
+  function renderDeckView() {
+    const tr = t().deck;
+    const filters = ["all", "maj", "wan", "cup", "swo", "pen"];
+
+    return `
+      <section class="space-y-4">
+        <h2 class="font-display text-xl font-semibold text-gold-300 tracking-wide">${tr.title}</h2>
+
+        <input id="deck-search-input" type="search" value="${state.deckSearch}" placeholder="${tr.searchPlaceholder}"
+          class="w-full bg-plum-950/90 border border-gold-500/35 rounded-xl px-4 py-2.5 text-sm text-purple-50 placeholder:text-purple-300/45 focus:outline-none focus:border-gold-400" />
+
+        <div class="flex flex-wrap gap-1.5">
+          ${filters.map((key) => `
+            <button data-deck-filter="${key}" class="px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+              state.deckFilter === key
+                ? "gold-btn"
+                : "bg-plum-900/80 text-purple-200/75 border border-gold-500/25 hover:text-gold-300"
+            }">
+              ${tr[key]}
+            </button>
+          `).join("")}
+        </div>
+
+        <div id="deck-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3">
+          ${renderDeckGridItems()}
+        </div>
+      </section>
+    `;
+  }
+
+  function openCardDetailModal(cardId) {
+    const card = getDeck().find((c) => c.id === cardId);
+    if (!card) return;
+    const tr = t().deck;
+    const cardName = card.name[state.lang];
+    const svg = window.getCardFrontSVG ? window.getCardFrontSVG(card.id, cardName) : "";
+
+    const modal = document.createElement("div");
+    modal.className = "fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50";
+    modal.innerHTML = `
+      <div class="gold-card rounded-2xl max-w-md w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-display text-lg font-semibold text-gold-300">${cardName}</h3>
+          <button id="close-card-modal" class="text-purple-300/60 hover:text-gold-300 text-sm px-1">✕</button>
+        </div>
+        <div class="w-40 mx-auto aspect-[2/3] rounded-xl overflow-hidden bg-plum-950 border border-gold-500/50 shadow-lg">
+          ${svg}
+        </div>
+        <div class="space-y-3 text-sm">
+          <div class="p-3 rounded-xl bg-plum-950/70 border border-gold-500/20">
+            <h4 class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold mb-1">${tr.uprightLabel}</h4>
+            <p class="text-purple-100/90 leading-relaxed">${card.upright[state.lang]}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-plum-950/70 border border-gold-500/20">
+            <h4 class="text-[11px] uppercase tracking-wider text-purple-300 font-semibold mb-1">${tr.reversedLabel}</h4>
+            <p class="text-purple-100/85 leading-relaxed">${card.reversed[state.lang]}</p>
+          </div>
+        </div>
+        <button id="close-card-modal-btn" class="gold-btn w-full py-2 rounded-lg text-sm">${tr.close}</button>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const close = () => modal.remove();
+    modal.onclick = (e) => { if (e.target === modal) close(); };
+    document.getElementById("close-card-modal").onclick = close;
+    document.getElementById("close-card-modal-btn").onclick = close;
+  }
+
   // --- VY: MÅNE ---
   function renderMoonView() {
     const tr = t().moon;
@@ -261,7 +434,81 @@
     `;
   }
 
-  // --- VY: GUIDER ---
+  // --- VY: GUIDER & UTFÖRLIG NUMEROLOGI ---
+  function renderNumerologyResult(profile) {
+    const tr = t().guides;
+    const numData = window.COSMIC_DATA?.numerology || {};
+    const lp = numData[profile.lifePath];
+    const bd = numData[profile.birthday];
+    const py = numData[profile.personalYear];
+
+    if (!lp) return "";
+
+    return `
+      <div class="space-y-4 pt-3">
+        <!-- Huvudkort: Livsvägstal -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-plum-950/80 border border-gold-500/40 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] uppercase tracking-widest text-gold-400">${tr.lifePathTitle}</span>
+              <h3 class="font-display text-lg sm:text-xl font-semibold text-gold-300">
+                ${profile.lifePath} – ${lp.title[state.lang]}
+              </h3>
+            </div>
+            <div class="w-11 h-11 rounded-full bg-gold-500/15 border border-gold-400/50 flex items-center justify-center font-display text-xl font-bold text-gold-300 shrink-0">
+              ${profile.lifePath}
+            </div>
+          </div>
+
+          <p class="text-xs uppercase tracking-wider text-purple-300/85">${lp.keywords[state.lang]}</p>
+          <p class="text-sm text-purple-100/90 leading-relaxed">${lp.overview[state.lang]}</p>
+
+          <div class="grid sm:grid-cols-2 gap-2.5 pt-1 text-xs">
+            <div class="p-3 rounded-xl bg-plum-900/70 border border-gold-500/20">
+              <span class="block text-gold-400 font-semibold uppercase tracking-wider mb-1">${tr.strengths}</span>
+              <p class="text-purple-100/85 leading-relaxed">${lp.strengths[state.lang]}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-plum-900/70 border border-gold-500/20">
+              <span class="block text-purple-300 font-semibold uppercase tracking-wider mb-1">${tr.challenges}</span>
+              <p class="text-purple-100/85 leading-relaxed">${lp.challenges[state.lang]}</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gold-500/20 text-xs">
+            <span class="text-purple-200/80">
+              <strong class="text-gold-300">${tr.tarotLink}:</strong> ${lp.tarot[state.lang]}
+            </span>
+          </div>
+          <p class="text-xs italic text-gold-300/90 pt-0.5">✦ ${tr.advice}: ${lp.advice[state.lang]}</p>
+        </div>
+
+        <!-- Kompletterande tal: Födelsedagstal & Personligt år -->
+        <div class="grid sm:grid-cols-2 gap-3">
+          ${bd ? `
+            <div class="p-4 rounded-xl bg-plum-950/70 border border-gold-500/25 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] uppercase tracking-wider text-gold-400">${tr.birthdayTitle}</span>
+                <span class="font-display font-bold text-gold-300 text-base">${profile.birthday}</span>
+              </div>
+              <h4 class="font-display text-sm text-purple-50">${bd.title[state.lang]}</h4>
+              <p class="text-xs text-purple-200/80 leading-relaxed">${bd.overview[state.lang]}</p>
+            </div>
+          ` : ""}
+          ${py ? `
+            <div class="p-4 rounded-xl bg-plum-950/70 border border-gold-500/25 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] uppercase tracking-wider text-gold-400">${tr.personalYearTitle} (${profile.currentYear})</span>
+                <span class="font-display font-bold text-gold-300 text-base">${profile.personalYear}</span>
+              </div>
+              <h4 class="font-display text-sm text-purple-50">${py.title[state.lang]}</h4>
+              <p class="text-xs text-purple-200/80 leading-relaxed">${py.advice[state.lang]}</p>
+            </div>
+          ` : ""}
+        </div>
+      </div>
+    `;
+  }
+
   function renderGuidesView() {
     const tr = t().guides;
     const sub = state.activeGuideSubtab;
@@ -295,7 +542,7 @@
             <input id="birth-date-input" type="date" class="flex-1 min-w-[160px] bg-plum-950 border border-gold-500/35 rounded-lg px-3 py-2 text-sm text-purple-50 focus:outline-none focus:border-gold-400" />
             <button id="calc-lifepath-btn" class="gold-btn px-4 py-2 rounded-lg text-sm">${tr.calcBtn}</button>
           </div>
-          <div id="lifepath-output" class="text-sm text-purple-100/90 pt-2"></div>
+          <div id="lifepath-output"></div>
         </div>
       `;
     }
@@ -384,12 +631,19 @@
     render();
   }
 
+  function bindDeckInspectors() {
+    document.querySelectorAll("[data-inspect-card]").forEach((btn) => {
+      btn.onclick = () => openCardDetailModal(btn.dataset.inspectCard);
+    });
+  }
+
   function render() {
     updateStaticUI();
     const container = document.getElementById("app-content");
 
     if (state.activeTab === "draw") container.innerHTML = renderDrawView();
     else if (state.activeTab === "journal") container.innerHTML = renderJournalView();
+    else if (state.activeTab === "deck") container.innerHTML = renderDeckView();
     else if (state.activeTab === "moon") container.innerHTML = renderMoonView();
     else if (state.activeTab === "guides") container.innerHTML = renderGuidesView();
 
@@ -405,17 +659,14 @@
     if (draw3) draw3.onclick = () => drawRandom(3);
     if (flipAll) {
       flipAll.onclick = () => {
-        state.currentDraw.forEach((c) => (c.flipped = true));
-        render();
+        state.currentDraw.forEach((_, idx) => {
+          setTimeout(() => flipCardDOM(idx, true), idx * 140);
+        });
       };
     }
 
     document.querySelectorAll("[data-flip-card]").forEach((el) => {
-      el.onclick = () => {
-        const idx = Number(el.dataset.flipCard);
-        state.currentDraw[idx].flipped = !state.currentDraw[idx].flipped;
-        render();
-      };
+      el.onclick = () => flipCardDOM(Number(el.dataset.flipCard));
     });
 
     const manualAdd = document.getElementById("manual-add-btn");
@@ -471,6 +722,27 @@
       };
     });
 
+    // Kompendium: sök & filter
+    const deckSearch = document.getElementById("deck-search-input");
+    if (deckSearch) {
+      deckSearch.oninput = (e) => {
+        state.deckSearch = e.target.value;
+        const grid = document.getElementById("deck-grid");
+        if (grid) {
+          grid.innerHTML = renderDeckGridItems();
+          bindDeckInspectors();
+        }
+      };
+    }
+    document.querySelectorAll("[data-deck-filter]").forEach((btn) => {
+      btn.onclick = () => {
+        state.deckFilter = btn.dataset.deckFilter;
+        render();
+      };
+    });
+    bindDeckInspectors();
+
+    // Guider & Numerologi
     document.querySelectorAll("[data-subtab]").forEach((btn) => {
       btn.onclick = () => {
         state.activeGuideSubtab = btn.dataset.subtab;
@@ -482,11 +754,10 @@
     if (calcBtn) {
       calcBtn.onclick = () => {
         const val = document.getElementById("birth-date-input").value;
-        const num = calculateLifePath(val);
+        const profile = calculateNumerologyProfile(val);
         const out = document.getElementById("lifepath-output");
-        if (!num) return;
-        const meaning = window.COSMIC_DATA?.numerology?.[num]?.[state.lang] || "";
-        out.innerHTML = `<p class="font-display text-base text-gold-300">${t().guides.lifePathResult}: ${num}</p><p class="mt-1.5 text-purple-100/85">${meaning}</p>`;
+        if (!profile || !out) return;
+        out.innerHTML = renderNumerologyResult(profile);
       };
     }
   }
