@@ -8,12 +8,20 @@
     activeGuideSubtab: "crystals",
     deckFilter: "all",
     deckSearch: "",
-    currentDraw: [], // { card, reversed, flipped }
+    currentDraw: [], // { card, reversed, flipped, intuition, unlocked }
     entries: JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")
   };
 
   const t = () => window.TRANSLATIONS[state.lang];
   const getDeck = () => window.TAROT_DECK || [];
+
+  function escapeHtml(str = "") {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
 
   function saveEntries() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state.entries));
@@ -36,7 +44,112 @@
     });
   }
 
-  // --- Månfas + nedräkning till nästa fas, fullmåne & nymåne ---
+  // --- Fördjupad kortinformation för alla 78 kort ---
+  function getDetailedCardInfo(card, reversed) {
+    const isSv = state.lang === "sv";
+    const [prefix, numStr] = card.id.split("-");
+    const num = parseInt(numStr, 10);
+    const core = reversed ? card.reversed[state.lang] : card.upright[state.lang];
+
+    const suitMeta = {
+      maj: {
+        element: isSv ? "Eter / Stora arkanan" : "Aether / Major Arcana",
+        theme: isSv
+          ? "Stora arkanan pekar på djupare livsläxor, vändpunkter och starka inre arketyper – något som sträcker sig bortom vardagens små beslut."
+          : "The Major Arcana points to deeper life lessons, turning points, and core archetypes—reaching beyond everyday minor choices."
+      },
+      wan: {
+        element: isSv ? "Eld • Stavar" : "Fire • Wands",
+        theme: isSv
+          ? "Stavar handlar om drivkraft, passion, kreativitet, vilja och hur du omsätter inspiration i handling."
+          : "Wands govern drive, passion, creativity, willpower, and how you turn inspiration into action."
+      },
+      cup: {
+        element: isSv ? "Vatten • Bägare" : "Water • Cups",
+        theme: isSv
+          ? "Bägare speglar känslolivet, relationer, intuition, empati och vad som ger ditt hjärta näring."
+          : "Cups reflect emotions, relationships, intuition, empathy, and what nourishes your heart."
+      },
+      swo: {
+        element: isSv ? "Luft • Svärd" : "Air • Swords",
+        theme: isSv
+          ? "Svärd rör tankar, kommunikation, sanning, klarsyn och hur du hanterar mentala utmaningar och beslut."
+          : "Swords concern thoughts, communication, truth, clarity, and how you navigate mental challenges and decisions."
+      },
+      pen: {
+        element: isSv ? "Jord • Mynt" : "Earth • Pentacles",
+        theme: isSv
+          ? "Mynt står för det praktiska: arbete, ekonomi, hälsa, hem, trygghet och långsiktigt byggande."
+          : "Pentacles represent the tangible world: work, finances, health, home, stability, and steady growth."
+      }
+    };
+
+    const rankNotesSv = {
+      1: "Ess bär fröet till en ny början och ren, koncentrerad potential inom detta område.",
+      2: "Två handlar om balans, möten, partnerskap eller ett vägskäl där du behöver välja riktning.",
+      3: "Tre symboliserar första växtkraften, skapande, samarbete och att se något ta form.",
+      4: "Fyra står för stabilitet, struktur, trygghet och behovet av en stadig grund.",
+      5: "Fem markerar friktion, förändring eller en prövning som skakar om för att skapa utveckling.",
+      6: "Sex för med sig harmoni, utbyte, läkning och återvunnen balans efter utmaning.",
+      7: "Sju bjuder in till eftertanke, strategi, mod och att pröva sin inre övertygelse.",
+      8: "Åtta handlar om rörelse, flit, fokus och att bemästra eller förändra ett mönster.",
+      9: "Nio visar mognad nära mållinjen – skörd, styrka eller djup insikt inför sista steget.",
+      10: "Tio representerar fullbordan och kulmen på en cykel innan nästa kapitel börjar.",
+      11: "Page visar nyfikenhet, lärande, ett nytt budskap eller en lekfull, öppen inställning.",
+      12: "Riddare står för fart, engagemang och aktiv rörelse mot ett mål.",
+      13: "Drottning speglar inre mognad, närvaro och att förkroppsliga energin med självklarhet.",
+      14: "Kung representerar ledarskap, överblick, ansvar och att styra energin utåt i världen."
+    };
+
+    const rankNotesEn = {
+      1: "Aces carry the seed of a new beginning and pure, concentrated potential in this area.",
+      2: "Twos focus on balance, partnership, or a crossroads where a choice is needed.",
+      3: "Threes symbolize initial growth, creativity, collaboration, and seeing ideas take shape.",
+      4: "Fours represent stability, structure, security, and laying a solid foundation.",
+      5: "Fives bring friction, change, or a test that shakes things up to spark growth.",
+      6: "Sixes bring harmony, exchange, healing, and restored balance after challenge.",
+      7: "Sevens invite reflection, strategy, courage, and testing your inner conviction.",
+      8: "Eights center on momentum, diligence, focus, and mastering or shifting a pattern.",
+      9: "Nines show maturity near the finish line—harvest, resilience, or deep insight.",
+      10: "Tens represent completion and the culmination of a cycle before a new chapter begins.",
+      11: "Pages signal curiosity, learning, a fresh message, or an open-minded start.",
+      12: "Knights embody speed, commitment, and active movement toward a goal.",
+      13: "Queens reflect inner mastery, presence, and embodying this energy naturally.",
+      14: "Kings represent leadership, perspective, responsibility, and directing energy outward."
+    };
+
+    const meta = suitMeta[prefix] || suitMeta.maj;
+    const rankText = prefix === "maj"
+      ? (isSv
+          ? "När ett kort ur Stora arkanan dyker upp ber det dig stanna upp och se den större röda tråden i din situation."
+          : "When a Major Arcana card appears, it asks you to pause and notice the larger thread running through your situation.")
+      : (isSv ? rankNotesSv[num] : rankNotesEn[num]) || "";
+
+    const orientationNote = reversed
+      ? (isSv
+          ? "Eftersom kortet ligger upp-och-ned pekar energin ofta inåt, känns blockerad eller vill uppmärksamma något du håller tillbaka eller skjuter upp."
+          : "Because this card is reversed, its energy often turns inward, feels blocked, or highlights something being resisted or delayed.")
+      : (isSv
+          ? "I rättvänt läge flödar kortets energi öppet och direkt – se det som en tydlig signal om vad som är aktivt runt dig just nu."
+          : "Upright, this card's energy flows openly and directly—take it as a clear signal of what is active around you right now.");
+
+    const reflection = reversed
+      ? (isSv
+          ? "Var i ditt liv märker du motstånd mot just den här energin, och vilket litet steg skulle lätta på trycket?"
+          : "Where in your life do you feel resistance to this energy, and what small step would ease the tension?")
+      : (isSv
+          ? "Hur kan du medvetet använda den här energin under de närmaste dagarna för att komma närmare det du vill?"
+          : "How can you consciously work with this energy over the next few days to move closer to what you want?");
+
+    return {
+      element: meta.element,
+      core,
+      deeper: `${meta.theme} ${rankText} ${orientationNote}`,
+      reflection
+    };
+  }
+
+  // --- Månfas + nedräkning ---
   const PHASE_ORDER = [
     { key: "new_moon", ratio: 0 },
     { key: "waxing_crescent", ratio: 0.125 },
@@ -116,10 +229,9 @@
     };
   }
 
-  // --- Gemensam SVG-geometri för exakt månfas (norra halvklotet) ---
   function buildMoonLitPath(cx, cy, r, phaseRatio) {
     const p = ((phaseRatio % 1) + 1) % 1;
-    if (p < 0.015 || p > 0.985) return ""; // Nymåne
+    if (p < 0.015 || p > 0.985) return "";
     if (p > 0.485 && p < 0.515) {
       return `M ${cx} ${cy - r} A ${r} ${r} 0 1 1 ${cx} ${cy + r} A ${r} ${r} 0 1 1 ${cx} ${cy - r} Z`;
     }
@@ -135,7 +247,6 @@
     return `M ${cx} ${cy - r} A ${r} ${r} 0 0 ${outerSweep} ${cx} ${cy + r} A ${rx.toFixed(2)} ${r} 0 0 ${innerSweep} ${cx} ${cy - r} Z`;
   }
 
-  // --- Stor ornaterad SVG-måne i samma stil som tarotkorten ---
   function getMoonOrbSVG(phaseRatio, illumination) {
     const litPath = buildMoonLitPath(90, 90, 50, phaseRatio);
     const glowOpacity = (0.18 + (illumination / 100) * 0.48).toFixed(2);
@@ -160,40 +271,27 @@
           </linearGradient>
         </defs>
 
-        <!-- Mjukt guldsken -->
         <circle cx="90" cy="90" r="82" fill="url(#moonHaloGrad)"/>
-
-        <!-- Yttre tarot-inspirerade celesta ringar -->
         <circle cx="90" cy="90" r="76" fill="none" stroke="url(#moonRingGrad)" stroke-width="0.9" opacity="0.55"/>
         <circle cx="90" cy="90" r="68" fill="none" stroke="#d4af37" stroke-width="0.7" stroke-dasharray="2.5 4" opacity="0.5"/>
-
-        <!-- Kompassmarkeringar & stjärnor runt månen -->
         <path d="M90 8v10 M90 162v10 M8 90h10 M162 90h10" stroke="#e6c365" stroke-width="1.2" stroke-linecap="round" opacity="0.75"/>
         <polygon points="32,32 34,37 39,39 34,41 32,46 30,41 25,39 30,37" fill="#f5df98" opacity="0.8"/>
         <polygon points="148,32 150,37 155,39 150,41 148,46 146,41 141,39 146,37" fill="#f5df98" opacity="0.8"/>
         <circle cx="34" cy="146" r="1.8" fill="#fde047" opacity="0.75"/>
         <circle cx="146" cy="146" r="1.8" fill="#fde047" opacity="0.75"/>
 
-        <!-- Månens mörka grundskiva -->
         <circle cx="90" cy="90" r="50" fill="#120821" stroke="url(#moonRingGrad)" stroke-width="1.8"/>
-
-        <!-- Belyst del av månen -->
         ${litPath ? `<path d="${litPath}" fill="url(#moonLitGrad)"/>` : ""}
-
-        <!-- Subtila celesta linjer & kratrar i kortstil -->
         <circle cx="90" cy="90" r="46" fill="none" stroke="#f5df98" stroke-width="0.5" opacity="0.35"/>
         <circle cx="74" cy="74" r="7" fill="none" stroke="#b38b22" stroke-width="0.7" opacity="0.35"/>
         <circle cx="106" cy="82" r="4.5" fill="none" stroke="#b38b22" stroke-width="0.7" opacity="0.32"/>
         <circle cx="84" cy="108" r="5.5" fill="none" stroke="#b38b22" stroke-width="0.7" opacity="0.32"/>
         <circle cx="102" cy="106" r="2.5" fill="none" stroke="#b38b22" stroke-width="0.7" opacity="0.3"/>
-
-        <!-- Skarp yttre guldkant -->
         <circle cx="90" cy="90" r="50" fill="none" stroke="url(#moonRingGrad)" stroke-width="1.8"/>
       </svg>
     `;
   }
 
-  // --- Kompakt guldig SVG-ikon för valfri månfas (ersätter emojis) ---
   function getMoonPhaseIconSVG(phaseKey, sizeClass = "w-6 h-6") {
     const found = PHASE_ORDER.find((p) => p.key === phaseKey) || PHASE_ORDER[0];
     const litPath = buildMoonLitPath(16, 16, 11.5, found.ratio);
@@ -208,7 +306,7 @@
     `;
   }
 
-  // --- Numerologi-beräkningar ---
+  // --- Numerologi ---
   function reduceNumber(num, keepMaster = true) {
     let n = Number(num);
     while (n > 9 && !(keepMaster && [11, 22, 33].includes(n))) {
@@ -238,34 +336,152 @@
     return { lifePath, birthday, personalYear, currentYear };
   }
 
-  // --- KORTDRAGNING ---
-  function renderCardCaption(item, idx) {
+  // --- KORTDRAGNING (3 på rad + Intuition först -> Lås upp förklaring) ---
+  function renderDrawnDetailsHTML() {
     const tr = t().draw;
-    const tapHint = state.lang === "sv" ? "Tryck för att vända" : "Tap to reveal";
-    const cardName = item.card.name[state.lang];
-    const meaning = item.reversed ? item.card.reversed[state.lang] : item.card.upright[state.lang];
+    const isSv = state.lang === "sv";
+    const flippedItems = state.currentDraw
+      .map((item, idx) => ({ item, idx }))
+      .filter(({ item }) => item.flipped);
 
-    if (!item.flipped) {
+    if (!state.currentDraw.length) return "";
+
+    if (!flippedItems.length) {
       return `
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] text-gold-300/80 italic">${tapHint}</span>
-          <button data-remove-card="${idx}" class="text-xs text-purple-300/50 hover:text-red-400 px-1">✕</button>
+        <div class="gold-card rounded-2xl p-4 text-center text-xs text-gold-300/85 italic">
+          ${isSv ? "Tryck på korten ovan för att vända dem och börja med din egen intuition." : "Tap the cards above to reveal them and start with your own intuition."}
         </div>
       `;
     }
 
-    return `
-      <div class="flex items-center justify-between gap-1.5">
-        <span class="font-display text-xs sm:text-sm font-semibold text-gold-300 truncate">${cardName}</span>
-        <button data-remove-card="${idx}" class="text-xs text-purple-300/50 hover:text-red-400 px-1">✕</button>
-      </div>
-      <div class="flex justify-start">
-        <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-500/15 border border-gold-500/35 text-gold-300">
-          ${item.reversed ? tr.reversed : tr.upright}
-        </span>
-      </div>
-      <p class="text-xs text-purple-100/85 text-left leading-relaxed pt-0.5">${meaning}</p>
-    `;
+    return flippedItems.map(({ item, idx }) => {
+      const cardName = item.card.name[state.lang];
+      const info = getDetailedCardInfo(item.card, item.reversed);
+      const safeIntuition = escapeHtml(item.intuition || "");
+
+      return `
+        <div class="gold-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[10px] font-display uppercase tracking-widest text-yellow-300/90">
+                  ${isSv ? `Kort ${idx + 1}` : `Card ${idx + 1}`}
+                </span>
+                <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-500/15 border border-gold-500/35 text-gold-300">
+                  ${item.reversed ? tr.reversed : tr.upright}
+                </span>
+              </div>
+              <h3 class="font-display text-base sm:text-lg font-semibold text-gold-300 mt-0.5">${cardName}</h3>
+              <p class="text-[11px] text-purple-300/80">${info.element}</p>
+            </div>
+            <button data-remove-card="${idx}" class="text-xs text-purple-300/50 hover:text-red-400 px-1.5 py-0.5">✕</button>
+          </div>
+
+          ${!item.unlocked ? `
+            <div class="p-3.5 rounded-xl bg-plum-950/85 border border-yellow-400/35 space-y-2.5">
+              <label class="block text-xs font-medium text-yellow-300">
+                ${isSv ? "Steg 1: Vad är din första intuition?" : "Step 1: What is your first intuition?"}
+              </label>
+              <textarea data-intuition-input="${idx}" rows="2"
+                placeholder="${isSv ? "Titta på symbolen – vilken känsla, tanke eller betydelse får du direkt?" : "Look at the symbol—what feeling, thought, or meaning comes to you first?"}"
+                class="w-full bg-plum-900/70 border border-gold-500/30 rounded-lg px-3 py-2 text-xs sm:text-sm text-purple-50 placeholder:text-purple-300/45 focus:outline-none focus:border-yellow-400">${safeIntuition}</textarea>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button data-unlock-card="${idx}" class="gold-btn px-4 py-2 rounded-lg text-xs">
+                  ${isSv ? "Lås upp förklaring" : "Unlock Meaning"}
+                </button>
+                <button data-skip-unlock="${idx}" class="text-[11px] text-purple-300/60 hover:text-gold-300 underline">
+                  ${isSv ? "Visa direkt" : "Reveal anyway"}
+                </button>
+              </div>
+            </div>
+          ` : `
+            ${item.intuition ? `
+              <div class="p-3 rounded-xl bg-yellow-400/10 border border-yellow-400/30 space-y-1">
+                <span class="block text-[10px] uppercase tracking-wider text-yellow-300 font-semibold">
+                  ${isSv ? "Din intuition" : "Your Intuition"}
+                </span>
+                <p class="text-xs sm:text-sm text-purple-50 italic leading-relaxed">"${safeIntuition}"</p>
+              </div>
+            ` : ""}
+
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div class="p-3 rounded-xl bg-plum-950/80 border border-gold-500/25 space-y-1">
+                <span class="block text-[10px] uppercase tracking-wider text-gold-400 font-semibold">
+                  ${isSv ? "Kärnbetydelse" : "Core Meaning"}
+                </span>
+                <p class="text-purple-50 font-medium leading-relaxed">${info.core}</p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-plum-950/70 border border-gold-500/20 space-y-1">
+                <span class="block text-[10px] uppercase tracking-wider text-gold-400 font-semibold">
+                  ${isSv ? "Fördjupad vägledning" : "Deeper Guidance"}
+                </span>
+                <p class="text-purple-100/85 leading-relaxed">${info.deeper}</p>
+              </div>
+
+              <p class="text-xs italic text-gold-300/90 pt-0.5">
+                ✦ ${isSv ? "Reflektion" : "Reflection"}: ${info.reflection}
+              </p>
+            </div>
+          `}
+        </div>
+      `;
+    }).join("");
+  }
+
+  function refreshDrawnDetailsDOM() {
+    const container = document.getElementById("drawn-details-container");
+    if (!container) return;
+    container.innerHTML = renderDrawnDetailsHTML();
+    bindDrawnDetailEvents();
+  }
+
+  function bindDrawnDetailEvents() {
+    document.querySelectorAll("[data-intuition-input]").forEach((input) => {
+      input.oninput = (e) => {
+        const idx = Number(input.dataset.intuitionInput);
+        if (state.currentDraw[idx]) {
+          state.currentDraw[idx].intuition = e.target.value;
+        }
+      };
+    });
+
+    document.querySelectorAll("[data-unlock-card]").forEach((btn) => {
+      btn.onclick = () => {
+        const idx = Number(btn.dataset.unlockCard);
+        const item = state.currentDraw[idx];
+        if (!item) return;
+        const text = (item.intuition || "").trim();
+        if (text.length < 2) {
+          const input = document.querySelector(`[data-intuition-input="${idx}"]`);
+          if (input) {
+            input.focus();
+            input.classList.add("border-yellow-400");
+          }
+          return;
+        }
+        item.unlocked = true;
+        refreshDrawnDetailsDOM();
+      };
+    });
+
+    document.querySelectorAll("[data-skip-unlock]").forEach((btn) => {
+      btn.onclick = () => {
+        const idx = Number(btn.dataset.skipUnlock);
+        if (state.currentDraw[idx]) {
+          state.currentDraw[idx].unlocked = true;
+          refreshDrawnDetailsDOM();
+        }
+      };
+    });
+
+    document.querySelectorAll("[data-remove-card]").forEach((btn) => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        state.currentDraw.splice(Number(btn.dataset.removeCard), 1);
+        render();
+      };
+    });
   }
 
   function flipCardDOM(idx, forceOpen = false) {
@@ -288,18 +504,14 @@
       setTimeout(() => sceneEl.classList.remove("is-animating"), 760);
     }
 
-    const captionEl = document.querySelector(`[data-card-caption="${idx}"]`);
-    if (captionEl) {
-      captionEl.innerHTML = renderCardCaption(item, idx);
-      const removeBtn = captionEl.querySelector("[data-remove-card]");
-      if (removeBtn) {
-        removeBtn.onclick = (e) => {
-          e.stopPropagation();
-          state.currentDraw.splice(idx, 1);
-          render();
-        };
-      }
+    const labelEl = document.querySelector(`[data-card-mini-label="${idx}"]`);
+    if (labelEl) {
+      labelEl.textContent = item.flipped
+        ? item.card.name[state.lang]
+        : (state.lang === "sv" ? "Tryck" : "Tap");
     }
+
+    refreshDrawnDetailsDOM();
 
     const flipAllBtn = document.getElementById("flip-all-btn");
     if (flipAllBtn && state.currentDraw.every((c) => c.flipped)) {
@@ -328,36 +540,35 @@
         const backSvg = window.getCardBackSVG ? window.getCardBackSVG() : "";
 
         return `
-          <div class="flex flex-col items-center space-y-2.5">
-            <div class="tarot-scene w-full max-w-[138px] sm:max-w-[155px] mx-auto">
+          <div class="flex flex-col items-center gap-1.5">
+            <div class="tarot-scene w-full max-w-[116px] sm:max-w-[148px] mx-auto">
               <div data-flip-card="${idx}" class="tarot-inner ${item.flipped ? "is-flipped" : ""}">
-                <div class="tarot-face tarot-back flex items-center justify-center p-1">
+                <div class="tarot-face tarot-back flex items-center justify-center p-0.5">
                   ${backSvg}
                 </div>
-                <div class="tarot-face tarot-front flex items-center justify-center p-1">
+                <div class="tarot-face tarot-front flex items-center justify-center p-0.5">
                   <div class="w-full h-full ${item.reversed ? "rotate-180" : ""}">
                     ${frontSvg}
                   </div>
                 </div>
               </div>
             </div>
-
-            <div data-card-caption="${idx}" class="w-full gold-card rounded-xl p-3 space-y-1.5 text-center">
-              ${renderCardCaption(item, idx)}
-            </div>
+            <span data-card-mini-label="${idx}" class="font-display text-[10px] sm:text-xs text-gold-300 text-center leading-tight line-clamp-1">
+              ${item.flipped ? cardName : (state.lang === "sv" ? "Tryck" : "Tap")}
+            </span>
           </div>
         `;
       })
       .join("");
 
     const gridCols = state.currentDraw.length === 1
-      ? "grid-cols-1 max-w-[260px] mx-auto"
+      ? "grid-cols-1 max-w-[160px] mx-auto"
       : state.currentDraw.length === 2
-        ? "grid-cols-2 max-w-lg mx-auto"
-        : "grid-cols-2 sm:grid-cols-3";
+        ? "grid-cols-2 max-w-[320px] mx-auto"
+        : "grid-cols-3";
 
     return `
-      <section class="space-y-6">
+      <section class="space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="font-display text-xl font-semibold text-gold-300 tracking-wide">${tr.title}</h2>
           <div class="flex flex-wrap gap-2">
@@ -387,7 +598,11 @@
           </div>
         </div>
 
-        ${state.currentDraw.length ? `<div class="grid ${gridCols} gap-4">${cardsHtml}</div>` : ""}
+        <!-- Alla dragna kort på samma rad (3 kolumner även på mobil) -->
+        ${state.currentDraw.length ? `<div class="grid ${gridCols} gap-2.5 sm:gap-4 pt-1">${cardsHtml}</div>` : ""}
+
+        <!-- Fullbreddsrutor under korten för intuition & fördjupad förklaring -->
+        ${state.currentDraw.length ? `<div id="drawn-details-container" class="space-y-3.5">${renderDrawnDetailsHTML()}</div>` : ""}
 
         ${state.currentDraw.length ? `
           <form id="save-reading-form" class="gold-card rounded-2xl p-5 space-y-3.5">
@@ -424,21 +639,30 @@
         const cardBadges = entry.cards
           .map((c) => `
             <span class="text-xs px-2.5 py-1 rounded-full bg-plum-800/80 border border-gold-500/35 text-gold-300 font-medium">
-              ${c.name}${c.reversed ? " ↓" : ""}
+              ${escapeHtml(c.name)}${c.reversed ? " ↓" : ""}
             </span>
           `).join(" ");
+
+        const intuitionsHtml = entry.cards
+          .filter((c) => c.intuition)
+          .map((c) => `
+            <div class="text-xs text-purple-200/85 bg-plum-950/70 border border-yellow-400/20 rounded-lg px-3 py-2">
+              <strong class="text-yellow-300">${escapeHtml(c.name)}:</strong> <em>"${escapeHtml(c.intuition)}"</em>
+            </div>
+          `).join("");
 
         return `
           <article class="gold-card rounded-2xl p-4 sm:p-5 space-y-2.5">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <span class="text-[11px] uppercase tracking-wider text-gold-400/80">${dateLabel}</span>
-                ${entry.question ? `<h3 class="font-display text-base text-purple-50 mt-0.5">${entry.question}</h3>` : ""}
+                ${entry.question ? `<h3 class="font-display text-base text-purple-50 mt-0.5">${escapeHtml(entry.question)}</h3>` : ""}
               </div>
               <button data-delete-entry="${entry.id}" class="text-xs text-purple-300/50 hover:text-red-400 transition">${tr.delete}</button>
             </div>
             <div class="flex flex-wrap gap-1.5">${cardBadges}</div>
-            ${entry.notes ? `<p class="text-sm text-purple-100/85 whitespace-pre-line pt-1 leading-relaxed">${entry.notes}</p>` : ""}
+            ${intuitionsHtml ? `<div class="space-y-1.5 pt-1">${intuitionsHtml}</div>` : ""}
+            ${entry.notes ? `<p class="text-sm text-purple-100/85 whitespace-pre-line pt-1 leading-relaxed">${escapeHtml(entry.notes)}</p>` : ""}
           </article>
         `;
       })
@@ -452,7 +676,7 @@
     `;
   }
 
-  // --- VY: KOMPENDIUM (Alla 78 kort) ---
+  // --- VY: KOMPENDIUM (Alla 78 kort med fördjupad detaljvy) ---
   function renderDeckGridItems() {
     const tr = t().deck;
     const query = state.deckSearch.trim().toLowerCase();
@@ -490,7 +714,7 @@
       <section class="space-y-4">
         <h2 class="font-display text-xl font-semibold text-gold-300 tracking-wide">${tr.title}</h2>
 
-        <input id="deck-search-input" type="search" value="${state.deckSearch}" placeholder="${tr.searchPlaceholder}"
+        <input id="deck-search-input" type="search" value="${escapeHtml(state.deckSearch)}" placeholder="${tr.searchPlaceholder}"
           class="w-full bg-plum-950/90 border border-gold-500/35 rounded-xl px-4 py-2.5 text-sm text-purple-50 placeholder:text-purple-300/45 focus:outline-none focus:border-gold-400" />
 
         <div class="flex flex-wrap gap-1.5">
@@ -516,29 +740,37 @@
     const card = getDeck().find((c) => c.id === cardId);
     if (!card) return;
     const tr = t().deck;
+    const isSv = state.lang === "sv";
     const cardName = card.name[state.lang];
     const svg = window.getCardFrontSVG ? window.getCardFrontSVG(card.id, cardName) : "";
+    const upInfo = getDetailedCardInfo(card, false);
+    const revInfo = getDetailedCardInfo(card, true);
 
     const modal = document.createElement("div");
     modal.className = "fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50";
     modal.innerHTML = `
       <div class="gold-card rounded-2xl max-w-md w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto">
         <div class="flex items-start justify-between gap-2">
-          <h3 class="font-display text-lg font-semibold text-gold-300">${cardName}</h3>
+          <div>
+            <h3 class="font-display text-lg font-semibold text-gold-300">${cardName}</h3>
+            <p class="text-[11px] text-purple-300/80">${upInfo.element}</p>
+          </div>
           <button id="close-card-modal" class="text-purple-300/60 hover:text-gold-300 text-sm px-1">✕</button>
         </div>
-        <div class="w-40 mx-auto aspect-[2/3] rounded-xl overflow-hidden bg-plum-950 border border-gold-500/50 shadow-lg">
+        <div class="w-36 mx-auto aspect-[2/3] rounded-xl overflow-hidden bg-plum-950 border border-gold-500/50 shadow-lg">
           ${svg}
         </div>
-        <div class="space-y-3 text-sm">
-          <div class="p-3 rounded-xl bg-plum-950/70 border border-gold-500/20">
-            <h4 class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold mb-1">${tr.uprightLabel}</h4>
-            <p class="text-purple-100/90 leading-relaxed">${card.upright[state.lang]}</p>
+        <div class="space-y-3 text-xs sm:text-sm">
+          <div class="p-3 rounded-xl bg-plum-950/80 border border-gold-500/25 space-y-1">
+            <h4 class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold">${tr.uprightLabel}</h4>
+            <p class="text-purple-50 font-medium leading-relaxed">${upInfo.core}</p>
+            <p class="text-purple-100/80 leading-relaxed pt-1">${upInfo.deeper}</p>
           </div>
-          <div class="p-3 rounded-xl bg-plum-950/70 border border-gold-500/20">
-            <h4 class="text-[11px] uppercase tracking-wider text-purple-300 font-semibold mb-1">${tr.reversedLabel}</h4>
-            <p class="text-purple-100/85 leading-relaxed">${card.reversed[state.lang]}</p>
+          <div class="p-3 rounded-xl bg-plum-950/70 border border-gold-500/20 space-y-1">
+            <h4 class="text-[11px] uppercase tracking-wider text-purple-300 font-semibold">${tr.reversedLabel}</h4>
+            <p class="text-purple-100/90 leading-relaxed">${revInfo.core}</p>
           </div>
+          <p class="text-xs italic text-gold-300/90">✦ ${isSv ? "Reflektion" : "Reflection"}: ${upInfo.reflection}</p>
         </div>
         <button id="close-card-modal-btn" class="gold-btn w-full py-2 rounded-lg text-sm">${tr.close}</button>
       </div>
@@ -551,7 +783,7 @@
     document.getElementById("close-card-modal-btn").onclick = close;
   }
 
-  // --- VY: MÅNE (SVG-måne i kortstil + tidslinje med 8 faser, inga emojis) ---
+  // --- VY: MÅNE ---
   function renderMoonView() {
     const tr = t().moon;
     const moon = getMoonInfo();
@@ -598,7 +830,6 @@
       <section class="space-y-5">
         <h2 class="font-display text-xl font-semibold text-gold-300 tracking-wide">${tr.title}</h2>
 
-        <!-- Huvudkort med ornaterad SVG-måne -->
         <div class="gold-card rounded-2xl p-5 sm:p-7 space-y-5">
           <div class="flex flex-col sm:flex-row items-center gap-6">
             <div class="flex flex-col items-center shrink-0">
@@ -625,7 +856,6 @@
                 </span>
               </div>
 
-              <!-- Nedräkning till nästa månfas -->
               <div class="p-3.5 rounded-xl bg-plum-950/85 border border-gold-500/35 space-y-1.5">
                 <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-gold-400">
                   <span>${tr.nextPhase}</span>
@@ -644,7 +874,6 @@
             </div>
           </div>
 
-          <!-- Snabbräknare: Nästa Fullmåne & Nästa Nymåne -->
           <div class="grid grid-cols-2 gap-3 pt-1">
             <div class="p-3 rounded-xl bg-plum-950/75 border border-gold-500/25 flex flex-col items-center gap-1">
               <div class="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-purple-200/85">
@@ -666,14 +895,12 @@
             </div>
           </div>
 
-          <!-- Ritualfokus -->
           <div class="pt-4 border-t border-gold-500/20 text-left">
             <h4 class="font-display text-xs uppercase tracking-widest text-gold-400 mb-1.5">${tr.ritualTip}</h4>
             <p class="text-sm text-purple-100/85 leading-relaxed">${phaseData.focus[state.lang]}</p>
           </div>
         </div>
 
-        <!-- Månkalendertidslinje: Alla 8 faser -->
         <div class="gold-card rounded-2xl p-4 sm:p-5 space-y-3.5">
           <div class="flex items-center justify-between">
             <h3 class="font-display text-sm uppercase tracking-widest text-gold-300">${timelineTitle}</h3>
@@ -877,7 +1104,13 @@
     for (let i = 0; i < count && deck.length; i++) {
       const idx = Math.floor(Math.random() * deck.length);
       const [card] = deck.splice(idx, 1);
-      state.currentDraw.push({ card, reversed: Math.random() < 0.3, flipped: false });
+      state.currentDraw.push({
+        card,
+        reversed: Math.random() < 0.3,
+        flipped: false,
+        intuition: "",
+        unlocked: false
+      });
     }
     render();
   }
@@ -927,19 +1160,19 @@
         const reversed = document.getElementById("manual-reversed").checked;
         const card = getDeck().find((c) => c.id === id);
         if (card) {
-          state.currentDraw.push({ card, reversed, flipped: true });
+          state.currentDraw.push({
+            card,
+            reversed,
+            flipped: true,
+            intuition: "",
+            unlocked: false
+          });
           render();
         }
       };
     }
 
-    document.querySelectorAll("[data-remove-card]").forEach((btn) => {
-      btn.onclick = (e) => {
-        e.stopPropagation();
-        state.currentDraw.splice(Number(btn.dataset.removeCard), 1);
-        render();
-      };
-    });
+    bindDrawnDetailEvents();
 
     const saveForm = document.getElementById("save-reading-form");
     if (saveForm) {
@@ -953,7 +1186,8 @@
           cards: state.currentDraw.map((item) => ({
             id: item.card.id,
             name: item.card.name[state.lang],
-            reversed: item.reversed
+            reversed: item.reversed,
+            intuition: (item.intuition || "").trim()
           }))
         });
         saveEntries();
