@@ -2,12 +2,32 @@
   const STORAGE_KEY = "tarotdagboken_entries_v1";
   const LANG_KEY = "tarotdagboken_lang";
 
+  const SPREAD_PRESETS = {
+    time: {
+      sv: { name: "Dåtid • Nutid • Framtid", labels: ["Dåtid", "Nutid", "Framtid"] },
+      en: { name: "Past • Present • Future", labels: ["Past", "Present", "Future"] }
+    },
+    advice: {
+      sv: { name: "Situation • Utmaning • Råd", labels: ["Situation", "Utmaning", "Råd"] },
+      en: { name: "Situation • Challenge • Advice", labels: ["Situation", "Challenge", "Advice"] }
+    },
+    mind: {
+      sv: { name: "Tanke • Känsla • Handling", labels: ["Tanke", "Känsla", "Handling"] },
+      en: { name: "Mind • Heart • Action", labels: ["Mind", "Heart", "Action"] }
+    },
+    none: {
+      sv: { name: "Fria positioner", labels: [] },
+      en: { name: "Free positions", labels: [] }
+    }
+  };
+
   const state = {
     lang: localStorage.getItem(LANG_KEY) || "sv",
     activeTab: "draw",
     activeGuideSubtab: "crystals",
     deckFilter: "all",
     deckSearch: "",
+    spreadPreset: "time",
     currentDraw: [], // { card, reversed, flipped, intuition, unlocked }
     entries: JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")
   };
@@ -25,6 +45,16 @@
 
   function saveEntries() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state.entries));
+  }
+
+  function getPositionLabel(idx) {
+    const isSv = state.lang === "sv";
+    if (state.currentDraw.length === 3) {
+      const preset = SPREAD_PRESETS[state.spreadPreset];
+      const label = preset?.[state.lang]?.labels?.[idx];
+      if (label) return label;
+    }
+    return isSv ? `Kort ${idx + 1}` : `Card ${idx + 1}`;
   }
 
   function updateStaticUI() {
@@ -336,7 +366,7 @@
     return { lifePath, birthday, personalYear, currentYear };
   }
 
-  // --- KORTDRAGNING (3 på rad + Intuition först -> Lås upp förklaring) ---
+  // --- KORTDRAGNING (3 på rad + Valbara positioner + Intuition först) ---
   function renderDrawnDetailsHTML() {
     const tr = t().draw;
     const isSv = state.lang === "sv";
@@ -358,14 +388,15 @@
       const cardName = item.card.name[state.lang];
       const info = getDetailedCardInfo(item.card, item.reversed);
       const safeIntuition = escapeHtml(item.intuition || "");
+      const posLabel = getPositionLabel(idx);
 
       return `
         <div class="gold-card rounded-2xl p-4 sm:p-5 space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div>
               <div class="flex flex-wrap items-center gap-2">
-                <span class="text-[10px] font-display uppercase tracking-widest text-yellow-300/90">
-                  ${isSv ? `Kort ${idx + 1}` : `Card ${idx + 1}`}
+                <span class="text-[10px] font-display uppercase tracking-widest text-yellow-300 font-semibold">
+                  ${posLabel}
                 </span>
                 <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-500/15 border border-gold-500/35 text-gold-300">
                   ${item.reversed ? tr.reversed : tr.upright}
@@ -521,6 +552,7 @@
 
   function renderDrawView() {
     const tr = t().draw;
+    const isSv = state.lang === "sv";
     const deck = getDeck();
     if (!deck.length) {
       return `<p class="text-purple-300/70 text-sm">${tr.emptyDeck}</p>`;
@@ -531,16 +563,41 @@
       .join("");
 
     const hasUnflipped = state.currentDraw.some((item) => !item.flipped);
-    const flipAllLabel = state.lang === "sv" ? "Vänd alla kort" : "Reveal All Cards";
+    const flipAllLabel = isSv ? "Vänd alla kort" : "Reveal All Cards";
+
+    const spreadSelectorHtml = state.currentDraw.length === 3 ? `
+      <div class="gold-card rounded-xl p-3 space-y-2">
+        <span class="block text-[10px] uppercase tracking-widest text-gold-400">
+          ${isSv ? "Positioner för 3-kortsläggning" : "3-Card Spread Positions"}
+        </span>
+        <div class="flex flex-wrap gap-1.5">
+          ${Object.entries(SPREAD_PRESETS).map(([key, val]) => `
+            <button data-spread-preset="${key}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition ${
+              state.spreadPreset === key
+                ? "gold-btn"
+                : "bg-plum-950/80 text-purple-200/80 border border-gold-500/25 hover:text-gold-300"
+            }">
+              ${val[state.lang].name}
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    ` : "";
 
     const cardsHtml = state.currentDraw
       .map((item, idx) => {
         const cardName = item.card.name[state.lang];
+        const posLabel = getPositionLabel(idx);
         const frontSvg = window.getCardFrontSVG ? window.getCardFrontSVG(item.card.id, cardName) : "";
         const backSvg = window.getCardBackSVG ? window.getCardBackSVG() : "";
 
         return `
           <div class="flex flex-col items-center gap-1.5">
+            ${state.currentDraw.length === 3 ? `
+              <span class="text-[10px] font-display uppercase tracking-wider text-yellow-300/95 text-center">
+                ${posLabel}
+              </span>
+            ` : ""}
             <div class="tarot-scene w-full max-w-[116px] sm:max-w-[148px] mx-auto">
               <div data-flip-card="${idx}" class="tarot-inner ${item.flipped ? "is-flipped" : ""}">
                 <div class="tarot-face tarot-back flex items-center justify-center p-0.5">
@@ -554,7 +611,7 @@
               </div>
             </div>
             <span data-card-mini-label="${idx}" class="font-display text-[10px] sm:text-xs text-gold-300 text-center leading-tight line-clamp-1">
-              ${item.flipped ? cardName : (state.lang === "sv" ? "Tryck" : "Tap")}
+              ${item.flipped ? cardName : (isSv ? "Tryck" : "Tap")}
             </span>
           </div>
         `;
@@ -598,10 +655,10 @@
           </div>
         </div>
 
-        <!-- Alla dragna kort på samma rad (3 kolumner även på mobil) -->
+        ${spreadSelectorHtml}
+
         ${state.currentDraw.length ? `<div class="grid ${gridCols} gap-2.5 sm:gap-4 pt-1">${cardsHtml}</div>` : ""}
 
-        <!-- Fullbreddsrutor under korten för intuition & fördjupad förklaring -->
         ${state.currentDraw.length ? `<div id="drawn-details-container" class="space-y-3.5">${renderDrawnDetailsHTML()}</div>` : ""}
 
         ${state.currentDraw.length ? `
@@ -639,7 +696,7 @@
         const cardBadges = entry.cards
           .map((c) => `
             <span class="text-xs px-2.5 py-1 rounded-full bg-plum-800/80 border border-gold-500/35 text-gold-300 font-medium">
-              ${escapeHtml(c.name)}${c.reversed ? " ↓" : ""}
+              ${c.position ? `<span class="text-yellow-300/90">${escapeHtml(c.position)}:</span> ` : ""}${escapeHtml(c.name)}${c.reversed ? " ↓" : ""}
             </span>
           `).join(" ");
 
@@ -647,7 +704,7 @@
           .filter((c) => c.intuition)
           .map((c) => `
             <div class="text-xs text-purple-200/85 bg-plum-950/70 border border-yellow-400/20 rounded-lg px-3 py-2">
-              <strong class="text-yellow-300">${escapeHtml(c.name)}:</strong> <em>"${escapeHtml(c.intuition)}"</em>
+              <strong class="text-yellow-300">${c.position ? `${escapeHtml(c.position)} – ` : ""}${escapeHtml(c.name)}:</strong> <em>"${escapeHtml(c.intuition)}"</em>
             </div>
           `).join("");
 
@@ -676,7 +733,7 @@
     `;
   }
 
-  // --- VY: KOMPENDIUM (Alla 78 kort med fördjupad detaljvy) ---
+  // --- VY: KOMPENDIUM ---
   function renderDeckGridItems() {
     const tr = t().deck;
     const query = state.deckSearch.trim().toLowerCase();
@@ -1149,6 +1206,13 @@
       };
     }
 
+    document.querySelectorAll("[data-spread-preset]").forEach((btn) => {
+      btn.onclick = () => {
+        state.spreadPreset = btn.dataset.spreadPreset;
+        render();
+      };
+    });
+
     document.querySelectorAll("[data-flip-card]").forEach((el) => {
       el.onclick = () => flipCardDOM(Number(el.dataset.flipCard));
     });
@@ -1183,10 +1247,13 @@
           date: new Date().toISOString(),
           question: document.getElementById("reading-question").value.trim(),
           notes: document.getElementById("reading-notes").value.trim(),
-          cards: state.currentDraw.map((item) => ({
+          cards: state.currentDraw.map((item, idx) => ({
             id: item.card.id,
             name: item.card.name[state.lang],
             reversed: item.reversed,
+            position: state.currentDraw.length === 3 && state.spreadPreset !== "none"
+              ? getPositionLabel(idx)
+              : "",
             intuition: (item.intuition || "").trim()
           }))
         });
