@@ -27,6 +27,7 @@
     activeGuideSubtab: "crystals",
     deckFilter: "all",
     deckSearch: "",
+    journalFilter: "all",
     spreadPreset: "time",
     currentDraw: [], // { card, reversed, flipped, intuition, unlocked }
     entries: JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")
@@ -55,6 +56,31 @@
       if (label) return label;
     }
     return isSv ? `Kort ${idx + 1}` : `Card ${idx + 1}`;
+  }
+
+  function getSuitLabel(cardId = "") {
+    const isSv = state.lang === "sv";
+    const prefix = cardId.split("-")[0];
+    const map = {
+      maj: isSv ? "Stora Arkanan" : "Major Arcana",
+      wan: isSv ? "Lilla Arkanan • Stavar" : "Minor Arcana • Wands",
+      cup: isSv ? "Lilla Arkanan • Bägare" : "Minor Arcana • Cups",
+      swo: isSv ? "Lilla Arkanan • Svärd" : "Minor Arcana • Swords",
+      pen: isSv ? "Lilla Arkanan • Mynt" : "Minor Arcana • Pentacles"
+    };
+    return map[prefix] || (isSv ? "Tarot" : "Tarot");
+  }
+
+  function inferEntrySpreadType(entry) {
+    if (entry.spreadType) return entry.spreadType;
+    if (!entry.cards || entry.cards.length <= 1) return "single";
+    if (entry.cards.length === 3) {
+      const firstPos = (entry.cards[0]?.position || "").toLowerCase();
+      if (firstPos === "dåtid" || firstPos === "past") return "time";
+      if (firstPos === "situation") return "advice";
+      if (firstPos === "tanke" || firstPos === "mind") return "mind";
+    }
+    return "none";
   }
 
   function updateStaticUI() {
@@ -366,7 +392,7 @@
     return { lifePath, birthday, personalYear, currentYear };
   }
 
-  // --- KORTDRAGNING (3 på rad + Valbara positioner + Intuition först) ---
+  // --- KORTDRAGNING ---
   function renderDrawnDetailsHTML() {
     const tr = t().draw;
     const isSv = state.lang === "sv";
@@ -676,59 +702,208 @@
     `;
   }
 
-  // --- VY: DAGBOK ---
+  // --- VY: DAGBOK (Ny design med filter, miniatyrkort & betydelseruta) ---
   function renderJournalView() {
     const tr = t().journal;
-    if (!state.entries.length) {
-      return `
-        <section class="space-y-4">
-          <h2 class="font-display text-xl font-semibold text-gold-300 tracking-wide">${tr.title}</h2>
-          <div class="gold-card rounded-2xl p-8 text-center text-sm text-purple-200/70">${tr.empty}</div>
-        </section>
-      `;
-    }
+    const isSv = state.lang === "sv";
+    const deck = getDeck();
 
-    const listHtml = state.entries
-      .map((entry) => {
-        const dateLabel = new Date(entry.date).toLocaleDateString(state.lang === "sv" ? "sv-SE" : "en-US", {
-          year: "numeric", month: "short", day: "numeric"
-        });
-        const cardBadges = entry.cards
-          .map((c) => `
-            <span class="text-xs px-2.5 py-1 rounded-full bg-plum-800/80 border border-gold-500/35 text-gold-300 font-medium">
-              ${c.position ? `<span class="text-yellow-300/90">${escapeHtml(c.position)}:</span> ` : ""}${escapeHtml(c.name)}${c.reversed ? " ↓" : ""}
-            </span>
-          `).join(" ");
+    const journalFilters = [
+      { key: "all", label: isSv ? "Alla" : "All" },
+      { key: "single", label: isSv ? "Dagens Kort" : "Daily Card" },
+      { key: "time", label: SPREAD_PRESETS.time[state.lang].name },
+      { key: "advice", label: SPREAD_PRESETS.advice[state.lang].name },
+      { key: "mind", label: SPREAD_PRESETS.mind[state.lang].name }
+    ];
 
-        const intuitionsHtml = entry.cards
-          .filter((c) => c.intuition)
-          .map((c) => `
-            <div class="text-xs text-purple-200/85 bg-plum-950/70 border border-yellow-400/20 rounded-lg px-3 py-2">
-              <strong class="text-yellow-300">${c.position ? `${escapeHtml(c.position)} – ` : ""}${escapeHtml(c.name)}:</strong> <em>"${escapeHtml(c.intuition)}"</em>
-            </div>
-          `).join("");
+    const filteredEntries = state.entries.filter((entry) => {
+      if (state.journalFilter === "all") return true;
+      return inferEntrySpreadType(entry) === state.journalFilter;
+    });
 
-        return `
-          <article class="gold-card rounded-2xl p-4 sm:p-5 space-y-2.5">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <span class="text-[11px] uppercase tracking-wider text-gold-400/80">${dateLabel}</span>
-                ${entry.question ? `<h3 class="font-display text-base text-purple-50 mt-0.5">${escapeHtml(entry.question)}</h3>` : ""}
+    const trashIconSvg = `
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="3 6 5 6 21 6"/>
+        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+        <path d="M10 11v6M14 11v6"/>
+        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+      </svg>
+    `;
+
+    const listHtml = filteredEntries.length
+      ? filteredEntries.map((entry) => {
+          const isoDate = new Date(entry.date).toISOString().slice(0, 10);
+          const cards = entry.cards || [];
+          const isSingle = cards.length === 1;
+          const spreadType = inferEntrySpreadType(entry);
+          const spreadName = spreadType === "single"
+            ? (isSv ? "Dagens Kort" : "Daily Card")
+            : (SPREAD_PRESETS[spreadType]?.[state.lang]?.name || (isSv ? "Läggning" : "Spread"));
+
+          // 1-kortslayout (exakt som referensbilden)
+          if (isSingle) {
+            const c = cards[0];
+            const deckCard = deck.find((d) => d.id === c.id);
+            const displayName = deckCard ? deckCard.name[state.lang] : c.name;
+            const svg = deckCard && window.getCardFrontSVG ? window.getCardFrontSVG(deckCard.id, displayName) : "";
+            const info = deckCard ? getDetailedCardInfo(deckCard, c.reversed) : null;
+            const orientLabel = c.reversed ? t().draw.reversed : t().draw.upright;
+            const badgeClass = c.reversed
+              ? "bg-rose-500/15 border-rose-400/35 text-rose-300"
+              : "bg-emerald-500/15 border-emerald-400/35 text-emerald-300";
+
+            const userInterpretation = [c.intuition, entry.notes].filter(Boolean).join("\n\n");
+
+            return `
+              <article class="gold-card rounded-2xl p-4 sm:p-5 space-y-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-3.5 min-w-0">
+                    <div class="w-12 sm:w-14 aspect-[2/3] rounded-lg overflow-hidden bg-plum-950 border border-gold-500/45 shrink-0 p-0.5">
+                      <div class="w-full h-full ${c.reversed ? "rotate-180" : ""}">${svg}</div>
+                    </div>
+                    <div class="min-w-0 space-y-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs text-purple-300/80 font-mono">${isoDate}</span>
+                        <span class="text-[10px] font-medium px-2 py-0.5 rounded-full border ${badgeClass}">
+                          ${orientLabel}
+                        </span>
+                      </div>
+                      <h3 class="font-display text-base sm:text-lg font-semibold uppercase tracking-wide text-purple-50 truncate">
+                        ${escapeHtml(displayName)}
+                      </h3>
+                      <p class="text-xs text-gold-400">${getSuitLabel(c.id)}</p>
+                    </div>
+                  </div>
+                  <button data-delete-entry="${entry.id}" title="${tr.delete}" class="p-1.5 rounded-lg text-purple-300/45 hover:text-red-400 hover:bg-plum-950/60 transition shrink-0">
+                    ${trashIconSvg}
+                  </button>
+                </div>
+
+                ${entry.question ? `
+                  <div class="space-y-1">
+                    <span class="block text-[10px] uppercase tracking-widest text-purple-300/65 font-semibold">
+                      ${isSv ? "Fråga / Intention" : "Question / Intention"}
+                    </span>
+                    <p class="text-sm text-purple-100 font-medium">${escapeHtml(entry.question)}</p>
+                  </div>
+                ` : ""}
+
+                ${userInterpretation ? `
+                  <div class="space-y-1">
+                    <span class="block text-[10px] uppercase tracking-widest text-purple-300/65 font-semibold">
+                      ${isSv ? "Din egen tolkning" : "Your Own Interpretation"}
+                    </span>
+                    <p class="text-sm text-purple-50/95 whitespace-pre-line leading-relaxed">${escapeHtml(userInterpretation)}</p>
+                  </div>
+                ` : ""}
+
+                ${info ? `
+                  <div class="rounded-xl bg-obsidian/80 border border-gold-500/20 p-3.5 sm:p-4 space-y-1.5">
+                    <h4 class="text-[11px] uppercase tracking-wider font-semibold text-gold-400">
+                      ${isSv ? `Kortets betydelse (${orientLabel.toUpperCase()})` : `Card Meaning (${orientLabel.toUpperCase()})`}
+                    </h4>
+                    <p class="text-xs sm:text-sm font-medium text-gold-300/95 leading-relaxed">${info.core}</p>
+                    <p class="text-xs text-purple-200/80 leading-relaxed pt-0.5">${info.deeper}</p>
+                  </div>
+                ` : ""}
+              </article>
+            `;
+          }
+
+          // Flerkortslayout (t.ex. 3-kortsläggning) i samma stil
+          const multiCardsHtml = cards.map((c) => {
+            const deckCard = deck.find((d) => d.id === c.id);
+            const displayName = deckCard ? deckCard.name[state.lang] : c.name;
+            const svg = deckCard && window.getCardFrontSVG ? window.getCardFrontSVG(deckCard.id, displayName) : "";
+            const info = deckCard ? getDetailedCardInfo(deckCard, c.reversed) : null;
+            const orientLabel = c.reversed ? t().draw.reversed : t().draw.upright;
+            const badgeClass = c.reversed
+              ? "bg-rose-500/15 border-rose-400/35 text-rose-300"
+              : "bg-emerald-500/15 border-emerald-400/35 text-emerald-300";
+
+            return `
+              <div class="rounded-xl bg-obsidian/75 border border-gold-500/20 p-3 space-y-2">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 aspect-[2/3] rounded-md overflow-hidden bg-plum-950 border border-gold-500/40 shrink-0 p-0.5">
+                    <div class="w-full h-full ${c.reversed ? "rotate-180" : ""}">${svg}</div>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      ${c.position ? `<span class="text-[10px] font-display uppercase tracking-wider text-yellow-300 font-semibold">${escapeHtml(c.position)}</span>` : ""}
+                      <span class="text-[9px] px-1.5 py-0.5 rounded-full border ${badgeClass}">${orientLabel}</span>
+                    </div>
+                    <h4 class="font-display text-sm font-semibold uppercase text-purple-50 truncate">${escapeHtml(displayName)}</h4>
+                    <p class="text-[11px] text-gold-400/90">${getSuitLabel(c.id)}</p>
+                  </div>
+                </div>
+                ${c.intuition ? `
+                  <p class="text-xs text-purple-100/90 italic border-l-2 border-yellow-400/50 pl-2.5">
+                    "${escapeHtml(c.intuition)}"
+                  </p>
+                ` : ""}
+                ${info ? `<p class="text-xs text-purple-200/80 leading-relaxed">${info.core}</p>` : ""}
               </div>
-              <button data-delete-entry="${entry.id}" class="text-xs text-purple-300/50 hover:text-red-400 transition">${tr.delete}</button>
-            </div>
-            <div class="flex flex-wrap gap-1.5">${cardBadges}</div>
-            ${intuitionsHtml ? `<div class="space-y-1.5 pt-1">${intuitionsHtml}</div>` : ""}
-            ${entry.notes ? `<p class="text-sm text-purple-100/85 whitespace-pre-line pt-1 leading-relaxed">${escapeHtml(entry.notes)}</p>` : ""}
-          </article>
-        `;
-      })
-      .join("");
+            `;
+          }).join("");
+
+          return `
+            <article class="gold-card rounded-2xl p-4 sm:p-5 space-y-4">
+              <div class="flex items-start justify-between gap-2">
+                <div class="space-y-0.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs text-purple-300/80 font-mono">${isoDate}</span>
+                    <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-500/15 border border-gold-500/35 text-gold-300">
+                      ${escapeHtml(spreadName)}
+                    </span>
+                  </div>
+                  ${entry.question ? `<h3 class="font-display text-base font-semibold text-purple-50 pt-0.5">${escapeHtml(entry.question)}</h3>` : ""}
+                </div>
+                <button data-delete-entry="${entry.id}" title="${tr.delete}" class="p-1.5 rounded-lg text-purple-300/45 hover:text-red-400 hover:bg-plum-950/60 transition shrink-0">
+                  ${trashIconSvg}
+                </button>
+              </div>
+
+              <div class="space-y-2.5">${multiCardsHtml}</div>
+
+              ${entry.notes ? `
+                <div class="space-y-1 pt-1">
+                  <span class="block text-[10px] uppercase tracking-widest text-purple-300/65 font-semibold">
+                    ${isSv ? "Din egen tolkning" : "Your Own Interpretation"}
+                  </span>
+                  <p class="text-sm text-purple-50/95 whitespace-pre-line leading-relaxed">${escapeHtml(entry.notes)}</p>
+                </div>
+              ` : ""}
+            </article>
+          `;
+        }).join("")
+      : `<div class="gold-card rounded-2xl p-8 text-center text-sm text-purple-200/70">${tr.empty}</div>`;
 
     return `
-      <section class="space-y-4">
-        <h2 class="font-display text-xl font-semibold text-gold-300 tracking-wide">${tr.title}</h2>
-        <div class="space-y-3.5">${listHtml}</div>
+      <section class="space-y-5">
+        <div class="space-y-1.5">
+          <h2 class="font-display text-xl sm:text-2xl font-semibold uppercase tracking-wide text-gold-300">
+            ${isSv ? "Dina sparade läggningar" : "Your Saved Readings"}
+          </h2>
+          <p class="text-xs sm:text-sm text-purple-200/75 leading-relaxed">
+            ${isSv
+              ? "Bläddra bland dina tidigare dragningar, spreads, tolkningar och lärdomar."
+              : "Browse your past draws, spreads, interpretations, and insights."}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          ${journalFilters.map((f) => `
+            <button data-journal-filter="${f.key}" class="px-3.5 py-1.5 rounded-full text-xs font-medium transition ${
+              state.journalFilter === f.key
+                ? "gold-btn"
+                : "bg-plum-950/85 text-purple-200/80 border border-gold-500/25 hover:border-gold-400/60 hover:text-gold-300"
+            }">
+              ${f.label}
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="space-y-4">${listHtml}</div>
       </section>
     `;
   }
@@ -1242,9 +1417,14 @@
     if (saveForm) {
       saveForm.onsubmit = (e) => {
         e.preventDefault();
+        const spreadType = state.currentDraw.length === 1
+          ? "single"
+          : (state.currentDraw.length === 3 ? state.spreadPreset : "none");
+
         state.entries.unshift({
           id: Date.now().toString(),
           date: new Date().toISOString(),
+          spreadType,
           question: document.getElementById("reading-question").value.trim(),
           notes: document.getElementById("reading-notes").value.trim(),
           cards: state.currentDraw.map((item, idx) => ({
@@ -1264,6 +1444,13 @@
         render();
       };
     }
+
+    document.querySelectorAll("[data-journal-filter]").forEach((btn) => {
+      btn.onclick = () => {
+        state.journalFilter = btn.dataset.journalFilter;
+        render();
+      };
+    });
 
     document.querySelectorAll("[data-delete-entry]").forEach((btn) => {
       btn.onclick = () => {
