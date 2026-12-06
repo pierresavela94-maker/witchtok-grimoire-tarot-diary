@@ -21,6 +21,98 @@
     }
   };
 
+  // Utförliga arketypbeskrivningar för alla 22 kort i Stora arkanan
+  const MAJOR_ARCHETYPES = {
+    "maj-00": {
+      sv: "Narren är den eviga nybörjaren och vandraren som kliver ut mot det okända med lätt packning. Arketypen påminner om att nya kapitel kräver nyfikenhet, tillit och modet att släppa behovet av att ha alla svar i förväg.",
+      en: "The Fool is the eternal beginner and wanderer stepping into the unknown with an open heart. This archetype reminds you that new chapters call for curiosity, trust, and the courage to move forward without having every answer."
+    },
+    "maj-01": {
+      sv: "Magikern är skaparen och brobyggaren mellan tanke och verklighet. Arketypen visar att du redan har verktygen, kunskapen och viljestyrkan som krävs – nyckeln nu är fokuserad handling och tydlig intention.",
+      en: "The Magician is the creator and bridge between thought and reality. This archetype shows you already possess the tools, skill, and willpower needed—the key now is focused action and clear intention."
+    },
+    "maj-02": {
+      sv: "Översteprästinnan vaktar tröskeln till det undermedvetna, drömmar och tyst vetande. Hennes arketyp uppmanar dig att sakta ner, lyssna bortom bruset och lita på de subtila signaler som logiken ännu inte kan förklara.",
+      en: "The High Priestess guards the threshold of the subconscious, dreams, and quiet knowing. Her archetype invites you to slow down, listen beneath the noise, and trust subtle insights before logic catches up."
+    },
+    "maj-03": {
+      sv: "Kejsarinnan förkroppsligar fruktbarhet, skaparkraft, sensualitet och jordnära omsorg. Arketypen bjuder in dig att nära dina projekt, din kropp och dina relationer med värme och tålamod så att de får blomma ut naturligt.",
+      en: "The Empress embodies abundance, creativity, sensuality, and grounded nurturing. This archetype invites you to tend to your projects, body, and relationships with warmth so they can flourish naturally."
+    },
+    "maj-04": {
+      sv: "Kejsaren står för ordning, struktur, beskydd och moget ledarskap. Arketypen handlar om att ta ansvar för ditt eget rike, sätta tydliga gränser och bygga stadiga ramar som ger långsiktig trygghet.",
+      en: "The Emperor represents order, structure, protection, and steady leadership. This archetype calls you to take ownership of your domain, set clear boundaries, and build frameworks that support long-term stability."
+    },
+    "maj-05": {
+      sv: "Översteprästen är läraren, vägledaren och bäraren av tradition och gemensamma värderingar. Arketypen pekar på djupare lärande, mentorskap eller att utforska vilka principer och övertygelser du faktiskt vill leva efter.",
+      en: "The Hierophant is the teacher, guide, and keeper of tradition and shared wisdom. This archetype points toward deeper study, mentorship, or examining which core values and principles truly anchor your life."
+    },
+    "maj-06": {
+      sv: "De älskande handlar inte bara om romantik utan om djup samklang och hjärtats val. Arketypen ställer dig inför vad du verkligen värdesätter och uppmanar dig att välja äkthet framför bekvämlighet.",
+      en: "The Lovers speaks not only of romance, but of deep alignment and heartfelt choice. This archetype asks what you truly value and encourages choosing authenticity over convenience."
+    },
+    "maj-07": {
+      sv: "Vagnen är krigaren och segraren som håller ihop motstridiga krafter med fast hand. Arketypen visar att framgång nu kommer genom riktning, självdisciplin och modet att styra kursen även när det skakar.",
+      en: "The Chariot is the driver and victor uniting opposing forces with a steady hand. This archetype shows that progress comes through clear direction, self-discipline, and steering confidently through turbulence."
+    },
+    "maj-08": {
+      sv: "Styrka representerar det stilla modet som tämjer råa impulser med värme snarare än tvång. Arketypen påminner om att din största kraft ligger i tålamod, medkänsla och förmågan att stå stadigt i stormen.",
+      en: "Strength represents quiet courage that tames raw impulses through compassion rather than force. This archetype reminds you that your deepest power lies in patience, heart, and steady presence."
+    },
+    "maj-09": {
+      sv: "Eremiten är den vise sökaren som drar sig undan världens brus för att finna sitt eget inre ljus. Arketypen visar att svaren du letar efter inte finns utifrån just nu, utan i stillhet, reflektion och ärlig självrannsakan.",
+      en: "The Hermit is the wise seeker stepping back from outer noise to find an inner lantern. This archetype signals that the answers you need lie within solitude, reflection, and honest self-inquiry."
+    },
+    "maj-10": {
+      sv: "Ödets hjul symboliserar livets ständiga cykler, vändpunkter och skiften bortom vår direkta kontroll. Arketypen påminner om att inget tillstånd varar för evigt – konsten är att följa med i rörelsen och fånga medvinden.",
+      en: "The Wheel of Fortune symbolizes life's turning cycles, fate, and shifts beyond direct control. This archetype reminds you that nothing stays fixed forever—wisdom lies in adapting and catching the momentum."
+    },
+    "maj-11": {
+      sv: "Rättvisa är sanningens vågskål där handling och konsekvens möts i full klarhet. Arketypen ber dig vara helt ärlig mot dig själv, väga fakta objektivt och fatta beslut som håller i längden.",
+      en: "Justice is the scale of truth where cause and effect meet in full clarity. This archetype asks for complete honesty, objective weighing of facts, and decisions rooted in integrity."
+    },
+    "maj-12": {
+      sv: "Den hängde är mystikern som frivilligt stannar upp och vänder blicken upp och ner. Arketypen visar att ett tillfälligt stopp inte är ett misslyckande, utan en chans att släppa kontrollen och se en helt ny lösning.",
+      en: "The Hanged Man is the mystic who pauses willingly to view the world upside down. This archetype shows that a pause is not failure, but an invitation to surrender control and discover a fresh perspective."
+    },
+    "maj-13": {
+      sv: "Döden är den stora förvandlaren som rensar bort det som spelat ut sin roll. Arketypen handlar om naturliga avslut och ömsning av gammalt skinn – först när det gamla får gå kan något nytt slå rot.",
+      en: "Death is the great transformer clearing away what has outlived its purpose. This archetype speaks of natural endings and shedding old skin—only when the old falls away can renewal take root."
+    },
+    "maj-14": {
+      sv: "Måttfullhet är alkemisten som blandar motsatser till en harmonisk helhet. Arketypen manar till tålamod, läkning och balans – att låta saker mogna i rätt takt i stället för att pressa fram resultat.",
+      en: "Temperance is the alchemist blending opposites into a harmonious whole. This archetype encourages patience, healing, and balance—allowing things to mature organically rather than forcing outcomes."
+    },
+    "maj-15": {
+      sv: "Djävulen speglar våra skuggsidor, begär och de osynliga kedjor vi ibland själva håller fast vid. Arketypen bjuder in dig att syna gamla vanor, rädslor eller beroenden i ljuset så att du kan ta tillbaka din frihet.",
+      en: "The Devil mirrors our shadow side, temptations, and the invisible chains we sometimes hold onto ourselves. This archetype invites you to examine attachments or fears honestly so you can reclaim your freedom."
+    },
+    "maj-16": {
+      sv: "Tornet är blixten som slår ner i falska fasader och sköra grunder. Även om skiftet kan kännas omskakande befriar arketypen dig från illusioner så att du kan bygga något mycket sannare på fast mark.",
+      en: "The Tower is the lightning strike shattering fragile foundations and false facades. Though disruptive, this archetype frees you from illusion so you can rebuild on honest, solid ground."
+    },
+    "maj-17": {
+      sv: "Stjärnan kommer efter stormen som en stilla källa av hopp, läkning och förnyad tillit. Arketypen påminner om att du är på rätt väg och att klarhet, inspiration och lugn återvänder steg för steg.",
+      en: "The Star arrives after the storm as a quiet wellspring of hope, healing, and renewed faith. This archetype reassures you that you are guided and that clarity and inspiration are returning."
+    },
+    "maj-18": {
+      sv: "Månen belyser drömmarnas, intuitionens och skuggornas landskap där inget är helt svartvitt. Arketypen uppmanar dig att gå varsamt fram genom dimman, skilja rädsla från magkänsla och låta sanningen klarna i sin egen tid.",
+      en: "The Moon illuminates the realm of dreams, intuition, and shadows where nothing is black and white. This archetype urges you to walk gently through uncertainty, separating fear from intuition."
+    },
+    "maj-19": {
+      sv: "Solen är livskraftens, glädjens och den obrutna klarhetens arketyp. Den sprider värme över situationen och påminner dig om att fira framsteg, vara öppen med vem du är och lita på din egen lyskraft.",
+      en: "The Sun is the archetype of vitality, joy, and unmistakable clarity. It brings warmth to your situation, reminding you to celebrate progress, show up openly, and trust your own radiance."
+    },
+    "maj-20": {
+      sv: "Domen är uppvaknandets trumpet som kallar dig till ett högre och mer medvetet kapitel. Arketypen handlar om förlåtelse, att summera gamla lärdomar utan skuld och våga svara på ett inre kall.",
+      en: "Judgement is the call of awakening inviting you into a more conscious chapter. This archetype centers on forgiveness, integrating past lessons without guilt, and answering an inner calling."
+    },
+    "maj-21": {
+      sv: "Världen markerar fullbordan, helhet och den stolta avslutningen på en stor livscykel. Arketypen firar hur långt du kommit och visar att alla pusselbitar faller på plats inför nästa resa.",
+      en: "The World marks completion, wholeness, and the triumphant close of a major cycle. This archetype celebrates how far you have come as the pieces align before your next journey begins."
+    }
+  };
+
   const state = {
     lang: localStorage.getItem(LANG_KEY) || "sv",
     activeTab: "draw",
@@ -68,7 +160,7 @@
       swo: isSv ? "Lilla Arkanan • Svärd" : "Minor Arcana • Swords",
       pen: isSv ? "Lilla Arkanan • Mynt" : "Minor Arcana • Pentacles"
     };
-    return map[prefix] || (isSv ? "Tarot" : "Tarot");
+    return map[prefix] || "Tarot";
   }
 
   function inferEntrySpreadType(entry) {
@@ -110,9 +202,7 @@
     const suitMeta = {
       maj: {
         element: isSv ? "Eter / Stora arkanan" : "Aether / Major Arcana",
-        theme: isSv
-          ? "Stora arkanan pekar på djupare livsläxor, vändpunkter och starka inre arketyper – något som sträcker sig bortom vardagens små beslut."
-          : "The Major Arcana points to deeper life lessons, turning points, and core archetypes—reaching beyond everyday minor choices."
+        theme: ""
       },
       wan: {
         element: isSv ? "Eld • Stavar" : "Fire • Wands",
@@ -175,11 +265,6 @@
     };
 
     const meta = suitMeta[prefix] || suitMeta.maj;
-    const rankText = prefix === "maj"
-      ? (isSv
-          ? "När ett kort ur Stora arkanan dyker upp ber det dig stanna upp och se den större röda tråden i din situation."
-          : "When a Major Arcana card appears, it asks you to pause and notice the larger thread running through your situation.")
-      : (isSv ? rankNotesSv[num] : rankNotesEn[num]) || "";
 
     const orientationNote = reversed
       ? (isSv
@@ -188,6 +273,15 @@
       : (isSv
           ? "I rättvänt läge flödar kortets energi öppet och direkt – se det som en tydlig signal om vad som är aktivt runt dig just nu."
           : "Upright, this card's energy flows openly and directly—take it as a clear signal of what is active around you right now.");
+
+    let deeper = "";
+    if (prefix === "maj") {
+      const archetypeText = MAJOR_ARCHETYPES[card.id]?.[state.lang] || "";
+      deeper = `${archetypeText} ${orientationNote}`.trim();
+    } else {
+      const rankText = (isSv ? rankNotesSv[num] : rankNotesEn[num]) || "";
+      deeper = `${meta.theme} ${rankText} ${orientationNote}`.trim();
+    }
 
     const reflection = reversed
       ? (isSv
@@ -200,7 +294,7 @@
     return {
       element: meta.element,
       core,
-      deeper: `${meta.theme} ${rankText} ${orientationNote}`,
+      deeper,
       reflection
     };
   }
@@ -471,7 +565,7 @@
 
               <div class="p-3 rounded-xl bg-plum-950/70 border border-gold-500/20 space-y-1">
                 <span class="block text-[10px] uppercase tracking-wider text-gold-400 font-semibold">
-                  ${isSv ? "Fördjupad vägledning" : "Deeper Guidance"}
+                  ${isSv ? "Arketyp & fördjupad vägledning" : "Archetype & Deeper Guidance"}
                 </span>
                 <p class="text-purple-100/85 leading-relaxed">${info.deeper}</p>
               </div>
@@ -594,7 +688,7 @@
     const spreadSelectorHtml = state.currentDraw.length === 3 ? `
       <div class="gold-card rounded-xl p-3 space-y-2">
         <span class="block text-[10px] uppercase tracking-widest text-gold-400">
-          ${isSv ? "Positioner för 3-kortsläggning" : "3-Card Spread Positions"}
+          ${isSv ? "Positioner för 3-kortsläggning (byter kort vid val)" : "3-Card Spread Positions (draws fresh cards)"}
         </span>
         <div class="flex flex-wrap gap-1.5">
           ${Object.entries(SPREAD_PRESETS).map(([key, val]) => `
@@ -702,7 +796,7 @@
     `;
   }
 
-  // --- VY: DAGBOK (Ny design med filter, miniatyrkort & betydelseruta) ---
+  // --- VY: DAGBOK ---
   function renderJournalView() {
     const tr = t().journal;
     const isSv = state.lang === "sv";
@@ -740,7 +834,6 @@
             ? (isSv ? "Dagens Kort" : "Daily Card")
             : (SPREAD_PRESETS[spreadType]?.[state.lang]?.name || (isSv ? "Läggning" : "Spread"));
 
-          // 1-kortslayout (exakt som referensbilden)
           if (isSingle) {
             const c = cards[0];
             const deckCard = deck.find((d) => d.id === c.id);
@@ -810,7 +903,6 @@
             `;
           }
 
-          // Flerkortslayout (t.ex. 3-kortsläggning) i samma stil
           const multiCardsHtml = cards.map((c) => {
             const deckCard = deck.find((d) => d.id === c.id);
             const displayName = deckCard ? deckCard.name[state.lang] : c.name;
@@ -1381,10 +1473,13 @@
       };
     }
 
+    // Byter man kategori genereras 3 nya kort med baksidan uppåt
     document.querySelectorAll("[data-spread-preset]").forEach((btn) => {
       btn.onclick = () => {
-        state.spreadPreset = btn.dataset.spreadPreset;
-        render();
+        const nextPreset = btn.dataset.spreadPreset;
+        if (state.spreadPreset === nextPreset) return;
+        state.spreadPreset = nextPreset;
+        drawRandom(3);
       };
     });
 
