@@ -143,9 +143,9 @@ export function getCrystalSVG(englishName = "") {
 
   const encodedFallback = encodeURIComponent(fallbackSvg).replace(/'/g, "%27");
 
-  return `
+ return `
     <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-xl overflow-hidden bg-plum-950 border border-gold-500/45 flex items-center justify-center">
-      <img src="assets/crystals/${fileName}" alt="${englishName}" class="w-full h-full object-cover"
+      <img src="assets/${fileName}" alt="${englishName}" class="w-full h-full object-cover"
         onerror="this.parentElement.outerHTML=decodeURIComponent('${encodedFallback}')" />
     </div>
   `;
