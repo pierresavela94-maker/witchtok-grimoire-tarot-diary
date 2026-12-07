@@ -7,6 +7,7 @@ import { CANDLE_COLORS, HERBS_DATA, WHEEL_OF_THE_YEAR, RITUALS_DATA } from "../d
 import { CITIES, NUMEROLOGY_DATA } from "../data/cosmic-data.js";
 import { calculateBirthChart, getPlacementDescription } from "../engines/astro-engine.js";
 import { calculateNumerologyProfile } from "../engines/numerology-engine.js";
+import { getCrystalSVG } from "../engines/crystal-svg.js";
 
 function renderCrystalsList() {
   const isSv = store.lang === "sv";
@@ -23,10 +24,13 @@ function renderCrystalsList() {
 
   return filtered.map((c) => `
     <article class="gold-card rounded-2xl p-4 sm:p-5 space-y-2.5">
-      <div class="flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <h3 class="font-display text-base sm:text-lg font-semibold text-gold-300">${c.name[store.lang]}</h3>
-          <p class="text-[11px] uppercase tracking-wider text-purple-300/80">${c.keywords[store.lang]}</p>
+      <div class="flex flex-wrap items-start justify-between gap-2.5">
+        <div class="flex items-center gap-3">
+          ${getCrystalSVG(c.name.en)}
+          <div>
+            <h3 class="font-display text-base sm:text-lg font-semibold text-gold-300">${c.name[store.lang]}</h3>
+            <p class="text-[11px] uppercase tracking-wider text-purple-300/80">${c.keywords[store.lang]}</p>
+          </div>
         </div>
         <div class="flex flex-wrap gap-1.5 text-[10px]">
           <span class="px-2 py-0.5 rounded-full bg-plum-950 border border-gold-500/30 text-gold-300">Mohs ${c.mohs}</span>
