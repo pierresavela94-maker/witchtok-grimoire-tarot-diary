@@ -1,0 +1,105 @@
+body {
+  background-color: #0b0614;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(109, 40, 217, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.10) 0%, transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(76, 29, 149, 0.25) 0%, transparent 55%);
+  background-attachment: fixed;
+}
+
+.gold-card {
+  background: linear-gradient(160deg, rgba(28, 15, 51, 0.92), rgba(14, 7, 26, 0.96));
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(245, 223, 152, 0.12);
+}
+
+.gold-btn {
+  background: linear-gradient(135deg, #f5df98 0%, #d4af37 55%, #b38b22 100%);
+  color: #120921;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.28);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.gold-btn:hover { filter: brightness(1.08); }
+.gold-btn:active { transform: scale(0.98); }
+
+/* Bottenmeny med gula/guldiga accenter */
+.nav-btn {
+  position: relative;
+  color: rgba(230, 195, 101, 0.52);
+}
+.nav-btn:hover {
+  color: #f5df98;
+}
+.nav-btn.is-active {
+  color: #facc15;
+  background: linear-gradient(180deg, rgba(250, 204, 21, 0.16) 0%, rgba(212, 175, 55, 0.03) 100%);
+}
+.nav-btn.is-active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16%;
+  right: 16%;
+  height: 2.5px;
+  border-radius: 0 0 999px 999px;
+  background: linear-gradient(90deg, #d4af37, #fde047, #d4af37);
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.85);
+}
+.nav-btn.is-active svg {
+  filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.55));
+}
+
+/* 3D Flip-animation för tarotkort */
+.tarot-scene {
+  perspective: 1100px;
+}
+.tarot-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+.tarot-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+.tarot-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 0.9rem;
+  overflow: hidden;
+}
+.tarot-front {
+  transform: rotateY(180deg);
+  background: linear-gradient(165deg, #1d1036 0%, #0d0719 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.65);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 18px rgba(212, 175, 55, 0.14);
+}
+.tarot-back {
+  background: radial-gradient(circle at center, #28154a 0%, #120821 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.55);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+}
+
+/* Lyft + guldglöd när kortet vänds */
+@keyframes flipLift {
+  0% {
+    transform: scale(1) translateY(0);
+    filter: drop-shadow(0 0 0 rgba(212, 175, 55, 0));
+  }
+  45% {
+    transform: scale(1.07) translateY(-8px);
+    filter: drop-shadow(0 0 22px rgba(245, 223, 152, 0.75));
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.2));
+  }
+}
+.tarot-scene.is-animating {
+  animation: flipLift 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
