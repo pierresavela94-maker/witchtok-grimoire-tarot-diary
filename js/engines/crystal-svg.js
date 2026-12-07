@@ -1,3 +1,26 @@
+const CRYSTAL_FILES = {
+  "Amethyst": "amethyst.jpg",
+  "Clear Quartz": "clear-quartz.jpg",
+  "Selenite (Satin Spar)": "selenite.jpg",
+  "Labradorite": "labradorite.jpg",
+  "Rose Quartz": "rose-quartz.jpg",
+  "Black Tourmaline": "black-tourmaline.jpg",
+  "Black Obsidian": "black-obsidian.jpg",
+  "Moonstone": "moonstone.jpg",
+  "Citrine": "citrine.jpg",
+  "Tiger's Eye": "tigers-eye.jpg",
+  "Carnelian": "carnelian.jpg",
+  "Green Aventurine": "green-aventurine.jpg",
+  "Lapis Lazuli": "lapis-lazuli.jpg",
+  "Fluorite": "fluorite.jpg",
+  "Malachite": "malachite.jpg",
+  "Smoky Quartz": "smoky-quartz.jpg",
+  "Pyrite": "pyrite.jpg",
+  "Red Jasper": "red-jasper.jpg",
+  "Moss Agate": "moss-agate.jpg",
+  "Blue Kyanite": "blue-kyanite.jpg"
+};
+
 const CRYSTAL_STYLES = {
   "Amethyst": { shape: "cluster", c1: "#e9d5ff", c2: "#9333ea", c3: "#4c1d95", glow: "#a855f7" },
   "Clear Quartz": { shape: "point", c1: "#ffffff", c2: "#e2e8f0", c3: "#94a3b8", glow: "#f8fafc" },
@@ -69,7 +92,6 @@ function getShapeMarkup(style, gradId) {
     `;
   }
 
-  // Tumbled / trumlad sten
   return `
     <path d="M20,18 C27,10 42,11 47,20 C52,29 50,43 42,49 C33,55 19,53 15,43 C11,34 13,25 20,18 Z"
       fill="url(#${gradId})" stroke="#f5df98" stroke-width="0.9" stroke-opacity="0.7"/>
@@ -96,8 +118,9 @@ export function getCrystalSVG(englishName = "") {
   const style = CRYSTAL_STYLES[englishName] || CRYSTAL_STYLES["Clear Quartz"];
   const slug = englishName.toLowerCase().replace(/[^a-z0-9]/g, "") || "crystal";
   const gradId = `crys-${slug}`;
+  const fileName = CRYSTAL_FILES[englishName];
 
-  return `
+  const fallbackSvg = `
     <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 select-none" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <radialGradient id="${gradId}-bg" cx="50%" cy="50%" r="50%">
@@ -114,5 +137,16 @@ export function getCrystalSVG(englishName = "") {
       <circle cx="32" cy="32" r="24" fill="url(#${gradId}-bg)"/>
       ${getShapeMarkup(style, gradId)}
     </svg>
+  `;
+
+  if (!fileName) return fallbackSvg;
+
+  const encodedFallback = encodeURIComponent(fallbackSvg).replace(/'/g, "%27");
+
+  return `
+    <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-xl overflow-hidden bg-plum-950 border border-gold-500/45 flex items-center justify-center">
+      <img src="assets/crystals/${fileName}" alt="${englishName}" class="w-full h-full object-cover"
+        onerror="this.parentElement.outerHTML=decodeURIComponent('${encodedFallback}')" />
+    </div>
   `;
 }
